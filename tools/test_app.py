@@ -12,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.2'
+VERSION = '1.3.3'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -85,6 +85,7 @@ with sync_playwright() as p:
     passed('Automatic reveal after five seconds, retaining the lower name', round(elapsed,2))
 
     seen = []
+    board_heights = {}
     for idx in range(74):
         name = page.locator('.technique-name').inner_text()
         assert name not in seen, f'Repeated technique: {name}'
@@ -92,8 +93,9 @@ with sync_playwright() as p:
         if page.locator('.question-face').count():
             page.locator('.name-panel').click()
         assert page.locator('.diagram-board svg').count() == 1, name
-        assert page.locator('.diagram-board svg image').count() == 1, name
+        assert page.locator('.diagram-board svg > image').count() == 1, name
         assert page.locator('.answer-caption').inner_text().strip(), name
+        board_heights[name] = page.locator('.diagram-board').evaluate('el => el.offsetHeight')
         if idx==0:
             page.locator('[data-action="detail"]').click()
             assert page.locator('.detail-diagram svg').count()==1
@@ -111,6 +113,8 @@ with sync_playwright() as p:
         page.locator('[data-action="answer"][data-known="'+('false' if idx==0 else 'true')+'"]').click()
     assert page.locator('.summary-metrics strong').all_text_contents()==['74','73','1']
     passed('All 74 cards have their illustration; shuffle has no repeats; ratings and totals', len(seen))
+    assert min(board_heights.values()) > 0 and len(set(board_heights.values())) == 1, board_heights
+    passed('All 74 practice cards use one board height at 393 × 800', next(iter(board_heights.values())))
     passed('Details, original PDF page, zoom and native Back navigation')
     page.locator('[data-action="retry-session"]').click()
     assert page.locator('.practice-heading small').inner_text()=='1 de 1'
@@ -167,6 +171,7 @@ with sync_playwright() as p:
     page.locator('[data-action="close-modal"]').click()
     page.locator('#search').fill('Kumgang Maki')
     page.locator('.reference-row').first.click()
+    page.wait_for_selector('.detail-diagram svg[data-ready="true"]')
     page.screenshot(animations="disabled", path=str(out/'04-ficha.png'))
     passed('Searchable catalog with diagrams and source details')
 
@@ -181,7 +186,8 @@ with sync_playwright() as p:
     page.locator('[data-action="toggle-arrows"]').click()
     assert arrows.evaluate("el => getComputedStyle(el).display") != 'none'
     page.locator('[data-action="zoom-illustration"]').click()
-    assert page.locator('.illustration-zoom svg image').count() == 1
+    page.wait_for_selector('.illustration-zoom svg[data-ready="true"]')
+    assert page.locator('.illustration-zoom svg > image').count() == 1
     page.locator('[data-action="zoom-source"]').click()
     assert page.locator('.illustration-zoom').evaluate('(e)=>e.scrollWidth>e.clientWidth')
     page.locator('[data-action="close-modal"]').click()
@@ -204,6 +210,7 @@ with sync_playwright() as p:
     page.locator('[data-known="true"]').click()
     assert 'Dangkio Are Pionson' in page.locator('.technique-name').inner_text()
     page.locator('.name-panel').click()
+    page.wait_for_selector('.diagram-board svg[data-ready="true"]')
     page.screenshot(animations="disabled", path=str(out/'06-nombre-largo.png'))
     assert page.locator('.practice-actions').bounding_box()['y']+page.locator('.practice-actions').bounding_box()['height']<=569
     passed('Longest technique names remain visible on small screens')

@@ -10,10 +10,11 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = '1.3.3'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
-parser.add_argument('--out', type=Path, default=ROOT / 'qa' / 'revision-1.3.2')
+parser.add_argument('--out', type=Path, default=ROOT / 'qa' / f'revision-{VERSION}')
 args = parser.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)
 sizes = [(320,320),(320,400),(320,480),(320,568),(360,640),(360,700),(360,728),
@@ -169,7 +170,7 @@ try:
         assert not errors,errors
         browser.close()
         (args.out/'home-verification.json').write_text(json.dumps({
-            'appVersion':'1.3.2','environment':'Chromium mobile emulation with touch input','cases':results,
+            'appVersion':VERSION,'environment':'Chromium mobile emulation with touch input','cases':results,
             'touchSwipe':True,'catalogViewportChecks':5,'settingsAndCatalogPreserveListOffset':True,
             'pendingPractice':True,'javascriptErrors':errors},indent=2)+'\n')
         print('PASS',len(results),'layouts, touch scrolling, settings, catalog and pending practice')

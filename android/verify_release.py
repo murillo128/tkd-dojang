@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.3.2 native package against the frozen 1.3.1 release.
+"""Verify the signed 1.3.3 native package against the frozen 1.3.2 release.
 
-Run after building the final 1.3.2 APK.
+Run after building the final 1.3.3 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -17,15 +17,15 @@ import zipfile
 from bootstrap_toolchain import ensure_tools
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.3.2'
-VERSION_CODE = 10
-PREVIOUS_VERSION = '1.3.1'
-PREVIOUS_SHA256 = 'd53ce2556db4eac638ab668b32c182acdac8ab91eee8f631e7546bfaeb922f08'
+VERSION = '1.3.3'
+VERSION_CODE = 11
+PREVIOUS_VERSION = '1.3.2'
+PREVIOUS_SHA256 = '2b32f25b86069b07ae621163503498f8006a4d2e74f0f83812892eeecaf4f2e4'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 NATIVE_SOURCE_SHA256 = 'a0daaa7ea3828a0d2073169c01179539c3ea856063b7b261c017173960e6a8d2'
-EXPECTED_UI_CHANGES = {'app.js', 'styles.css'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'debug-review.css', 'illustrations.js', 'index.html'}
 DEFERRED = 'pum-10'
 
 
@@ -167,15 +167,15 @@ def main():
         'nativeContainerUnchanged': True, 'nativeSourceSha256': NATIVE_SOURCE_SHA256,
         'nativeDexSha256': sha256(native_dex),
         'storageKeyUnchanged': True, 'localStorageOriginUnchanged': True,
-        'homeUiUpdated': True,
-        'reviewUiUnchanged': not review_changed,
+        'illustrationRendererUpdated': 'illustrations.js' in changed_assets,
+        'reviewScriptUnchanged': not review_changed,
         'authorizedWebAssetChanges': sorted(changed_assets),
         'permissions': [], 'signaturesVerified': ['v2', 'v3'], 'zipAligned': True,
-        'imageCount': len(artwork), 'changedImagesSince1_3_1': sorted(changed_images),
+        'imageCount': len(artwork), 'changedImagesSince1_3_2': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) - len(changed_images),
         'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_3_1': sorted(changed_metadata),
+        'changedMetadataSince1_3_2': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {

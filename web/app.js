@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.3.2';
+  const APP_VERSION = '1.3.3';
   const DEFAULT_DELAY = 5, MAX_DELAY = 60;
   const DELAY_PRESETS = [3,5,8,10,0];
   function validDelay(value) { return Number.isInteger(value) && value >= 0 && value <= MAX_DELAY; }
@@ -261,7 +261,10 @@
     const t=byId[session.deck[session.index]], cat=byCategory[t.category];
     app.innerHTML='<main class="shell practice"><header class="practice-bar"><button class="icon-btn" data-action="exit" aria-label="Volver y guardar la práctica">'+icon('back')+'</button><div class="practice-heading"><strong>'+ (session.reviewOnly?'Repaso de pendientes':'Práctica aleatoria')+'</strong><small>'+(session.index+1)+' de '+session.deck.length+'</small></div><button class="icon-btn" data-action="pause" aria-label="Pausar práctica">'+icon('pause')+'</button></header><div class="practice-progress" aria-label="'+session.index+' de '+session.deck.length+' completadas"><span style="width:'+(session.index/session.deck.length*100)+'%"></span></div><section id="stage" class="stage" data-action="reveal" role="button" tabindex="0" aria-label="Mostrar la ilustración de la técnica"></section><section class="name-panel" data-action="reveal"><div class="name-meta"><span>'+escape(cat.id==='pum'?'Movimientos PUM':cat.name)+'</span>'+badge(t)+'</div><h1 class="technique-name '+(t.name.length>31?'long':'')+'">'+escape(t.name)+'</h1></section><footer id="practice-actions" class="practice-actions"></footer></main>';
     renderStage();
-    if(!session.revealed)armTimer();
+    if (!session.revealed) {
+      armTimer();
+      ILLUSTRATIONS?.preload(t);
+    }
   }
   function renderStage() {
     const stage=document.getElementById('stage'), actions=document.getElementById('practice-actions');
@@ -269,7 +272,7 @@
     const t=byId[session.deck[session.index]],d=details(t);
     if(session.revealed){
       stage.removeAttribute('role');stage.removeAttribute('tabindex');stage.removeAttribute('aria-label');
-      stage.innerHTML='<div class="answer-face"><div class="diagram-board"><span class="diagram-tag">Posición final</span>'+svgFor(t)+'</div>'+artworkControls(t)+'<p class="answer-caption">'+escape(d.description||'Consulta los detalles de la técnica.')+'</p><button class="answer-note" data-action="detail" data-id="'+t.id+'">'+icon('info')+'Claves y referencia</button></div>';
+      stage.innerHTML='<div class="answer-face"><div class="diagram-board"><span class="diagram-tag">Posición final</span>'+svgFor(t)+'</div>'+artworkControls(t)+'<p class="answer-caption '+((d.description||'').length>130?'dense':'')+'">'+escape(d.description||'Consulta los detalles de la técnica.')+'</p><button class="answer-note" data-action="detail" data-id="'+t.id+'">'+icon('info')+'Claves y referencia</button></div>';
       actions.innerHTML='<button class="again-button" data-action="answer" data-known="false">'+icon('repeat')+'Repasar</button><button class="known-button" data-action="answer" data-known="true">'+icon('check')+'La sé</button>';
     }else{
       stage.innerHTML='<div class="question-face"><div class="timer-wrap">'+(session.delay?'<svg class="timer-svg" viewBox="0 0 126 126" aria-hidden="true"><circle class="timer-track" cx="63" cy="63" r="56"/><circle id="timer-line" class="timer-line" cx="63" cy="63" r="56"/></svg><span id="timer-number" class="timer-number" aria-hidden="true">'+Math.ceil(session.remainingMs/1000)+'</span>':'<span class="manual-glyph">'+icon('hand')+'</span>')+'</div><div><h2>Visualiza la técnica</h2><p>Recuerda la posición y el movimiento.<br>'+(session.delay?'La imagen aparece al terminar la cuenta.':'Toca cuando quieras comprobarla.')+'</p></div><div class="tap-hint">'+icon('hand')+'También puedes tocar para verla</div></div>';

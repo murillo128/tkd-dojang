@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the home screen and 14 previously corrected cards from the signed APK.
+"""Test the home screen, 74 practice cards and 14 regression screenshots from the signed APK.
 
 This focused browser check uses an isolated profile and assets extracted from the
 signed package. It does not emulate Android clipboard, keyboard or installation.
@@ -46,16 +46,20 @@ def main():
             browser_path = str(candidate)
     catalog = json.loads((PROJECT / 'data/catalog.json').read_text())['techniques']
     by_id = {row['id']: row for row in catalog}
-    ordered = [row['id'] for row in catalog if row['id'] in REGRESSION_CARDS]
-    assert len(ordered) == len(REGRESSION_CARDS) == 14 and DEFERRED not in ordered
+    ordered = [row['id'] for row in catalog]
+    assert len(ordered) == len(by_id) == 74
+    assert REGRESSION_CARDS <= by_id.keys() and len(REGRESSION_CARDS) == 14
+    assert DEFERRED in by_id and DEFERRED not in REGRESSION_CARDS
     apk_sha256 = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     release = json.loads(args.release_report.read_text())
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
-    assert release['versionCode'] == VERSION_CODE and release['reviewUiUnchanged']
-    assert not release['changedImagesSince1_3_1'] and not release['changedMetadataSince1_3_1']
+    assert release['versionCode'] == VERSION_CODE and release['reviewScriptUnchanged']
+    assert release['illustrationRendererUpdated']
+    assert not release['changedImagesSince1_3_2'] and not release['changedMetadataSince1_3_2']
     assert release['unchangedIllustrationCount'] == 74 and release['deferredUnchanged'] == [DEFERRED]
     errors = []
     cards = []
+    board_boxes = {}
 
     with tempfile.TemporaryDirectory(prefix='dojang-packaged-cards-') as scratch:
         web = Path(scratch) / 'web'
@@ -132,27 +136,29 @@ def main():
                 for ident in ordered:
                     if page.locator('.question-face').count():
                         page.locator('.name-panel').click()
-                    svg = page.locator('.diagram-board .technique-illustration')
-                    svg.wait_for()
+                    svg = page.locator('.diagram-board svg.technique-illustration[data-ready="true"]')
+                    svg.wait_for(timeout=10000)
                     assert svg.get_attribute('data-technique') == ident
                     assert page.locator('.technique-name').inner_text() == by_id[ident]['name']
-                    assert svg.locator('image').count() == 1, 'Legacy fallback used for ' + ident
+                    assert svg.locator(':scope > image').count() == 1, 'Legacy fallback used for ' + ident
                     checks = page.evaluate('''id => {
                       const d=window.TKD_ILLUSTRATION_DATA[id];
                       const svg=document.querySelector('.diagram-board .technique-illustration');
                       const paths=[...svg.querySelectorAll('.motion-arrows > g > path')].map(e=>e.getAttribute('d'));
                       const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};};
-                      return {image:svg.querySelector('image').getAttribute('href'), imageSha256:d.imageSha256,
+                      return {image:svg.querySelector(':scope > image').getAttribute('href'), imageSha256:d.imageSha256,
                         expectedPaths:(d.arrows||[]).map(p=>p.d), paths,
                         arrowsVisible:getComputedStyle(svg.querySelector('.motion-arrows')).display!=='none',
                         caption:document.querySelector('.answer-caption').textContent,
                         expectedCaption:d.description, captionBox:box('.answer-caption'),
                         noteBox:box('.answer-note'), nameBox:box('.technique-name'), panelBox:box('.name-panel'),
                         controlsBox:box('.practice-actions'), imageBox:box('.diagram-board .technique-illustration'),
+                        boardBox:box('.diagram-board'), expectedImage:d.image,
                         width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth};
                     }''', ident)
                     assert checks['paths'] == checks['expectedPaths'], ident + ': arrow paths differ'
-                    assert checks['arrowsVisible'], ident + ': arrows hidden'
+                    assert not checks['paths'] or checks['arrowsVisible'], ident + ': arrows hidden'
+                    assert checks['image'] == checks['expectedImage'], ident + ': wrong image reference'
                     assert checks['caption'] == checks['expectedCaption'], ident + ': caption differs'
                     assert checks['imageSha256'] == release['imageSha256'][ident]
                     assert checks['captionBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': caption overlaps name'
@@ -160,6 +166,12 @@ def main():
                     assert checks['nameBox']['bottom'] <= checks['controlsBox']['top'] + 2, ident + ': name overlaps controls'
                     assert checks['controlsBox']['bottom'] <= checks['height'] + 2, ident + ': controls clipped'
                     assert checks['scrollWidth'] <= checks['width'] + 1, ident + ': horizontal overflow'
+                    box = checks['boardBox']
+                    assert 0 <= box['top'] < box['bottom'] <= checks['height'], (ident, box)
+                    assert 0 <= box['left'] < box['right'] <= checks['width'], (ident, box)
+                    reference = board_boxes.get(ordered[0], box)
+                    assert all(abs(box[edge]-reference[edge]) < 0.5 for edge in reference), (ident, reference, box)
+                    board_boxes[ident] = box
                     if ident == 'pum-22':
                         assert len(set(checks['paths'])) == len(checks['paths']) == 2, 'Kolcho Maki requires two distinct arrows'
                         toggle = page.locator('.artwork-controls [data-action="toggle-arrows"]:visible')
@@ -169,17 +181,19 @@ def main():
                             toggle.click()
                             assert toggle.get_attribute('aria-pressed') == pressed
                             assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
-                            assert svg.locator('image').get_attribute('href') == checks['image']
-                            assert svg.locator('image').is_visible()
+                            assert svg.locator(':scope > image').get_attribute('href') == checks['image']
+                            assert svg.locator(':scope > image').is_visible()
                         assert svg.locator('.motion-arrows > g > path').count() == 2
-                    screenshot = args.out / (ident + '-con-flechas.png')
-                    page.screenshot(path=str(screenshot), animations='disabled')
-                    cards.append({'id':ident, 'name':by_id[ident]['name'], 'imageSha256':checks['imageSha256'],
-                        'arrowCount':len(checks['paths']), 'arrowsVisible':True, 'arrowPathsMatchPackagedData':True,
-                        'caption':checks['caption'], 'controlsVisible':True,
-                        'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
-                        'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
+                    if ident in REGRESSION_CARDS:
+                        screenshot = args.out / (ident + '-con-flechas.png')
+                        page.screenshot(path=str(screenshot), animations='disabled')
+                        cards.append({'id':ident, 'name':by_id[ident]['name'], 'imageSha256':checks['imageSha256'],
+                            'arrowCount':len(checks['paths']), 'arrowsVisible':checks['arrowsVisible'], 'arrowPathsMatchPackagedData':True,
+                            'caption':checks['caption'], 'controlsVisible':True,
+                            'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
+                            'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
                     page.locator('[data-action="answer"][data-known="true"]').click()
+                assert len(board_boxes) == 74 and len(cards) == 14
                 assert not errors, errors
                 browser_version = browser.version
                 browser.close()
@@ -187,17 +201,19 @@ def main():
             server.shutdown()
             server.server_close()
     report = {'version':VERSION, 'apkSha256':apk_sha256,
-        'scope':'Home layout, timer in settings, 14 regression cards and decoding of all 74 packaged images.',
+        'scope':'Home screen, timer settings, 74 practice card layouts at 393 × 800 and 14 regression screenshots.',
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
         'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
         'kolchoMakiTwoArrowsToggleVerified':True,
         'imageCount':74, 'allImagesDecodedInChromium':True, 'images':image_results,
+        'practiceBoards':{'viewport':[393,800], 'stableBounds':True, 'boundsById':board_boxes},
         'regressionCards':cards, 'javascriptErrors':errors,
         'validation':'Chromium with reduced motion and isolated localStorage; not an Android device/emulator. Arrow placement requires visual review.'}
     destination = args.out / 'packaged-card-verification.json'
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'report':str(destination),'version':VERSION,'apkSha256':apk_sha256,
-                      'decodedImages':74,'capturedCards':len(cards),'javascriptErrors':errors},indent=2))
+                      'decodedImages':74,'measuredBoards':len(board_boxes),
+                      'capturedCards':len(cards),'javascriptErrors':errors},indent=2))
 
 
 if __name__ == '__main__':

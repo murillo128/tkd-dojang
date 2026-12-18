@@ -16,8 +16,8 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.2'
-PREVIOUS_VERSION = '1.3.1'
+VERSION = '1.3.3'
+PREVIOUS_VERSION = '1.3.2'
 previous_qa = ROOT / 'tools' / 'fixtures' / PREVIOUS_VERSION
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
@@ -64,14 +64,18 @@ def card_name(page):
     return page.locator('.debug-technique-name').inner_text()
 
 
-def assert_card(page, index):
+def assert_card(page, index, board_heights=None):
     assert card_name(page) == catalog[index]['name'], (index, card_name(page))
-    assert page.locator('.debug-board svg image').count() == 1
+    assert page.locator('.debug-board svg > image').count() == 1
     assert str(index + 1) + ' de 74' in page.locator('.debug-heading').inner_text()
     assert page.locator('.question-face').count() == 0
+    if board_heights is not None:
+        board_heights[index] = page.locator('.debug-board').evaluate('el => el.offsetHeight')
 
 
 def snapshot(page, name):
+    if page.locator('.debug-board').count():
+        page.wait_for_selector('.debug-board svg[data-ready="true"]')
     page.screenshot(path=str(args.out / name), animations='disabled', full_page=True)
 
 
@@ -147,20 +151,22 @@ try:
         action(page,'settings').click()
         snapshot(page,'01-configuracion-revision.png')
         enter_review(page)
-        assert_card(page,0)
+        # Compare normal cards only. Opening the note editor intentionally changes the layout.
+        board_heights = {}
+        assert_card(page,0,board_heights)
         assert action(page,'debug-prev').is_disabled()
         snapshot(page,'02-revision-en-orden.png')
         passed('Settings opens all 74 techniques in catalog order, immediately illustrated, independent of study filters')
 
         action(page,'debug-ok').click()
-        assert_card(page,1)
+        assert_card(page,1,board_heights)
         action(page,'debug-bad').click()
         first_note = 'Revisar el apoyo del pie y la orientación de la cadera.'
         page.locator('#debug-note').fill(first_note)
         assert_editor_layout(page,'phone')
         snapshot(page,'03-anotar-sin-tapar-figura.png')
         action(page,'debug-note-save').click()
-        assert_card(page,2)
+        assert_card(page,2,board_heights)
         action(page,'debug-prev').click()
         assert_card(page,1)
         action(page,'debug-bad').click()
@@ -184,7 +190,7 @@ try:
         action(page,'debug-bad').click()
         page.locator('#debug-note').fill(special_note)
         page.locator('.debug-editor-head [data-action="debug-note-save"]').click()
-        assert_card(page,3)
+        assert_card(page,3,board_heights)
         assert page.evaluate('window.__xss || 0')==0
         passed('Closing the note saves it with the correct technique and advances, retaining Spanish, quotes, lines and emoji safely')
 
@@ -198,7 +204,7 @@ try:
         assert page.locator('#debug-note').is_visible()
         assert page.locator('#debug-note').input_value()==draft_note
         assert page.evaluate('window.TKDNativeBack()') is True
-        assert_card(page,4)
+        assert_card(page,4,board_heights)
         action(page,'debug-bad').click()
         action(page,'debug-note-save').click()
         assert_card(page,5)
@@ -219,7 +225,7 @@ try:
         # Visit every remaining card in order. Collect evidence from rendered names,
         # rather than changing storage or moving the cursor in test-only code.
         for index in range(5,74):
-            assert_card(page,index)
+            assert_card(page,index,board_heights)
             if catalog[index]['id']=='def-08':
                 arrow=page.locator('.debug-board .motion-arrows')
                 assert arrow.locator('path').count()>0
@@ -228,7 +234,8 @@ try:
                 action(page,'toggle-arrows').click()
                 assert arrow.evaluate("e=>getComputedStyle(e).display")!='none'
                 action(page,'zoom-illustration').click()
-                assert page.locator('.illustration-zoom svg image').count()==1
+                page.wait_for_selector('.illustration-zoom svg[data-ready="true"]')
+                assert page.locator('.illustration-zoom svg > image').count()==1
                 action(page,'close-modal').click()
                 assert_card(page,index)
                 passed('Arrows and illustration enlargement remain usable within the ordered review')
@@ -257,6 +264,8 @@ try:
         assert page.evaluate("JSON.parse(localStorage.getItem('dojang3.settings'))")==original_prefs
         assert page.evaluate("JSON.parse(localStorage.getItem('dojang3.session'))")==original_session
         passed('All 74 cards complete in order and automatically copy one structured JSON; study progress, preferences and saved practice remain intact')
+        assert len(board_heights) == 74 and min(board_heights.values()) > 0 and len(set(board_heights.values())) == 1, board_heights
+        passed('All 74 review cards use one board height at 393 × 800', board_heights[0])
 
         before=page.evaluate('window.__nativeCopies.length')
         action(page,'debug-copy').click()

@@ -16,7 +16,7 @@ Elige el grado máximo y uno o varios grupos. Cada práctica recorre las técnic
 
 Usa **La sé** o **Repasar** para valorar cada respuesta. El catálogo permite buscar por nombre, ampliar la ilustración, activar las flechas y consultar el programa. Las ilustraciones generadas son ayudas de estudio. Puedes revisar las 74 fichas en orden desde **Ajustes → Modo depuración**, anotar correcciones y copiar el resultado en JSON.
 
-La versión 1.3.2 compacta la cabecera y mantiene fijos el grado y las acciones mientras se desplaza la lista. El catálogo también mantiene visibles los filtros y el buscador.
+La versión 1.3.3 presenta las 74 posturas sobre un fondo blanco uniforme. En práctica y depuración, el recuadro conserva la misma altura al cambiar de técnica y se adapta al girar el dispositivo. La ilustración completa y sus flechas mantienen las proporciones originales.
 
 ## Compilar
 
@@ -36,16 +36,21 @@ El código de la interfaz y los recursos que se empaquetan están en `web/`. Pue
 
 El catálogo, las descripciones y la correspondencia entre fichas e imágenes se mantienen en `data/`. Las 74 ilustraciones WebP y las cinco páginas de consulta se incluyen en `web/images/`. Si cambias una ilustración, una flecha o una descripción, ejecuta `python3 tools/build_illustrations.py` para regenerar el manifiesto y los datos de la interfaz. El PDF original es opcional y solo se usa al regenerar las páginas de consulta con `tools/prepare_content.py` y PyMuPDF.
 
-Para ejecutar las pruebas de la interfaz en Chromium, usa un entorno virtual con Python y Playwright.
+El visor genera una máscara local para cada fondo y la aplica dentro del SVG en práctica, depuración, ficha y ampliación. Las flechas se dibujan en una capa independiente. Así se conservan los WebP originales y las referencias de las revisiones que ya están guardadas.
+
+Para ejecutar las pruebas de la interfaz en Chromium, usa un entorno virtual con Python, Playwright y Pillow.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python3 -m pip install playwright
+python3 -m pip install playwright pillow
 python3 -m playwright install chromium
 python3 tools/test_home.py
 python3 tools/test_app.py
 python3 tools/test_debug_review.py
+python3 tools/test_frames.py
 ```
 
 También puedes indicar un Chromium ya instalado con `TKD_TEST_BROWSER`. Las pruebas cubren la navegación táctil, los tiempos de revelado, el progreso, el catálogo y la revisión ordenada. Usan datos sintéticos de `tools/fixtures/` para probar la recuperación de una revisión anterior. Los informes locales se escriben en `qa/`. El teclado y el portapapeles de Android se simulan en estas pruebas.
+
+`test_frames.py` compara las dimensiones de las 74 fichas en nueve tamaños de pantalla, tanto en práctica como en depuración. A 393 × 800 píxeles también comprueba en las capturas que la figura sea visible y que el fondo sea blanco a ambos lados de los límites de la ilustración. Para medir el fondo se ocultan las flechas, que pueden llegar hasta el borde.

@@ -256,3 +256,57 @@
 .illustration-zoom.zoomed svg{width:1000px;height:1500px;max-width:none}
 @media(max-height:700px){.diagram-board:has(.technique-illustration){min-height:140px}.artwork-controls{margin-top:2px}.artwork-controls button{min-height:27px;font-size:9px}.answer-caption{margin-top:3px}}
 @media(orientation:landscape) and (max-height:550px){.diagram-board:has(.technique-illustration){min-height:110px}.answer-caption{display:none}.artwork-controls{margin-top:2px}}
+
+/* One surface for the whole board, across practice, review, details and zoom.
+   Contain the complete 2:3 artwork, with the same white behind its empty space. */
+:root{--pose-white:#fff}
+.practice .diagram-board,.debug-review .debug-board,.modal .detail-diagram,.modal .illustration-zoom{
+  background:var(--pose-white);border:0;padding:0;
+}
+.technique-illustration{display:block;background:var(--pose-white)}
+.technique-illustration:not([data-ready]){opacity:0}
+.diagram-tag{background:transparent;color:#727a7c}
+.modal .detail-diagram{height:clamp(230px,52vh,420px);min-height:0;max-height:none}
+.modal .detail-diagram .technique-illustration{height:100%;width:100%}
+.modal .illustration-zoom{border-radius:14px}
+
+/* Allocate text space by viewport, independently of the current technique. */
+.practice{
+  --heading-size:clamp(22px,6.6vw,35px);
+  --caption-space:61px;
+}
+.practice .name-panel{padding:10px 20px 11px}
+.practice .name-meta{margin:0 0 4px}
+.practice .technique-name{
+  display:flex;align-items:center;justify-content:center;
+  height:calc(var(--heading-size)*2.36);font-size:var(--heading-size);
+}
+.practice .technique-name.long{font-size:clamp(18px,5.6vw,29px)}
+.practice .answer-face{
+  display:grid;grid-template-columns:100%;justify-items:center;animation:none;
+  grid-template-rows:minmax(0,1fr) 36px var(--caption-space) 30px;
+}
+.practice .diagram-board{height:100%;min-height:0}
+.practice .answer-face .artwork-controls{margin:0}
+.practice .answer-caption{
+  margin:0;padding:0;line-height:1.38;align-self:center;max-height:100%;overflow:auto;
+  text-wrap:pretty;
+}
+.practice .answer-caption.dense{font-size:12px;line-height:1.25}
+@media(max-height:700px){
+  .practice{--heading-size:clamp(21px,6.6vw,25px);--caption-space:52px}
+  .practice .name-panel{padding:8px 16px}
+  .practice .answer-face{grid-template-rows:minmax(0,1fr) 30px var(--caption-space) 28px}
+  .practice .answer-caption.dense{font-size:10px}
+}
+@media(max-width:359px){
+  .practice .technique-name.long{font-size:17px}
+  .practice .answer-caption{font-size:11px}
+  .practice .answer-caption.dense{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  .practice .answer-face{grid-template-rows:minmax(0,1fr) 30px 0 24px}
+  .practice .answer-note{grid-row:4}
+  .practice .technique-name,.practice .technique-name.long{height:auto;max-height:none;font-size:clamp(18px,3.2vw,25px)}
+  .practice .name-panel{padding:8px 16px 18px}
+}

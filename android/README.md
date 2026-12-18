@@ -1,6 +1,6 @@
 # Contenedor Android
 
-Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.3.2` (código 10).
+Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.3.3` (código 11).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
@@ -29,29 +29,34 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.3.1 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.3.2 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.3.1.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.3.2.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.3.2-verification.json`. Exige que se
+La primera comprobación genera `qa/release-1.3.3-verification.json`. Exige que se
 mantengan el identificador de aplicación, el certificado, el código nativo y el
-modo de depuración de la versión 1.3.1. Compara los bytes y metadatos de las 74
+script de revisión de la versión 1.3.2. Compara los bytes y metadatos de las 74
 ilustraciones con los del APK anterior y comprueba la integración con el portapapeles.
-Los cambios admitidos en la interfaz se limitan a `app.js` y `styles.css`.
+Los cambios de presentación afectan a `app.js`, `styles.css`, `illustrations.js`
+y `debug-review.css`. En `index.html`, la política de contenido permite imágenes
+locales `blob:` para las máscaras. Los WebP originales conservan sus hashes SHA-256.
 
-La segunda comprobación genera `qa/revision-1.3.2/packaged-card-verification.json`
-y capturas del inicio y de las 14 fichas corregidas en la versión anterior.
+La segunda comprobación genera `qa/revision-1.3.3/packaged-card-verification.json`
+y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1.
 Verifica que el temporizador se configura en Ajustes, que conserva su valor al
 recargar y que en una pantalla pequeña se desplaza la lista mientras la cabecera,
-el grado y el botón de inicio permanecen fijos. Chromium abre las 74 imágenes y
-comprueba la disposición de las 14 fichas, además de las dos flechas de Kolcho Maki.
+el grado y el botón de inicio permanecen fijos. Chromium abre las 74 fichas en una
+pantalla de 393 × 800 píxeles CSS. Para cada técnica, espera a que la ilustración
+esté lista y comprueba que las cuatro coordenadas del recuadro coincidan con las
+de la primera ficha con una tolerancia inferior a medio píxel. También comprueba
+los textos, las flechas y los controles, incluido el doble trazado de Kolcho Maki.
 Estas pruebas no ejecutan la instalación, el portapapeles ni el teclado en Android.
 
 ## Integración con la interfaz
