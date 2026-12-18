@@ -1,0 +1,16 @@
+{
+  "pum-02": {
+    "arrows": [
+      {
+        "d": "M 78 32 Q 90 15 70 8",
+        "kind": "action",
+        "label": "Defensa alta abierta"
+      },
+      {
+        "d": "M 23 32 Q 57 40 91 28",
+        "kind": "action",
+        "label": "Golpe de canto interior al cuello"
+      }
+    ]
+  }
+}

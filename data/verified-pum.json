@@ -1,0 +1,865 @@
+[
+  {
+    "id": "pum-01",
+    "name": "Kibon Chumbi",
+    "alias": "Gibon-junbi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=35"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Preparación básica: pies paralelos y dos puños separados delante del bajo abdomen.",
+    "stance": "Naranji Sogui, anchura aproximada de hombros.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "No hay impacto.",
+    "fistsHands": "Puños cerrados naturalmente, pulgares fuera; sin tocarse, delante del cinturón, codos suavemente flexionados.",
+    "hipsFeet": "Pies y rodillas paralelos hacia delante, peso repartido, hombros sobre cadera.",
+    "promptPoseEn": "Final gibon-junbi ready posture, frontal. Feet parallel about shoulder-width, both soles flat, knees soft, pelvis level and torso vertical. Two properly closed fists in front of lower abdomen at belt level, slightly separated, backs of fists forward/upward and palms toward the body. Arms form a relaxed oval, elbows mildly bent, shoulders down. Fingers curled inside fists, thumbs lie outside the index and middle fingers. No fighting guard, no wide squat.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 39 30 Q 31 37 38 45",
+          "kind": "action"
+        },
+        {
+          "d": "M 61 30 Q 69 37 60 45",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-02",
+    "name": "Chebipum Mok Chigui",
+    "alias": "Jebipum-sonnal-an-chigi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=276",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Bloqueo abierto sobre la frente y golpe de canto contrario al cuello, simultáneos.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Canto del meñique de la mano atacante; canto/antebrazo exterior en la defensa alta.",
+    "fistsHands": "Izquierda abierta sobre frente con palma al frente; derecha abierta al cuello con palma arriba. Dedos unidos, pulgares recogidos, muñecas rectas.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final swallow knife-hand strike. Left foot forward in a stable long front stance. Left open hand and forearm form an upward roof above the forehead, wrist higher than elbow, with space above the head; straight wrist, blocking palm facing forward/outward, not flat toward the ceiling. The little-finger edge protects above. Right open knife hand finishes in front at throat height after an inward arc, palm up, fingers joined and thumb tucked. Right elbow remains slightly bent. Both hands belong to anatomically connected arms. Hip and shoulder rotation is modest and coordinated with the planted feet; do not point both knees sideways while the torso faces front.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 67 34 Q 81 18 58 7",
+          "kind": "action"
+        },
+        {
+          "d": "M 69 23 Q 59 20 44 24",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      276,
+      277
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-03",
+    "name": "Momtong Piochok Palkup Chigui",
+    "alias": "Momtong-pyojeok-palgup-chigi",
+    "referenceUrls": [
+      "https://go.snapkick.app/techniques/palgup-pyojeok-chigi",
+      "https://go.snapkick.app/assets/techniques/palgup-pyojeok-chigi.mp4",
+      "https://www.masterkeyver.com/chigi.php",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=268",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "El codo izquierdo golpea la palma derecha a altura media. El puño izquierdo se dirige hacia el codo derecho y los antebrazos quedan casi paralelos, uno por delante del otro.",
+    "stance": "Ap Kubi derecho: pie derecho delante con rodilla flexionada; pie izquierdo detrás completamente apoyado.",
+    "camera": "Vista frontal ligeramente oblicua y elevada, con separación visible entre los planos de ambos antebrazos.",
+    "contactSurface": "Punta del codo izquierdo contra la palma derecha abierta, a altura media.",
+    "fistsHands": "El antebrazo izquierdo activo vuelve casi horizontal hacia el codo derecho; su puño cerrado apunta en esa dirección y la muñeca continúa la línea del antebrazo. El antebrazo derecho receptor pasa por delante, casi paralelo al izquierdo, hasta la palma abierta que recibe el codo izquierdo. Dedos receptores juntos y extendidos, pulgar recogido, sin agarrar el codo.",
+    "hipsFeet": "Pie derecho adelantado, rodilla flexionada en la dirección del pie; pierna izquierda detrás y talón apoyado. Cadera y tronco giran de forma coordinada, con espalda erguida y peso estable.",
+    "promptPoseEn": "Final middle target elbow strike with LEFT elbow and RIGHT forward Ap Kubi. The open RIGHT PALM receives the LEFT ELBOW point. LEFT FOREARM returns transversely and almost horizontally toward the RIGHT ELBOW; the closed LEFT FIST points toward that opposite elbow. RIGHT receiving forearm runs in the opposite direction in front and nearly parallel to the active left forearm. Keep both forearms close in depth, at middle height, with visible continuous shoulder-elbow-forearm-wrist chains and normal lengths. Sleeves continue around elbows and end only at wrists. Closed fist wrist neutral, target fingers joined and extended without gripping. Front right foot planted with aligned bent knee, rear left foot planted, natural coordinated hips and torso. Lightly elevated frontal oblique camera.",
+    "motionArrow": {
+      "description": "El codo izquierdo llega a la palma derecha con giro coordinado de cadera.",
+      "coordinateSystem": "0–100 de ancho y alto; ajustado sobre la ilustración revisada 1.2.2.",
+      "paths": [
+        {
+          "d": "M 80 27 Q 87 34 74 36",
+          "kind": "action",
+          "label": "Codo hacia la palma"
+        },
+        {
+          "d": "M 65 46 Q 50 53 34 47",
+          "kind": "rotation",
+          "label": "Giro de cadera"
+        }
+      ]
+    },
+    "ambiguity": "La ficha muestra la ejecución con el codo izquierdo y el pie derecho adelantado; también puede practicarse al lado contrario.",
+    "visualReferencePages": [
+      268,
+      269
+    ],
+    "illustrationStatus": "Illustration visually reviewed for 1.2.2 against the explicit user correction: fist toward opposite elbow, forearms almost parallel, connected anatomy and elbow-to-palm contact. Independent second review completed.",
+    "shortDescriptionEs": "Antebrazos casi paralelos: codo a la palma y puño hacia el codo contrario.",
+    "verificationComment": "La instrucción anterior de llevar el puño al pecho se retiró tras la corrección explícita del usuario. La imagen definitiva dirige el puño del brazo activo hacia el codo contrario y mantiene los antebrazos casi paralelos en planos próximos. Se tomó la ejecución izquierda de las referencias originales de Snapkick para evitar mezclar lados. No se afirma certificación técnica de instructor."
+  },
+  {
+    "id": "pum-04",
+    "name": "Bituro Jansonnal Olgul Bakat Maki",
+    "alias": "Sonnal-eolgul-biteureo-makgi",
+    "referenceUrls": [
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=143",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=45"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Defensa alta exterior con la mano contraria a la pierna adelantada; torsión moderada.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Canto exterior de la mano derecha.",
+    "fistsHands": "Derecha abierta vertical, dedos a altura de ojos y palma al frente; izquierda cerrada en su cadera con palma arriba.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema. La torsión no cambia el apoyo de los pies ni invierte las rodillas.",
+    "promptPoseEn": "Final high twisting knife-hand block, as in Taegeuk 6. LEFT foot forward in long front stance and RIGHT hand blocking. Right elbow remains in front of right shoulder, bent about a right angle, forearm rising diagonally forward; fingers joined and pointing up at eye height, palm forward, thumb tucked. Left fist chambered at left waist palm up. Rotate the hip and shoulders enough to deliver the opposite-side block, without contorting the pelvis or turning the front knee across its foot. No overhead roof block: the open hand finishes in front of the face line.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 64 41 Q 29 42 32 19",
+          "kind": "action"
+        },
+        {
+          "d": "M 35 48 Q 50 54 65 48",
+          "kind": "rotation"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      143,
+      144
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-05",
+    "name": "Bo Chumok Chumbi",
+    "alias": "Bojumeok-junbi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Preparación con mano izquierda envolviendo el puño derecho, delante de la boca.",
+    "stance": "Moa Sogui: pies juntos y paralelos.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "No hay impacto.",
+    "fistsHands": "Derecha cerrada; izquierda abierta envuelve el puño derecho. Codos flexionados, manos a altura de boca, separadas de la cara.",
+    "hipsFeet": "Ambos pies juntos, rodillas sin bloqueo, pelvis y tórax al frente.",
+    "promptPoseEn": "Final covered-fist ready posture. Stand naturally with both feet together and parallel, body upright. RIGHT hand is a proper closed fist; LEFT open hand wraps around the outside of that right fist. The joined hands are centered in front of the mouth at mouth height, clearly away from the face. Both elbows bend and point down and slightly outward; shoulders relaxed. Do not straighten the arms, do not place hands at belt level, do not reverse the wrapping hands.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 50 41 Q 46 30 51 21",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-06",
+    "name": "Gawi Maki",
+    "alias": "Gawi-makgi",
+    "referenceUrls": [
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=183",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=47",
+      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1354&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord="
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Tijera: defensa baja del lado adelantado y defensa media interior con el brazo contrario.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Antebrazo exterior en la defensa baja; interior en la media.",
+    "fistsHands": "Dos puños cerrados. Izquierdo bajo ante el muslo; derecho a altura del hombro con palma hacia el ejecutante.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final scissors block. Left foot forward in long front stance. LEFT arm makes a low block, fist below belt and just forward of left thigh with a small gap; elbow not locked. RIGHT arm makes an inner-forearm outward middle block, right elbow down, right fist at shoulder height, palm side facing inward toward the performer. The two forearms remain in their own shoulder-width lanes, not crossed at the final position and not spread wide to the sides. Torso rotation follows the middle block, while front knee and foot stay aligned.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 60 24 Q 74 40 61 54",
+          "kind": "action"
+        },
+        {
+          "d": "M 45 45 Q 27 37 36 25",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      183,
+      184
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-07",
+    "name": "Dangkio Ollyo Murup Chigui",
+    "alias": "Dangyeo-ollyeo-mureup-chigi",
+    "referenceUrls": [
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=334",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "Rodilla elevada con la pierna plegada, mientras ambas manos completan la tracción descendente.",
+    "stance": "Apoyo sobre pierna izquierda; rodilla derecha elevada.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Rodilla de la pierna elevada.",
+    "fistsHands": "Dos puños cerrados tras el agarre, palmas abajo, a ambos lados de la rodilla elevada; brazos descienden de manera natural.",
+    "hipsFeet": "Pie de apoyo firme, rodilla alineada; pelvis avanza sin arquear exageradamente la zona lumbar; torso vertical.",
+    "promptPoseEn": "Final upward knee strike with pulling action. Balance on the LEFT leg, left sole planted and supporting knee soft. RIGHT knee is lifted in front to abdomen/chest height; right lower leg folds back under its thigh, toes point down naturally. Torso remains upright over the support and hips move slightly forward. Both hands have completed a downward pull and are closed fists beside the raised knee, palms down; neither fist rests on top of the knee. Both elbows and shoulders are anatomically relaxed and connected. This is a knee strike, not a front kick or a crane stance.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 17 74 Q 12 55 27 44",
+          "kind": "action"
+        },
+        {
+          "d": "M 22 27 Q 16 35 21 43",
+          "kind": "action"
+        },
+        {
+          "d": "M 48 28 Q 47 36 47 45",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": "La imagen congela el instante de rodillazo y tracción; no ilustra el apoyo posterior en Tuit Koa. El nivel exacto de las manos varía entre representaciones docentes. Comprobar contra la ejecución de la escuela.",
+    "visualReferencePages": [],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-08",
+    "name": "Piochok Chagui",
+    "alias": "Pyojeok-chagi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=19",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=336"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "Patada interior alcanza la palma contraria, que permanece como diana.",
+    "stance": "Apoyo sobre pierna izquierda; pierna derecha elevada hacia la palma izquierda.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Planta/borde interior del pie derecho contra la palma izquierda.",
+    "fistsHands": "Izquierda abierta y vertical a altura de cara como diana; derecha recogida de forma natural cerca de cintura.",
+    "hipsFeet": "Pie de apoyo permite el giro de la cadera hacia la diana; rodilla de apoyo sigue los dedos, sin torsión invertida.",
+    "promptPoseEn": "Freeze a right inward target crescent kick at contact. Stand on the LEFT leg with knee soft; rotate that supporting foot and pelvis naturally toward the kick target. The RIGHT leg rises in an inward crescent across the front of the body and its sole/inner edge meets the stationary open LEFT palm at face height. Left target hand is vertical, fingers together, arm extended with a soft elbow. Right knee nearly extends but is not hyperextended; right toes stay naturally lifted relative to the sole. Keep torso mostly upright with a small counterbalance lean. No extreme split, no supporting knee pointing opposite its toes.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 20 68 C 5 35 48 8 81 17",
+          "kind": "action"
+        },
+        {
+          "d": "M 25 95 Q 41 98 50 93",
+          "kind": "support"
+        }
+      ]
+    },
+    "ambiguity": "Se muestra contacto de la patada, no la posterior caída en Chuchum. La altura es ilustrativa, sin forzar hiperflexibilidad.",
+    "visualReferencePages": [],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-09",
+    "name": "Oe Santul Maki",
+    "alias": "Oe-santeul-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=51",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=178"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "Ap Kubi diagonal derecho: rodilla derecha flexionada y pie izquierdo retrasado. Brazo derecho abierto lateralmente con codo flexionado y antebrazo alto; brazo izquierdo en bloqueo bajo al lado del muslo izquierdo. Mirada hacia el bloqueo bajo; pelvis y tronco conservan la diagonal natural de la base.",
+    "stance": "Ap Kubi diagonal derecho, con mirada hacia el bloqueo bajo del lado izquierdo",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Antebrazo exterior abajo e interior en el lateral alto.",
+    "fistsHands": "Izquierda baja al lado del muslo izquierdo retrasado; derecha en ángulo de unos 90 grados al lado de la cabeza, puño a altura de sien. Muñecas neutras.",
+    "hipsFeet": "Base diagonal como en Taegeuk Pal Jang; la mirada hacia el brazo bajo no obliga a girar pelvis y pies hacia esa mano. Rodilla flexionada y pie delantero alineados, apoyo posterior firme.",
+    "promptPoseEn": "Final single-mountain block in diagonal RIGHT front stance, matching the second photo reference. Right knee bent over its right toes, left rear leg long, both soles planted. RIGHT upper arm opens laterally at shoulder height and its elbow bends about 90 degrees so the right forearm is upright beside the head, not above the forehead. LEFT arm makes a low block beside the left rear thigh with fist closed and a small thigh gap. The right raised fist and left low fist form the mountain outline. Gaze toward the LEFT low-block direction, with a natural modest head turn; torso and pelvis stay together oblique between the two arm directions rather than twisting 180 degrees. The stance itself remains diagonal and does not have to face the low hand. Do not turn the high arm into an overhead roof.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 35 33 Q 11 33 14 15",
+          "kind": "action"
+        },
+        {
+          "d": "M 65 28 Q 91 39 85 57",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": "Se representa la variante de base diagonal documentada fotográficamente en Técnica y Pumse (2003), con flexión derecha y brazo bajo al lado izquierdo. Algunas descripciones pedagógicas presentan el bloqueo bajo junto al muslo adelantado; la base debe enseñarse junto al contexto concreto del poomsae.",
+    "visualReferencePages": [
+      178,
+      179
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-10",
+    "name": "Dangkio Tok Jirugui",
+    "alias": "Dangyeo-teok-jireugi",
+    "referenceUrls": [
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=246",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Puño derecho asciende al mentón; la mano izquierda tira y queda junto al hombro contrario.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Nudillos del puño derecho.",
+    "fistsHands": "Puño de ataque vertical, palma hacia la cara propia; puño de tracción cerrado sobre hombro contrario, codo abajo.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final pulling chin uppercut. LEFT foot forward in a stable long front stance. RIGHT fist rises to the imaginary opponent chin level, right elbow down and bent, fist close to the front of the body, palm side facing the performer. LEFT hand is closed after pulling and rests near the right shoulder/upper chest, left elbow down rather than flared. Both fists are distinct and correctly formed, thumb outside. Coordinate a small hip turn with the uppercut. Do not depict a long straight punch or a boxing guard with both fists beside the face.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 41 44 Q 20 41 20 26",
+          "kind": "action"
+        },
+        {
+          "d": "M 22 17 Q 35 20 43 27",
+          "kind": "action"
+        },
+        {
+          "d": "M 35 51 Q 49 55 60 50",
+          "kind": "rotation"
+        }
+      ]
+    },
+    "ambiguity": "Ap Kubi corresponde a Taegeuk 8. En Taebaek se ejecuta conservando Tuit Kubi; no afirmar que Ap Kubi sea la única posición.",
+    "visualReferencePages": [
+      246,
+      247,
+      340,
+      372
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-11",
+    "name": "Tong Milgui Chumbi",
+    "alias": "Tongmilgi-junbi",
+    "referenceUrls": [
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=50",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=40",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=36"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Preparación de Koryo: manos verticales y palmas enfrentadas delante de la cara.",
+    "stance": "Naranji Sogui, pies paralelos.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "No hay impacto.",
+    "fistsHands": "Manos abiertas, dedos unidos ligeramente curvados, pulgares recogidos; palmas hacia dentro, no hacia la cámara.",
+    "hipsFeet": "Peso centrado, rodillas suaves, cadera y hombros paralelos al frente.",
+    "promptPoseEn": "Final Koryo log-pushing ready posture. Feet parallel at shoulder-width, body upright and symmetric. Raise both OPEN hands in front of the face with palms FACING EACH OTHER, not facing the camera. Fingers together and slightly curved inward, thumbs tucked, fingertips near eye/forehead level. Hands are about one head-width apart and clearly forward of the face; elbows remain bent and point down, creating a rounded frame around an imaginary vertical log. Wrists straight, shoulders relaxed. Do not draw a double forward palm strike, prayer hands or a triangle made by touching fingertips.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 40 42 Q 20 30 32 17",
+          "kind": "action"
+        },
+        {
+          "d": "M 60 42 Q 80 30 68 17",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      50
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-12",
+    "name": "Akumson Kalchebi",
+    "alias": "Ageumson-ap-chigi / Kaljaebi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=69",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=352"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Mano en arco proyectada a altura de cuello; mano contraria recogida.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Arco entre índice y pulgar, sin representar agarre real sobre una persona.",
+    "fistsHands": "Mano derecha abierta en arco, pulgar separado de los otros cuatro dedos; izquierda en puño sobre cintura, palma arriba.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final right arc-hand neck strike. LEFT foot forward in long front stance, right arm reaches forward at neck height with elbow softly extended. RIGHT hand forms a clear C-shaped arc: thumb separated from the four joined slightly curved fingers, the web between thumb and index facing the imaginary target. Orient the open arc toward the target as in the human pose reference, with a slight downward/oblique palm tilt and wrist aligned with forearm. LEFT fist chambered at left waist palm up. Show the hand shape clearly in three-quarter view. It must not be a flat knife hand, an open five-finger slap, a claw, or a closed fist.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 52 43 Q 63 23 78 19",
+          "kind": "action"
+        },
+        {
+          "d": "M 35 48 Q 48 53 62 47",
+          "kind": "rotation"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      352
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-13",
+    "name": "Murup Koki",
+    "alias": "Mureup-kkeokgi / Nulleo-kkeokgi",
+    "referenceUrls": [
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=354",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=44"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "Acción de palanca baja: mano delantera en arco y otra palma recogida hacia arriba bajo el codo.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Mano en arco y palma auxiliar; demostración individual sin articulación ajena.",
+    "fistsHands": "Derecha en arco al frente-abajo; izquierda abierta hacia arriba bajo el codo derecho, sin tocarlo ni confundirse con un refuerzo.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final solo poomsae knee-lock gesture, not a knee strike. LEFT foot forward in a front stance. RIGHT arm extends diagonally downward toward a low imaginary knee, elbow slightly bent, right hand in an arc with thumb separated from grouped fingers. LEFT elbow stays near the torso; left hand is open palm UP below and behind the right elbow, leaving visible space for an imaginary leg. The hands oppose each other as a pressing and lifting action, never merge. Spine upright, pelvis supported by the front stance, knees track the feet. No partner or broken limb.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 63 35 Q 83 41 74 53",
+          "kind": "action"
+        },
+        {
+          "d": "M 36 54 Q 32 47 42 44",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": "La ficha debe enseñar la silueta individual de Koryo. La aplicación real depende de agarre y distancia; no dibujar un codo apoyado en la mano como si fuera un bloqueo reforzado.",
+    "visualReferencePages": [
+      353,
+      354
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-14",
+    "name": "Piochok Jirugui",
+    "alias": "Pyojeok-jireugi",
+    "referenceUrls": [
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=242",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Puño alcanza la palma contraria a altura media, hacia un lateral.",
+    "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Nudillos frontales sobre la palma diana.",
+    "fistsHands": "Derecha en puño horizontal, palma abajo; izquierda abierta vertical recoge los nudillos, dedos juntos.",
+    "hipsFeet": "Rodillas siguen los pies; pelvis nivelada, tronco vertical y giro torácico pequeño cuando procede.",
+    "promptPoseEn": "Final target punch from horse stance. Both feet parallel and knees flexed, weight centered. Turn the chest moderately toward the performer LEFT while keeping the pelvis stable. RIGHT fist punches horizontally toward the left side at middle chest height into the OPEN LEFT palm; right arm nearly extended and left target elbow softly bent. The left palm visibly receives the right front knuckles, fingers joined. Right fist palm faces down, thumb outside. Head looks toward the hands. Maintain a natural waist rotation, not a torso twisted 180 degrees over forward-facing knees.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto; borrador que requiere ajuste sobre la imagen final",
+      "paths": [
+        {
+          "d": "M 68 43 Q 52 39 30 39",
+          "kind": "action"
+        },
+        {
+          "d": "M 62 60 Q 50 54 37 60",
+          "kind": "rotation"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      242,
+      243,
+      355
+    ],
+    "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
+  },
+  {
+    "id": "pum-15",
+    "name": "Chagun Dol Chogui",
+    "alias": "Jageun-doljjeogwi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=166",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "Bisagra pequeña: dos puños en un costado, superior vertical e inferior con palma arriba.",
+    "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "Preparación, sin impacto final.",
+    "fistsHands": "Puño derecho junto a cintura, palma arriba; izquierdo encima junto al mismo costado, dorso hacia delante, sin fundir los dedos.",
+    "hipsFeet": "Rodillas siguen los pies; pelvis nivelada, tronco vertical y giro torácico pequeño cuando procede.",
+    "promptPoseEn": "Final SMALL hinge preparation. Stable horse stance with both feet parallel, knees bent and torso upright. Both fists gather at the performer RIGHT waist, one above the other with a visible gap. Lower RIGHT fist is chambered palm UP. LEFT forearm crosses the lower abdomen; upper LEFT fist is VERTICAL with its BACK facing forward toward the viewer and palm toward the body. This upper-fist orientation is essential to distinguish small hinge from big hinge. Elbows compact and natural, wrists straight, fists not merged. No forward punch.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto; borrador que requiere ajuste sobre la imagen final",
+      "paths": [
+        {
+          "d": "M 29 44 Q 45 54 64 54",
+          "kind": "action"
+        },
+        {
+          "d": "M 69 45 Q 72 59 64 61",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": "Kukkiwon distingue el dorso del puño superior hacia delante en la bisagra pequeña y hacia arriba en la grande. La lámina de Gimnasio Lee muestra otra orientación; se prioriza Kukkiwon y la fotografía de Ángel/Yolanda. No traducir Doljjeogwi como piedra.",
+    "visualReferencePages": [
+      166,
+      167
+    ],
+    "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
+  },
+  {
+    "id": "pum-16",
+    "name": "Dangkio Are Pionson Kut Checho Chirugui",
+    "alias": "Dangyeo-arae-pyeonsonkkeut-jeocheo-jjireugi",
+    "referenceUrls": [
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=355",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Dedos de la mano derecha dirigidos abajo al frente, palma arriba; mano contraria en tracción.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Puntas de dedos de la mano atacante.",
+    "fistsHands": "Derecha abierta horizontal, dedos unidos y pulgar recogido; izquierda cerrada junto al hombro contrario.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final low inverted spear-hand thrust with pulling action. LEFT foot forward in long front stance. RIGHT arm extends diagonally forward and downward to low abdomen/groin height, right hand flat with PALM UP, four fingers together and straight, thumb tucked; wrist in line with forearm. LEFT hand closes after pulling and finishes near the right shoulder/upper chest, elbow pointing down. Face looks toward the low target. Keep the two shoulders and hips naturally coordinated. No downward-facing palm, no knife-hand sideways chop, no claw.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto; borrador que requiere ajuste sobre la imagen final",
+      "paths": [
+        {
+          "d": "M 65 42 Q 73 53 73 64",
+          "kind": "action"
+        },
+        {
+          "d": "M 32 33 Q 40 35 54 37",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      355,
+      357
+    ],
+    "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
+  },
+  {
+    "id": "pum-17",
+    "name": "Me Chumok Are Piochok Chigui",
+    "alias": "Mejumeok-arae-pyojeok-chigi",
+    "referenceUrls": [
+      "https://go.snapkick.app/techniques/mejumeok-pyojeok-chigi",
+      "https://www.taekwondo.dk/files/Dokumenter/Statisk/Pensum/Over_Sort/P1.doc",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=358",
+      "https://www.koreataekwondo.co.kr/ebook/2025/p_2025.pdf",
+      "https://www.ibiblio.org/cws/ctc/instructional.shtml"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "El canto del meñique del puño izquierdo golpea la base de la palma derecha, con ambas manos ante el bajo abdomen.",
+    "stance": "Moa Sogui, pies juntos y paralelos.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "Canto carnoso exterior del puño izquierdo, entre el meñique y la muñeca, contra la base de la palma derecha; nudillos delanteros libres.",
+    "fistsHands": "Puño izquierdo cerrado con el dorso visible al frente y el pulgar por fuera, alejado del contacto. La palma derecha se orienta hacia el canto inferior del puño y lo recibe cerca de su base; dedos juntos extendidos en diagonal hacia abajo, sin agarrar. Muñecas alineadas con los antebrazos y codos con flexión natural.",
+    "hipsFeet": "Pies juntos apoyados, tronco vertical, hombros relajados.",
+    "promptPoseEn": "Low target hammerfist, final Koryo movement 26. Stand upright with both feet together and parallel. LEFT closed fist has its dorsal surface facing the viewer and its thumb safely outside on the far radial side. The fleshy LITTLE-FINGER EDGE between little finger and wrist strikes the base of the OPEN RIGHT PALM. Place that palm below and against the long lower ulnar edge of the fist, rather than beside the front knuckles. The front knuckle row remains free, visibly separated from the recipient hand. Right fingers stay joined and extend diagonally down without wrapping or gripping; palm naturally turned toward the hammerfist. Hands low before the abdomen, neutral straight wrists, softly bent elbows, relaxed shoulders.",
+    "motionArrow": {
+      "description": "Dos arcos descendentes terminan en el contacto bajo del puño martillo con la palma.",
+      "coordinateSystem": "0–100 de ancho y alto; ajustado sobre la ilustración revisada 1.2.1.",
+      "paths": [
+        {
+          "d": "M 42 4 C 10 14 9 44 39 52",
+          "kind": "action",
+          "label": "Arco de la mano derecha"
+        },
+        {
+          "d": "M 58 4 C 90 14 91 44 68 51",
+          "kind": "action",
+          "label": "Arco del puño martillo izquierdo"
+        }
+      ]
+    },
+    "ambiguity": "La imagen muestra el contacto final; las dos flechas representan los arcos descendentes. El blanco es la base de la palma y la superficie que golpea es el canto del meñique.",
+    "visualReferencePages": [],
+    "illustrationStatus": "Illustration visually reviewed for 1.2.1, including independent second review of ulnar-edge contact, free front knuckles and natural wrists.",
+    "verificationComment": "Revisada a partir de la demostración original de Eva Sandersen (Snapkick, Koryo26) y la fotografía frontal de Koryo26 en el documento oficial DTaF. La fotografía DTaF es de baja resolución; no se atribuye un ángulo de giro numérico exacto. El dorso frontal describe la presentación del puño en esta imagen, no una conversión a Dung Chumok.",
+    "shortDescriptionEs": "Canto del meñique del puño izquierdo contra la base de la palma derecha."
+  },
+  {
+    "id": "pum-18",
+    "name": "Batagson Tok Chigui",
+    "alias": "Batangson-teok-chigi",
+    "referenceUrls": [
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=361"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Base de la palma proyectada al mentón, con dedos recogidos hacia atrás y mano contraria en cintura.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Talón/base de la palma derecha.",
+    "fistsHands": "Derecha abierta con dedos juntos y flexionados atrás; izquierda en puño a cintura, palma arriba.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Final right palm-heel chin strike. LEFT foot forward in a grounded front stance. RIGHT arm reaches toward an imaginary chin at lower-face height, elbow slightly bent. Right wrist extends back so the heel of the palm leads forward; fingers are together and bend backward/upward away from contact, thumb tucked to the side. The palm faces forward, not upward like an uppercut. LEFT fist is chambered at left waist palm up. Modest hip rotation, shoulder relaxed, torso upright and knees aligned with feet.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 50 42 Q 62 29 73 21",
+          "kind": "action"
+        },
+        {
+          "d": "M 35 48 Q 49 53 64 47",
+          "kind": "rotation"
+        }
+      ]
+    },
+    "ambiguity": "No confundir con Chebipum Tok Chigui, que añade un bloqueo alto simultáneo. Aquí el brazo contrario se recoge.",
+    "visualReferencePages": [],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-19",
+    "name": "Kumgang Maki",
+    "alias": "Geumgang-makgi",
+    "referenceUrls": [
+      "https://www.masterkeyver.com/seogi.php",
+      "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=363"
+    ],
+    "confidence": "medium-high",
+    "finalPoseEs": "En Jakdari sobre la pierna izquierda flexionada, elevar la rodilla derecha al frente y recoger el pie junto al interior de la rodilla de apoyo. El antebrazo izquierdo protege sobre la frente y el derecho bloquea abajo al lateral.",
+    "stance": "Jakdari/Hakdari Sogui; apoyo izquierdo y pierna derecha recogida.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Antebrazos exteriores: arriba y abajo.",
+    "fistsHands": "Izquierdo alto sobre frente; derecho bajo hacia su lateral, ambos puños cerrados y muñecas rectas.",
+    "hipsFeet": "Pie izquierdo completamente apoyado y rodilla izquierda flexionada. Rodilla derecha elevada al frente, sin abrirla al lateral; borde interno del pie derecho junto al interior de la rodilla izquierda y dedos hacia delante y abajo. Pelvis nivelada y centro de gravedad sobre el pie de apoyo.",
+    "promptPoseEn": "Final diamond block in a forward-knee crane stance. Balance on the LEFT sole, completely flat, with the supporting knee visibly bent and tracking its toes. Lift the RIGHT knee FORWARD directly in front of its hip, not out to the side. Fold the lower right leg underneath the raised thigh and bring the INNER ARCH/EDGE of the right foot beside the medial crook of the LEFT knee, heel near knee height and toes naturally forward and downward. Do not push the toe tips horizontally across into the support knee or open the right hip sideways. LEFT forearm protects above the forehead with wrist higher than elbow and a small gap above the head, upper fist palm forward/outward. RIGHT arm blocks low to the right side, fist below belt, with a clear gap from the raised thigh. Keep both fists closed and wrists straight, head looking toward low-block side. Upright spine, level pelvis and center of gravity above the support foot. Single full-body pose without text or baked-in arrows.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración 1.2.0",
+      "paths": [
+        {
+          "d": "M 70 36 Q 91 11 64 4",
+          "kind": "action",
+          "label": "Defensa alta"
+        },
+        {
+          "d": "M 34 31 Q 6 39 12 53",
+          "kind": "action",
+          "label": "Defensa baja"
+        },
+        {
+          "d": "M 26 93 Q 20 78 39 74",
+          "kind": "support",
+          "label": "Rodilla al frente y pie recogido"
+        }
+      ]
+    },
+    "ambiguity": "Se elige la versión del poomsae Keumgang en Hakdari. El nombre genérico también admite otras bases; no afirmar que siempre exige apoyo sobre una pierna.",
+    "visualReferencePages": [],
+    "illustrationStatus": "Revisada para 1.2.0: nueva base de Jakdari contrastada con fotografía; brazos conservados y flechas ajustadas.",
+    "shortDescriptionEs": "En Jakdari con la rodilla elevada al frente, un antebrazo protege arriba y el otro bloquea abajo."
+  },
+  {
+    "id": "pum-20",
+    "name": "Kun Dol Chogui",
+    "alias": "Keun-doljjeogwi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=168",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Bisagra grande: puño superior horizontal ante el torso y otro recogido en el mismo costado.",
+    "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "Preparación/bisagra; no dibujar un puñetazo recto completamente extendido.",
+    "fistsHands": "Puño derecho a cintura, palma arriba; izquierdo a nivel de plexo sobre el costado derecho, palma abajo y dorso arriba.",
+    "hipsFeet": "Rodillas siguen los pies; pelvis nivelada, tronco vertical y giro torácico pequeño cuando procede.",
+    "promptPoseEn": "Final BIG hinge posture in horse stance. Both feet parallel and knees flexed; torso vertical with a modest turn toward the performer RIGHT. RIGHT fist chambered at right waist, palm UP. LEFT forearm crosses horizontally in front of the upper abdomen/solar plexus; left fist ends above the right fist, with palm DOWN and BACK OF FIST UP. Left elbow remains bent about 90 degrees. Both fists vertically aligned near the same side, not spread apart and not touching. Head looks toward that side. Distinguish from SMALL hinge by the upper fist being horizontal rather than vertical.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 65 34 Q 47 28 34 36",
+          "kind": "action"
+        },
+        {
+          "d": "M 58 45 Q 44 53 30 45",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      168,
+      169
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-21",
+    "name": "Santul Maki",
+    "alias": "Santeul-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=52",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=172",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Dos brazos en U a ambos lados de la cabeza, con codos a altura de hombros. Se distinguen las rotaciones: palma derecha hacia atrás y palma izquierda hacia delante en este ejemplo con mirada a la derecha.",
+    "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
+    "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
+    "contactSurface": "Antebrazo exterior de un lado e interior del otro, según la dirección de la acción.",
+    "fistsHands": "Puños a altura de sien, muñeca recta. En el ejemplo mirando a la derecha: palma derecha hacia atrás/cuerpo, palma izquierda hacia delante, distinguiendo bloqueo con cara externa e interna; no dos palmas idénticas.",
+    "hipsFeet": "Rodillas siguen los pies; pelvis nivelada, tronco vertical y giro torácico pequeño cuando procede.",
+    "promptPoseEn": "Final mountain block in a wide but natural horse stance. Feet parallel, knees bent symmetrically and aligned with toes, pelvis level. Both upper arms extend laterally at shoulder height and both elbows bend about 90 degrees, making a clear broad U. Forearms vertical and parallel, fists at temple level and wrists straight; neither fist rises above the head. Important asymmetry: RIGHT fist palm faces backward toward the performer (back of fist visible to a frontal viewer), because that arm executes the outer-forearm side block. LEFT fist palm faces forward away from the torso for the inner-forearm side block. Rotate the forearms to achieve these opposing orientations, without bending either wrist. Proper fists with thumbs outside, shoulders not shrugged. Head looks to the performer right, while torso and pelvis remain substantially forward with only a mild natural rotational finish. Do not draw a double overhead block or crossed arms.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 40 31 Q 6 40 13 17",
+          "kind": "action"
+        },
+        {
+          "d": "M 60 31 Q 94 40 87 17",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      172,
+      173
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  },
+  {
+    "id": "pum-22",
+    "name": "Kolcho Maki",
+    "alias": "Kolcho Maki (denominación española del programa)",
+    "referenceUrls": [
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=371",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+      "https://www.youtube.com/watch?v=Q4dYdFRbE4U"
+    ],
+    "confidence": "medium",
+    "finalPoseEs": "Instante representativo de desvío circular con mano abierta antes de la tracción y el contraataque.",
+    "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Mano/antebrazo desvían, sin impacto duro final.",
+    "fistsHands": "Derecha abierta, dedos juntos y muñeca suavemente orientada al enganche; codo flexionado, izquierda recogida.",
+    "hipsFeet": "Rodilla delantera sigue el segundo dedo; pie anterior hacia la técnica, posterior abierto moderadamente, cadera y tórax coordinados sin torsión extrema.",
+    "promptPoseEn": "Show a representative instant of the flowing Kolcho parry from Taebaek, not an exaggerated hard final block. LEFT foot forward in front stance. RIGHT elbow stays in front of the body, bent roughly 120 degrees; right open hand has swept inward and down on a compact circular path, ending in front of the lower chest with fingers together and hand ready to hook/grasp. Wrist bends only mildly and naturally, never at an impossible angle. LEFT fist near left waist, ready for the following punch. Torso turns a little with the parry, front knee remains over front foot. No frozen wide knife-hand high block.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 57 29 C 35 25 27 41 50 42",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": "Es una transición fluida y no tiene una parada de impacto final. Se conserva Kolcho del PDF sin atribuir una equivalencia moderna inequívoca. La ilustración debe rotularse como instante representativo, con enlace a referencia; confirmar detalle de mano con la escuela.",
+    "visualReferencePages": [
+      371,
+      372
+    ],
+    "illustrationStatus": "Ilustración revisada como instante de técnica fluida; anatomía, apoyos y manos inspeccionados; flecha ajustada."
+  },
+  {
+    "id": "pum-23",
+    "name": "An Palmok Kumgang Momtong Maki",
+    "alias": "Anpalmok-geumgang-momtong-makgi",
+    "referenceUrls": [
+      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord=",
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=372"
+    ],
+    "confidence": "high",
+    "finalPoseEs": "Bloqueo alto con brazo posterior y bloqueo exterior medio de antebrazo interior con brazo adelantado.",
+    "stance": "Tuit Kubi: pie izquierdo delante, derecho atrás a aproximadamente 90 grados, mayor carga atrás.",
+    "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
+    "contactSurface": "Antebrazo exterior arriba; antebrazo interior en la defensa media.",
+    "fistsHands": "Derecho sobre frente con muñeca más alta que codo; izquierdo medio con codo abajo y puño a altura del hombro, palma hacia el propio cuerpo.",
+    "hipsFeet": "Ambas rodillas flexionadas y alineadas con sus pies; pelvis sobre apoyo posterior y pecho de tres cuartos, sin cambiar a Ap Kubi.",
+    "promptPoseEn": "Final inner-forearm middle diamond block in LEFT-leading back stance. Left foot forward, right foot rear at about a right angle; both knees bent and most weight visibly over the rear leg. RIGHT arm makes an upward roof block above the forehead, wrist higher than elbow with a clear head gap; upper fist palm faces outward/front. LEFT elbow points down and stays bent; left forearm rises for an inner-forearm outward middle block, left fist at shoulder level with palm toward performer. Show both closed fists and straight wrists. Chest and pelvis form a natural oblique back-stance alignment. Do not square hips forcibly, do not make a long front lunge, and do not leave the arms crossed in the final position.",
+    "motionArrow": {
+      "coordinateSystem": "0–100 de ancho y alto, ajustado a la ilustración generada",
+      "paths": [
+        {
+          "d": "M 39 41 Q 8 16 42 6",
+          "kind": "action"
+        },
+        {
+          "d": "M 56 47 Q 56 33 70 28",
+          "kind": "action"
+        }
+      ]
+    },
+    "ambiguity": null,
+    "visualReferencePages": [
+      372
+    ],
+    "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
+  }
+]

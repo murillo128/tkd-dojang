@@ -1,0 +1,815 @@
+[
+  {
+    "id": "def-01",
+    "name": "Are Maki",
+    "alias": "Arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Antebrazo izquierdo en defensa baja frente al muslo adelantado; codo casi extendido y puño separado de la pierna. Puño derecho recogido junto a la cintura, palma arriba.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Arae-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Left arm finishes diagonally downward before the left thigh, elbow softly extended. Left fist stays roughly two fist widths off the thigh, knuckles forward/downward and outer forearm presented to the incoming low attack. Right fist is firmly chambered palm-up at the right waist; right elbow behind the ribs, not flared. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño activo cerrado y muñeca recta; puño contrario palma arriba en la cintura.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 45 31 Q 88 30 88 54",
+          "kind": "action",
+          "label": "Descenso desde el hombro contrario"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-01.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-02",
+    "name": "Momtong Maki",
+    "alias": "Momtong-makgi (mismo brazo y pie)",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Bloqueo interior con el brazo izquierdo, coincidente con la pierna adelantada. Puño frente a la línea central, algo por debajo del hombro; codo flexionado y dirigido hacia abajo.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Momtong-makgi (mismo brazo y pie). Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. LEFT arm is the active inward middle block, SAME side as left front foot. Left elbow stays below the wrist, bent roughly 100 degrees, left wrist and closed fist finish on the centerline just below shoulder height. Palm side of the left fist faces the athlete; back of fist faces the target. Do not draw a punch or a horizontal forearm across the whole chest. Right fist chambers palm-up at right waist. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño izquierdo centrado, palma hacia el cuerpo; derecho palma arriba en la cintura.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 82 34 Q 80 19 57 27",
+          "kind": "action",
+          "label": "De fuera hacia el centro"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-02.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-03",
+    "name": "Olgul Maki",
+    "alias": "Eolgul-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Antebrazo izquierdo por encima y por delante de la frente, en diagonal; muñeca próxima a la línea central. El puño no queda pegado a la cabeza. Derecha recogida en cintura.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Eolgul-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Left upper arm rises beside the head with elbow bent; left forearm forms a diagonal protective roof approximately 45 degrees above the forehead, about one fist width away. Left wrist is near the facial centerline; left fist is above forehead level. Palm side of fist faces outward toward the target, outer forearm is the protective surface. Right fist chambers palm-up at right waist. The blocking forearm must not be vertical next to the ear and must not cover the eyes. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño alto cerrado, palma hacia fuera; muñeca alineada. Puño derecho recogido.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 29 40 Q 17 16 41 6",
+          "kind": "action",
+          "label": "Ascenso diagonal"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-03.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-04",
+    "name": "Momtong An Maki",
+    "alias": "Momtong-an-makgi (brazo contrario al pie)",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Bloqueo interior con el brazo derecho y la pierna izquierda adelantada. Puño derecho en el eje del tronco, codo debajo y flexionado. Mano izquierda recogida.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Momtong-an-makgi (brazo contrario al pie). Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. RIGHT arm makes the inward middle block while LEFT foot remains forward: the active arm is opposite the lead leg. Right elbow bends roughly 100 degrees below its wrist. Right wrist and fist finish at the torso centerline just below shoulder height, palm side toward the athlete and back of fist toward the target. Left fist chambers palm-up at left waist. Hips rotate naturally with the right shoulder, not against planted knees. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo derecho",
+    "fistsHands": "Puño derecho al centro, palma hacia el cuerpo; puño izquierdo palma arriba en la cintura.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 18 34 Q 17 20 45 27",
+          "kind": "action",
+          "label": "De fuera hacia el centro"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-04.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-05",
+    "name": "Jansonnal Momtong Bakat Maki",
+    "alias": "Han-sonnal-momtong-bakkat-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Mano izquierda abierta en defensa exterior media; canto hacia el exterior, dedos a la altura del hombro y codo flexionado. Puño derecho en la cintura.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Han-sonnal-momtong-bakkat-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left hand is an outward middle KNIFE HAND block. Left elbow remains bent about 100 degrees and below the hand; fingertips end just below shoulder height at the left outer boundary of the torso, not far outside it. Left palm faces obliquely forward/downward, little-finger edge leads outward, wrist straight. Right hand is a CLOSED fist at right waist, palm up; do not make a two-hand guarding block. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Canto externo de la mano izquierda",
+    "fistsHands": "Izquierda abierta, dedos unidos y pulgar recogido. Derecha cerrada en la cintura.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 53 33 Q 58 18 89 22",
+          "kind": "action",
+          "label": "Apertura hacia fuera"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-05.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-06",
+    "name": "Sonnal Momtong Maki",
+    "alias": "Sonnal-momtong-makgi / sonnal-geodeureo-bakkat-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Defensa media con mano izquierda abierta y una segunda mano abierta delante del plexo. El codo adelantado está flexionado; la mano de apoyo no se pega al pecho.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Sonnal-momtong-makgi / sonnal-geodeureo-bakkat-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left hand makes the outward middle KNIFE HAND block, fingers together just below left shoulder height, elbow about 100 degrees and wrist straight. The RIGHT hand is also OPEN, palm UP, held horizontally in front of solar plexus with only a hand-thickness gap to the chest; its wrist is near centerline and its fingertips point toward the left elbow. Right forearm lies across the upper abdomen, elbow about 90 degrees. Both arms are visible and do not touch or cross each other. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Canto externo de la mano izquierda; mano derecha de apoyo",
+    "fistsHands": "Ambas abiertas. Adelantada con canto exterior; mano de apoyo horizontal, palma arriba ante el plexo.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 51 31 Q 66 17 89 20",
+          "kind": "action",
+          "label": "Mano activa hacia fuera"
+        },
+        {
+          "d": "M 12 37 Q 10 48 44 41",
+          "kind": "support",
+          "label": "Apoyo hacia el plexo"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-06.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-07",
+    "name": "Momtong Bakat Maki",
+    "alias": "Bakkat-palmok-momtong-bakkat-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+      "https://www.masterkeyver.com/makgi.php",
+      "https://www.masterkeyver.com/resources/Kukkiwon/M-Bakkatmakki.jpg?timestamp=1407390145841"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Antebrazo izquierdo en bloqueo exterior medio, puño a la altura del hombro y en el límite lateral del cuerpo. Puño derecho en cintura. El antebrazo activo termina pronado, con la fila de nudillos transversal y los dedos plegados hacia abajo, manteniendo recta la muñeca.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Bakkat-palmok-momtong-bakkat-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left forearm finishes in an outward middle block. Elbow bent about 100 degrees, down beneath wrist; fist just below shoulder height at the outer edge of the torso. The active left forearm completes its axial pronation: the fist palm faces obliquely down, its back faces obliquely up/inward, and the outer forearm forms the blocking surface; preserve a neutral straight wrist. Right fist chambers palm-up at right waist. Do not confuse this with an inner-forearm block or an inward middle block. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization. FINAL ROTATION PRIORITY: match the referenced Kukkiwon photograph. Fully pronate the active left forearm so the four knuckles form a transverse nearly horizontal row, flexed phalanges descend, palm faces obliquely downward, back of hand obliquely up/inward, and outside-wrapped thumb lies on the inward/lower side. No thumb-up handle grip or vertically stacked fingers. Rotate the forearm/hand unit without bending the wrist. The opposite fist stays palm-up.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño activo izquierdo con pronación final completa: fila de nudillos transversal, falanges plegadas descendentes, cara palmar oblicuamente abajo y dorso oblicuamente arriba/hacia el cuerpo. Muñeca recta, sin flexión. Puño derecho recogido, palma arriba en la cintura.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 47 29 Q 59 16 79 19",
+          "kind": "action",
+          "label": "Interior hacia exterior"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-07.webp"
+    },
+    "ambiguity": null,
+    "rotationPhotoReference": "https://www.masterkeyver.com/resources/Kukkiwon/M-Bakkatmakki.jpg?timestamp=1407390145841",
+    "rotationAudit": "Corrected after direct comparison to Kukkiwon photograph; active fist pronated, auxiliary fist supinated."
+  },
+  {
+    "id": "def-08",
+    "name": "Olgul Bakat Maki",
+    "alias": "Bakkat-palmok-eolgul-bakkat-makgi",
+    "referenceUrls": [
+      "https://www.jitae.lv/userfiles/events/78/BASIC_TAEKWONDO_TECHNIQUES_AND_TERMINOLOGY.pdf#page=49",
+      "https://www.bluedragontkd.net/learn-taekwondo/makki-blocking/",
+      "https://snapkick.app/techniques/eolgul-bakkat-makgi",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Bloqueo exterior alto: puño izquierdo a la altura de los ojos, cierre compacto y giro final del antebrazo; muñeca recta y codo flexionado por debajo del puño.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Bakkat-palmok-eolgul-bakkat-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Left forearm makes a HIGH OUTWARD block beside the left side of the head. Left elbow bent about 100 degrees, below wrist; left fist at forehead/eye height, just outside the face silhouette. The left fist is compact and finishes with a moderate forearm rotation, palm obliquely outward/down and back of hand obliquely upward/in toward the performer. The folded fingers descend obliquely down/forward from a transverse knuckle row. The thumb wraps firmly outside the folded index and middle fingers. Forearm inclines naturally toward the target; wrist remains neutral as a straight continuation of the forearm. Keep an anatomically LEFT hand; do not mirror the hand or invert its face by 180 degrees. Ulnar outside forearm is the blocking edge. Right fist is chambered palm-up at right waist. This is a lateral high block, not a roof over the forehead. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño izquierdo compacto, pulgar por fuera sobre los dedos plegados y cierre orientado oblicuamente hacia abajo y delante. El giro se hace con el antebrazo, sin doblar la muñeca. Puño derecho recogido, palma arriba.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 63 27 Q 60 0 84 4",
+          "kind": "action",
+          "label": "Apertura alta"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-08.webp"
+    },
+    "ambiguity": null,
+    "shortDescriptionEs": "Puño alto con el giro terminado, dedos bien cerrados y muñeca alineada.",
+    "verificationComment": "Revisión 1.2.3: comparación de Basic Taekwondo p49 foto2 (Olgul Bakkat) frente a foto3 (Anpalmok), junto con demostración de Snapkick para altura e inclinación. Se corrigen cierre y giro moderado del antebrazo, sin flexión de muñeca. La foto de 2003 rotulada Ampalmo se descarta como guía de esta variante. No se asignan grados de giro a partir de fotografías pequeñas."
+  },
+  {
+    "id": "def-09",
+    "name": "Gechio Are Maki",
+    "alias": "Hecheo-arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Ambos brazos descienden y se abren simétricamente frente a los muslos. Puños cerrados separados del cuerpo, sin llegar a una apertura lateral exagerada.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Hecheo-arae-makgi. Stand in narani-seogi: feet approximately shoulder-width apart, parallel and flat, toes forward, knees naturally extended but not locked. Pelvis, ribcage and face all forward, weight even, no rotated leg. Both arms finish downward in a low spreading block, slightly forward and outward before the corresponding thighs. Elbows almost extended but not locked, hands approximately two fist-widths away from thighs. Both fists are closed and their palm sides turn inward toward each other, outer forearm edges presented outward. Arms form a shallow inverted V; no fists chambered at waist and no crossed wrists in the FINAL pose. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Naranji sogui; ejemplo de aplicación",
+    "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
+    "contactSurface": "Bordes externos de ambos antebrazos",
+    "fistsHands": "Dos puños cerrados, palmas hacia dentro; brazos ya descruzados.",
+    "hipsFeet": "Pies paralelos y peso centrado; rodillas, pelvis y tronco orientados de frente.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 47 37 Q 33 47 21 55",
+          "kind": "action",
+          "label": "Abrir abajo a la izquierda"
+        },
+        {
+          "d": "M 53 37 Q 67 47 77 55",
+          "kind": "action",
+          "label": "Abrir abajo a la derecha"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-09.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-10",
+    "name": "Batagson Momtong Maki",
+    "alias": "Batangson-momtong-makgi (mismo brazo y pie)",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Talón de la palma izquierda delante del plexo, brazo flexionado y dedos hacia arriba; mismo lado que el pie adelantado. Derecha recogida en puño.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Batangson-momtong-makgi (mismo brazo y pie). Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. LEFT arm makes an inward palm-heel middle block, same side as the LEFT lead foot. Left palm heel ends on centerline around solar-plexus height, elbow bent and lowered. Hand is OPEN with fingers pointing upward and slightly back; palm faces obliquely across the body toward the right, with heel leading the inward action. This is not a knife-hand edge block and not a forward palm strike. Right fist chambers palm-up at the right waist. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist. The blocking palm has fingers together and pointing upward, wrist bent back only enough to present the heel of the palm; thumb tucked close, no claw shape. Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Talón de la palma izquierda",
+    "fistsHands": "Palma izquierda abierta y muñeca extendida; dedos juntos hacia arriba. Derecha cerrada en cintura.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 77 29 Q 75 23 55 27",
+          "kind": "action",
+          "label": "Palma hacia el centro"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-10.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-11",
+    "name": "Batagson Momtong An Maki",
+    "alias": "Batangson-momtong-an-makgi (brazo contrario al pie)",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Palma derecha hacia dentro frente al plexo, con la pierna izquierda adelantada. El talón de la mano bloquea y el brazo izquierdo se recoge a la cintura.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Batangson-momtong-an-makgi (brazo contrario al pie). Left foot lightly forward in beom-seogi tiger stance. Almost all weight rests on the bent right rear leg; right foot opens only about 30 degrees. Left forefoot touches the ground lightly with its heel raised; left knee is bent, not lifted as in a kick. Knees remain close, each tracking its foot. Pelvis and torso aim naturally toward the target without side bending. RIGHT arm makes the inward palm-heel middle block, OPPOSITE the LEFT leading foot in tiger stance. Right palm heel ends on centerline around solar-plexus height, elbow bent and below wrist. Fingers stay together pointing upward/slightly back; palm turns across the body toward the left and its heel leads the inward action. Left fist chambers palm-up at left waist. Do not lift the front knee off the ground. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.  The blocking palm has fingers together and pointing upward, wrist bent back only enough to present the heel of the palm; thumb tucked close, no claw shape. Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Bom sogui, pie izquierdo delante; ejemplo del 7.º Taegeuk",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Talón de la palma derecha",
+    "fistsHands": "Derecha abierta, dedos hacia arriba; izquierda cerrada junto a cintura.",
+    "hipsFeet": "Apoyo principal sobre la pierna posterior; metatarso delantero en el suelo y talón delantero levantado. Rodillas próximas y orientadas como los pies.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 20 31 Q 18 23 47 27",
+          "kind": "action",
+          "label": "Palma hacia el centro"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-11.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-12",
+    "name": "Sonnal Are Maki",
+    "alias": "Sonnal-arae-makgi / sonnal-geodeureo-naeryeo-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Mano izquierda abierta en bloqueo bajo delante del muslo; mano derecha abierta y horizontal delante del plexo.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Sonnal-arae-makgi / sonnal-geodeureo-naeryeo-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left arm makes a low KNIFE HAND block, elbow softly extended, hand held about two fist widths in front of left thigh. Left fingers together point diagonally down/forward, palm faces down, little-finger edge is the blocking surface. RIGHT hand stays OPEN and horizontal, palm UP, in front of solar plexus with a small gap; fingertips point toward the active elbow, wrist near body centerline. Do not draw both hands low or place the support at the hip. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Canto externo de la mano izquierda",
+    "fistsHands": "Izquierda abierta palma abajo; derecha abierta palma arriba ante plexo.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 47 28 Q 90 28 92 55",
+          "kind": "action",
+          "label": "Bloqueo bajo"
+        },
+        {
+          "d": "M 14 37 Q 10 49 40 43",
+          "kind": "support",
+          "label": "Apoyo al plexo"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-12.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-13",
+    "name": "Goduro Batagson Momtong An Maki",
+    "alias": "Geodeureo-batangson-momtong-an-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+      "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf#page=111"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Palma derecha en defensa interior media; el puño izquierdo queda inmediatamente bajo el codo derecho como refuerzo, con dorso arriba, palma abajo y muñeca recta. Pierna izquierda adelantada en bom sogui.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Geodeureo-batangson-momtong-an-makgi. Left foot lightly forward in beom-seogi tiger stance. Almost all weight rests on the bent right rear leg; right foot opens only about 30 degrees. Left forefoot touches the ground lightly with its heel raised; left knee is bent, not lifted as in a kick. Knees remain close, each tracking its foot. Pelvis and torso aim naturally toward the target without side bending. RIGHT arm makes an inward palm-heel middle block, opposite LEFT front foot. Open right palm heel at the body’s centerline near solar-plexus level, fingers together pointing up, palm turned inward toward left. LEFT hand forms a CLOSED fist and is held immediately UNDER the RIGHT ELBOW, not at right wrist, not on chest, not on its own hip. The LEFT supporting fist is fully PRONATED: back of hand UP beneath the right elbow, palm DOWN toward the floor, curled fingers descending and thumb wrapped outside on the underside. Keep the left wrist neutral and straight, aligned with the horizontal left forearm across the abdomen. This specific under-elbow support is not palm-up. Both bent arms have distinct elbows, wrists and anatomically connected hands. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.  The blocking palm has fingers together and pointing upward, wrist bent back only enough to present the heel of the palm; thumb tucked close, no claw shape. Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Bom sogui, pie izquierdo delante; ejemplo del 7.º Taegeuk",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Talón de palma derecha; puño izquierdo de apoyo",
+    "fistsHands": "Derecha abierta en defensa interior media; puño izquierdo de apoyo inmediatamente bajo el codo derecho, pronado con dorso arriba y palma abajo. Dedos cerrados y pulgar por fuera; muñeca recta alineada con el antebrazo horizontal, sin agarrar la muñeca activa.",
+    "hipsFeet": "Apoyo principal sobre la pierna posterior; metatarso delantero en el suelo y talón delantero levantado. Rodillas próximas y orientadas como los pies.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 21 27 Q 20 19 50 23",
+          "kind": "action",
+          "label": "Palma hacia dentro"
+        },
+        {
+          "d": "M 69 45 Q 57 51 39 46",
+          "kind": "support",
+          "label": "Refuerzo al codo"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-13.webp"
+    },
+    "ambiguity": null,
+    "rotationPhotoReference": {
+      "url": "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf#page=111",
+      "description": "Danish Taekwondo Federation official Taegeuk book, printed page111, movement7. Preface page2 credits photographs to Korean/English Kukkiwon Taekwondo textbooks. Inspected full page and original photograph crop. Low-resolution source supports position/orientation; no reconstructed detail."
+    },
+    "rotationAudit": {
+      "version": "1.2.0",
+      "status": "corrected",
+      "scope": "Only the supporting LEFT fist below the active RIGHT elbow.",
+      "finalOrientation": "Dorsum up, palm down, axial forearm pronation, neutral wrist.",
+      "imageReview": "Accepted after visual inspection: left support fist pronated, dorsal hand upper surface below right elbow, curled fingers downward, thumb outside underneath. Wrist remains neutral and continuous with horizontal forearm; active right open palm, elbows, tiger stance, feet, body, camera and character preserved. No arrows painted into image."
+    }
+  },
+  {
+    "id": "def-14",
+    "name": "Gechio Momtong Maki",
+    "alias": "Bakkat-palmok-hecheo-momtong-makgi",
+    "referenceUrls": [
+      "https://www.masterkeyver.com/makgi.php",
+      "https://www.masterkeyver.com/resources/Kukkiwon/M-Hecheomakki.jpg?timestamp=1447921667895",
+      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Dos antebrazos abiertos al medio, codos flexionados y puños dentro del contorno de hombros. Completar la pronación del antebrazo hasta orientar las palmas oblicuamente hacia abajo; la hilera de nudillos queda transversal y los dedos plegados descienden bajo ella. Mantener la muñeca recta y alineada con el antebrazo. La superficie de bloqueo es la cara externa del antebrazo.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Bakkat-palmok-hecheo-momtong-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Both elbows bend around 100 degrees in a symmetrical middle spreading block. Forearms rise forward from elbows, fists at or just below shoulder level, shoulder width apart. Both fists complete forearm pronation: palm surfaces face obliquely down, hand backs obliquely up, four knuckles form a transverse near-horizontal row and folded finger segments descend beneath it. Thumbs tuck outside across the lower index/middle fingers. Rotate each whole forearm–fist unit about its longitudinal axis; do not bend the wrist down or sideways. Present OUTER forearm edges outward, distinguishing this from an-palmok version. Elbows remain down and inside torso width; do not spread arms into a muscle-flexing mountain pose. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Bordes externos de ambos antebrazos",
+    "fistsHands": "Ambos puños pronados, con palmas oblicuamente hacia abajo y nudillos en hilera transversal. Pulgares por fuera sobre los dedos plegados. El giro sale del antebrazo; no doblar la muñeca. No confundir con An Palmok Gechio.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 50 33 Q 54 27 59 25",
+          "kind": "action",
+          "label": "Abrir antebrazo izquierdo"
+        },
+        {
+          "d": "M 50 33 Q 46 27 41 25",
+          "kind": "action",
+          "label": "Abrir antebrazo derecho"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-14.webp"
+    },
+    "ambiguity": null,
+    "shortDescriptionEs": "Antebrazos abiertos al medio, puños pronados con palmas hacia abajo y muñecas rectas."
+  },
+  {
+    "id": "def-15",
+    "name": "Okgoro Are Maki",
+    "alias": "Eotgeoreo-arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Antebrazos en X delante de la parte baja del abdomen. Puños cerrados, brazos extendidos sin bloqueo articular y cruce próximo a las muñecas.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Eotgeoreo-arae-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Both forearms cross into a clear X in front of the lower abdomen/groin, wrists close together, both fists closed. Left arm (same side as left front leg) passes on the OUTSIDE/front of the crossing. Elbows almost extended with slight softness, shoulders down; fists project low and forward, not at chest height. Keep the two forearms anatomically separate and show two wrists, not fused hands. Neither hand is chambered at waist. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Cara superior de los antebrazos, cerca de las muñecas",
+    "fistsHands": "Dos puños cerrados; cruce bajo con brazo del pie adelantado por fuera.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 30 33 Q 46 42 77 48",
+          "kind": "action",
+          "label": "Cruce bajo izquierdo"
+        },
+        {
+          "d": "M 72 33 Q 61 40 39 48",
+          "kind": "action",
+          "label": "Cruce bajo derecho"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-15.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-16",
+    "name": "Jan Sonnal Momtong Yop Maki",
+    "alias": "Han-sonnal-momtong-yeop-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "En chuchum sogui, brazo izquierdo hacia el lateral izquierdo del cuerpo con mano de canto a altura media. Mirada hacia esa mano; cadera y tronco permanecen alineados con la base.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Han-sonnal-momtong-yeop-makgi. Stand in juchum-seogi horse stance: feet parallel and about two foot-lengths apart, both knees bend symmetrically in the direction of their toes. Pelvis and chest stay forward and centered above the base. Turn only the head naturally to the left-side target. No backward knees, twisted waist or turned-out cartoon feet. Left arm extends toward the athlete's LEFT SIDE at middle height, elbow still bent about 100 degrees. Left KNIFE HAND wrist straight, fingers together and fingertips at shoulder height, little-finger edge directed along the lateral target line. Right fist chambers palm-up at right waist. Chest and pelvis stay mutually aligned forward over horse stance; head turns naturally left toward the block. The shoulders must not swivel 90 degrees away from the hips. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Chuchum sogui; aplicación lateral",
+    "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
+    "contactSurface": "Canto externo de la mano izquierda",
+    "fistsHands": "Mano izquierda abierta, canto hacia objetivo lateral; puño derecho en cintura.",
+    "hipsFeet": "Pies paralelos y rodillas flexionadas simétricamente. Cadera y tronco de frente; sólo mirada y brazo hacia el objetivo lateral.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 54 33 Q 65 19 88 22",
+          "kind": "action",
+          "label": "Bloqueo lateral"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-16.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-17",
+    "name": "Goduro Momtong Maki",
+    "alias": "Geodeureo-momtong-bakkat-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+      "https://www.masterkeyver.com/makgi.php",
+      "https://www.masterkeyver.com/resources/Kukkiwon/M-Geodeureomakki.jpg?timestamp=1406880640196"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Bloqueo medio exterior con puño izquierdo y brazo derecho de apoyo delante del plexo. Los dos puños están cerrados. El antebrazo activo termina pronado, con la fila de nudillos transversal y los dedos plegados hacia abajo, manteniendo recta la muñeca.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Geodeureo-momtong-bakkat-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left forearm performs an outward middle block with CLOSED fist just below shoulder height near outer torso edge; elbow bent about 100 degrees, left palm side faces obliquely down after full axial pronation. RIGHT arm provides support across upper abdomen: right CLOSED fist palm UP near body centerline below solar plexus, forearm approximately horizontal and elbow bent. Do not open either hand, and do not press support fist against the active wrist. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization. FINAL ROTATION PRIORITY: match the referenced Kukkiwon photograph. Fully pronate the active left forearm so the four knuckles form a transverse nearly horizontal row, flexed phalanges descend, palm faces obliquely downward, back of hand obliquely up/inward, and outside-wrapped thumb lies on the inward/lower side. No thumb-up handle grip or vertically stacked fingers. Rotate the forearm/hand unit without bending the wrist. The opposite fist stays palm-up.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño activo izquierdo con pronación final completa: fila de nudillos transversal, falanges plegadas descendentes, cara palmar oblicuamente abajo y dorso oblicuamente arriba/hacia el cuerpo. Muñeca recta, sin flexión. Puño auxiliar derecho palma arriba ante el plexo; no aplicarle la pronación del brazo activo.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 52 32 Q 66 19 81 22",
+          "kind": "action",
+          "label": "Exterior"
+        },
+        {
+          "d": "M 13 34 Q 9 46 34 43",
+          "kind": "support",
+          "label": "Apoyo"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-17.webp"
+    },
+    "ambiguity": null,
+    "rotationPhotoReference": "https://www.masterkeyver.com/resources/Kukkiwon/M-Geodeureomakki.jpg?timestamp=1406880640196",
+    "rotationAudit": "Corrected after direct comparison to Kukkiwon photograph; active fist pronated, auxiliary fist supinated."
+  },
+  {
+    "id": "def-18",
+    "name": "Goduro Are Maki",
+    "alias": "Geodeureo-arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Bloqueo bajo con el antebrazo izquierdo; puño derecho de apoyo delante del plexo. Ambos puños cerrados.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Geodeureo-arae-makgi. Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Left arm makes a low block before the left thigh, elbow softly extended; left CLOSED fist about two fist widths from thigh, palm down. RIGHT arm supports with CLOSED fist palm UP in front of solar plexus near centerline, not at the right hip; right forearm crosses upper abdomen. Outer left forearm edge is the low contact surface. Keep shoulders and pelvis together in natural back stance. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Borde externo del antebrazo izquierdo",
+    "fistsHands": "Puño bajo palma abajo; puño de apoyo palma arriba ante plexo.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 49 29 Q 89 29 85 55",
+          "kind": "action",
+          "label": "Bloqueo bajo"
+        },
+        {
+          "d": "M 17 33 Q 12 47 37 43",
+          "kind": "support",
+          "label": "Apoyo"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-18.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-19",
+    "name": "Jansonnal Are Maki",
+    "alias": "Han-sonnal-arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Mano izquierda de canto en bloqueo bajo delante del muslo adelantado. Mano derecha cerrada y recogida en cintura.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Han-sonnal-arae-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Left arm makes a single low KNIFE HAND block. Left hand open, fingers together and directed diagonally down/forward, palm down; little-finger edge leads the low block about two fist widths from left thigh, elbow softly extended. Right hand is a CLOSED fist chambered palm-UP at right waist. It is not a double knife-hand guard: rear hand stays at waist, not in front of solar plexus. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Canto externo de la mano izquierda",
+    "fistsHands": "Mano activa abierta palma abajo; contraria cerrada en cintura.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 47 29 Q 91 29 93 55",
+          "kind": "action",
+          "label": "Descenso de canto"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-19.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-20",
+    "name": "An Palmok Gechio Momtong Maki",
+    "alias": "An-palmok-hecheo-momtong-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Ambos antebrazos se abren al medio, con puños a la altura de hombros y palmas hacia el propio cuerpo. La rotación diferencia esta técnica del Gechio Momtong Maki externo.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of An-palmok-hecheo-momtong-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. Both arms form a symmetrical middle spreading block, elbows bent about 100 degrees and kept down, fists just below shoulder height and shoulder-width apart. Both fists are closed with PALM SIDES FACING THE ATHLETE, opposite the outer-forearm version. Present the inner/radial forearm edges toward outward contact. The two forearms rise almost vertically with a slight forward inclination; do not make a wide U above the head. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm.   Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Bordes internos/radiales de ambos antebrazos",
+    "fistsHands": "Dos puños con palmas hacia el cuerpo; codos debajo de las muñecas.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 50 33 Q 54 27 59 25",
+          "kind": "action",
+          "label": "Abrir hacia izquierda"
+        },
+        {
+          "d": "M 50 33 Q 46 27 41 25",
+          "kind": "action",
+          "label": "Abrir hacia derecha"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-20.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-21",
+    "name": "Batang Son Nulo Maki",
+    "alias": "Batangson-nulleo-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Mano izquierda abierta horizontal, palma hacia abajo, presionando delante del plexo o abdomen alto. El brazo queda flexionado y la mano derecha se recoge a la cintura.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Batangson-nulleo-makgi. Left foot forward in a natural ap-gubi front stance. Front toes aim at the target, rear foot turns out only about 30 degrees. The feet occupy separate narrow tracks, not a tightrope. Front knee bends over its toes; rear knee is extended without hyperextension and rear heel stays down. Pelvis, belt knot and ribcage turn together toward the technique; no corkscrew waist. LEFT hand makes a downward pressing palm-heel block in front of upper abdomen/solar plexus. Left palm is horizontal and faces the FLOOR; fingers are together and point across the body slightly to the right rather than drooping as a claw. Left elbow remains bent and close enough to body; hand roughly one to two fist widths forward from torso. Right fist chambers palm-up at right waist. Do not draw a vertical stop-sign palm, knife edge downward, or an extended low block by the thigh. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist. The blocking palm is horizontal, facing the floor; fingers together, thumb tucked, wrist stable and natural, not hanging down. Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Ap kubi izquierdo; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Talón de la palma izquierda dirigido al suelo",
+    "fistsHands": "Palma activa horizontal hacia abajo, dedos juntos; puño contrario recogido.",
+    "hipsFeet": "Rodilla adelantada sobre el pie; talón trasero apoyado. Cadera y hombros orientados conjuntamente hacia la técnica, sin retorcer el tronco.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 41 24 Q 34 29 37 39",
+          "kind": "action",
+          "label": "Presión descendente"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-21.webp"
+    },
+    "ambiguity": null
+  },
+  {
+    "id": "def-22",
+    "name": "Jan Sonnal Momtong Maki",
+    "alias": "Han-sonnal-momtong-an-makgi (interpretación contextual de Kumgang)",
+    "referenceUrls": [
+      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1357&menuLevel=3&menuNo=72"
+    ],
+    "confidence": "media: identidad inferida por contexto del programa",
+    "finalPoseEs": "Variante de Kumgang: mano izquierda de canto hacia el centro a altura media, codo flexionado y puño derecho recogido. El pie delantero y la cadera finalizan el giro juntos en tuit kubi.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Han-sonnal-momtong-an-makgi (interpretación contextual de Kumgang). Left foot forward in a natural dwit-gubi back stance. Front foot points to the target, rear right foot approximately perpendicular, both heels grounded and both knees bent in their own toe directions. Most weight is over the rear leg. Rear shoulder, hip and knee stack; pelvis and torso share a comfortable oblique orientation, while the head looks toward the target. Do not square the chest by twisting the knees. Illustrate the Keumgang inward KNIFE HAND middle block interpretation. Left arm folds inward; left elbow stays below its wrist, bent about 100 degrees. Left wrist finishes on body centerline, fingers together upward/obliquely forward at shoulder height. Rotate hand so its little-finger edge faces INWARD across center, with palm obliquely upward/inward, not the outward knife-hand guard. Right CLOSED fist chambers palm-up at right waist. Lead left foot and pelvis finish the pivot together in dwit-gubi; keep both knees tracking toes. Do not treat omission of direction in the source name as a new invented technique. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
+    "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
+    "contactSurface": "Canto externo de la mano izquierda",
+    "fistsHands": "Izquierda abierta de canto hacia dentro; derecha cerrada en cintura.",
+    "hipsFeet": "Pie delantero hacia la técnica y trasero en L; rodillas siguen las puntas. Peso atrás; hombro, cadera y rodilla traseros alineados. Tronco y pelvis comparten el giro.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 83 31 Q 77 21 43 24",
+          "kind": "action",
+          "label": "Hacia dentro: variante de Kumgang"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-22.webp"
+    },
+    "ambiguity": "El listado del PDF escribe Jan Sonnal Momtong Maki sin An/Bakat. Se ilustra sonnal-an-makgi de Kumgang por el contexto del tercer dan y la mención del manual RFET de Kumgang. Mostrar en la ficha «Variante hacia dentro de Kumgang»; no afirmar que el nombre aislado fija esa dirección."
+  },
+  {
+    "id": "def-23",
+    "name": "Sonnal Gechio Are Maki",
+    "alias": "Sonnal-hecheo-arae-makgi",
+    "referenceUrls": [
+      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+    ],
+    "confidence": "alta",
+    "finalPoseEs": "Ambas manos abiertas se separan abajo frente a los muslos; palmas hacia dentro y cantos hacia fuera. En esta ilustración los pies quedan juntos, como en la aplicación final de Taebaek.",
+    "promptPoseEn": "One adult anthropomorphic bear with realistic human limbs, illustrating the FINAL settled position of Sonnal-hecheo-arae-makgi. Stand in moa-seogi, feet together and parallel, soles flat, legs naturally extended. Knees, pelvis and chest all face forward with weight even. Both arms finish down and outward in a low spreading KNIFE HAND block, hands slightly forward of respective thighs. Fingers are together and point diagonally down, palms face INWARD toward each other, outer little-finger edges face outward. Elbows nearly extended but soft; hands stay about two fist widths from thighs. Both hands open, neither at waist, wrists no longer crossed. Keep upright centered body in moa-seogi. Every closed fist has all four fingers curled, thumb wrapped outside across index and middle fingers, never hidden inside; wrist neutral and aligned with forearm. Every knife hand has four fingers straight and together, slight natural flexion only, thumb tucked firmly along the side of the palm; no spread fingers, claws or bent wrist.  Freeze one pose only: no ghost limbs, no opponent, no text, no arrows baked into the image. Anatomy, feet, hip orientation and hand surfaces take priority over dramatization.",
+    "stance": "Moa sogui; ejemplo de final de Taebaek",
+    "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
+    "contactSurface": "Cantos externos de ambas manos",
+    "fistsHands": "Dos manos abiertas, palmas hacia dentro; dedos unidos y pulgares recogidos.",
+    "hipsFeet": "Pies juntos y paralelos; cuerpo vertical y sin torsión.",
+    "motionArrow": {
+      "coordinateSystem": "0–100, x left→right / y top→bottom on the image",
+      "requiresImageAlignment": false,
+      "paths": [
+        {
+          "d": "M 48 36 Q 29 49 18 59",
+          "kind": "action",
+          "label": "Abrir abajo izquierda"
+        },
+        {
+          "d": "M 52 36 Q 71 49 82 59",
+          "kind": "action",
+          "label": "Abrir abajo derecha"
+        }
+      ],
+      "note": "Trayectoria orientativa alineada al encuadre final generado. La punta queda junto a la mano activa o de apoyo; sin dibujar otra postura ni cubrir los dedos.",
+      "alignedTo": "web/images/techniques/def-23.webp"
+    },
+    "ambiguity": null
+  }
+]

@@ -1,0 +1,51 @@
+# Dojang 3 Dan
+
+Aplicación Android para practicar **74 técnicas de taekwondo hasta tercer dan**. Funciona sin conexión, sin cuentas y sin permisos de Android. El progreso y las correcciones se guardan en el dispositivo.
+
+| Grupo | 1.er dan | Hasta 2.º dan | Hasta 3.er dan |
+| --- | ---: | ---: | ---: |
+| Posiciones | 11 | 12 | 13 |
+| Defensas | 18 | 21 | 23 |
+| Ataques | 12 | 15 | 15 |
+| Movimientos PUM | 10 | 17 | 23 |
+| **Total** | **51** | **65** | **74** |
+
+## Practicar
+
+Elige el grado máximo y uno o varios grupos. Cada práctica recorre las técnicas elegidas en orden aleatorio y sin repeticiones. Toca la pantalla para ver la postura o espera cinco segundos. En **Ajustes → Tiempo para pensar** puedes cambiar la espera a un valor entre 1 y 60 segundos o elegir **Al tocar**. Una sesión guardada conserva su duración original.
+
+Usa **La sé** o **Repasar** para valorar cada respuesta. El catálogo permite buscar por nombre, ampliar la ilustración, activar las flechas y consultar el programa. Las ilustraciones generadas son ayudas de estudio. Puedes revisar las 74 fichas en orden desde **Ajustes → Modo depuración**, anotar correcciones y copiar el resultado en JSON.
+
+La versión 1.3.2 compacta la cabecera y mantiene fijos el grado y las acciones mientras se desplaza la lista. El catálogo también mantiene visibles los filtros y el buscador.
+
+## Compilar
+
+En Linux x86-64, con Python 3.10 o posterior y JDK 17, ejecuta desde la raíz del proyecto
+
+```bash
+python3 android/build.py
+```
+
+El script obtiene las herramientas necesarias durante la primera compilación y comprueba sus hashes. Genera y verifica `dist/Dojang-3-Dan.apk`, compatible desde Android 7.0. El [directorio Android](android/README.md) documenta la compilación, la firma y las comprobaciones de una actualización.
+
+**Firma local.** Al compilar por primera vez sin credenciales, el script genera una clave en `android/signing/`. Guárdala en privado junto con su contraseña. Para actualizar una instalación existente, utiliza la clave con la que se firmó esa instalación. Una clave nueva solo sirve para una instalación independiente.
+
+## Desarrollo y pruebas
+
+El código de la interfaz y los recursos que se empaquetan están en `web/`. Puedes probarlos en el navegador con `python3 -m http.server 8000 --bind 127.0.0.1 --directory web` y abrir [localhost:8000](http://localhost:8000/). El contenedor nativo está en `android/src/`.
+
+El catálogo, las descripciones y la correspondencia entre fichas e imágenes se mantienen en `data/`. Las 74 ilustraciones WebP y las cinco páginas de consulta se incluyen en `web/images/`. Si cambias una ilustración, una flecha o una descripción, ejecuta `python3 tools/build_illustrations.py` para regenerar el manifiesto y los datos de la interfaz. El PDF original es opcional y solo se usa al regenerar las páginas de consulta con `tools/prepare_content.py` y PyMuPDF.
+
+Para ejecutar las pruebas de la interfaz en Chromium, usa un entorno virtual con Python y Playwright.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tools/test_home.py
+python3 tools/test_app.py
+python3 tools/test_debug_review.py
+```
+
+También puedes indicar un Chromium ya instalado con `TKD_TEST_BROWSER`. Las pruebas cubren la navegación táctil, los tiempos de revelado, el progreso, el catálogo y la revisión ordenada. Usan datos sintéticos de `tools/fixtures/` para probar la recuperación de una revisión anterior. Los informes locales se escriben en `qa/`. El teclado y el portapapeles de Android se simulan en estas pruebas.

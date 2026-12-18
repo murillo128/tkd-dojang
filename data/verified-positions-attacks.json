@@ -1,0 +1,824 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-12-09",
+  "scope": "13 posiciones y 15 ataques del PDF del usuario",
+  "commonVisualRules": {
+    "character": "Oso antropomórfico con anatomía funcional humana, cinco dedos, pies humanos plantígrados sin garras; no patas de animal.",
+    "stanceArms": "Salvo Chariot, los brazos de las fichas de posiciones son una elección para dejar visible la base y no forman parte del nombre de la postura.",
+    "laterality": "Izquierda/derecha siempre anatómicas del personaje, no del espectador.",
+    "camera": "Cuerpo completo, manos y pies sin recortes; casi frontal o tres cuartos suave, evitando escorzos que oculten articulaciones.",
+    "arrows": "Las coordenadas son borradores, deben reajustarse a la imagen real. Flechas vectoriales separadas, no dibujadas por el generador.",
+    "limitations": "Contrastar postura creada contra referencia; estas especificaciones son interpretación técnica y no certificación del instructor."
+  },
+  "techniques": [
+    {
+      "id": "pos-01",
+      "name": "Chariot Sogui",
+      "alias": "Charyeot-seogi",
+      "referenceUrls": [
+        "https://studylib.es/doc/5367064/pumses-%E2%80%93-curso-actualizaci%C3%B3n-abril-2013",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "medium",
+      "finalPoseEs": "Atención erguida, pies juntos y paralelos, peso simétrico y brazos junto a los muslos.",
+      "stance": "Moa-seogi en el saludo actual de poomsae.",
+      "camera": "Frontal ligeramente elevado, sin perspectiva que oculte los pies.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Brazos estirados sin rigidez, puños suaves al costado, nudillos adelante; pulgares fuera de los dedos.",
+      "hipsFeet": "Caderas, rodillas, tobillos y puntas orientados al frente; pelvis neutra.",
+      "promptPoseEn": "Stand at attention, fully upright and facing the camera. Both bare human-shaped feet touch along their inner edges, heels AND toes together, toes point straight ahead. Knees straight but not hyperextended, legs side by side, weight equal. Arms hang straight at the sides of the thighs, hands softly closed with thumbs outside. Hips and shoulders face directly forward. Do not make a V with the feet. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "Las escuelas tradicionales también usan talones juntos y puntas en V. Se representa la atención en Moa descrita en la actualización federativa de 2013; el programa del usuario no precisa variante."
+    },
+    {
+      "id": "pos-02",
+      "name": "Moa Sogui",
+      "alias": "Moa-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=48",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Base cerrada: bordes internos de ambos pies juntos, piernas estiradas y cuerpo vertical.",
+      "stance": "Moa-seogi.",
+      "camera": "Frontal ligeramente elevado.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Puntas y rodillas al frente; pelvis centrada, pies completamente apoyados.",
+      "promptPoseEn": "Stand upright in a closed stance, both feet touching from heels through big-toe sides; feet point straight forward, legs straight naturally. Weight is equally distributed. Keep hips and shoulders front-facing and level. For this isolated stance demonstration, gently chamber both fists at the sides of the waist, palms upward and elbows pointing back. Both feet must be wholly visible. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "Moa define los pies; la posición de las manos varía con la técnica. Aquí los puños recogidos son una elección didáctica."
+    },
+    {
+      "id": "pos-03",
+      "name": "Naranji Sogui",
+      "alias": "Naranhi-seogi / Narani-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=49",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Pies paralelos separados por un largo de pie entre sus bordes internos; piernas rectas y peso 50/50.",
+      "stance": "Naranhi-seogi.",
+      "camera": "Frontal ligeramente elevado; ver la separación y las puntas de ambos pies.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Brazos relajados junto a los muslos, manos naturales: no confundir con preparación Kibon Chumbi.",
+      "hipsFeet": "Pelvis y hombros cuadrados al frente; rodillas hacia delante sobre pies paralelos.",
+      "promptPoseEn": "Face the camera directly. Stand upright with both feet parallel, their inner edges exactly one foot-length apart. Toes point straight forward, heels fully grounded; legs are straight without locked knees, weight evenly distributed. Hips, knees and shoulders face the same forward direction, pelvis level. Arms relaxed beside thighs, hands gently closed, not raised in a ready stance. Show all toes and the complete space between both feet. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-04",
+      "name": "Ap Sogui",
+      "alias": "Ap-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=50",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Paso corto natural; pie izquierdo delante, piernas casi rectas, peso equilibrado, pie posterior ligeramente abierto.",
+      "stance": "Ap-seogi izquierdo, paso de caminar. ",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie delantero al objetivo y posterior ~30° abierto. Tronco erguido con ángulo natural (~45°), coherente con pelvis y apoyos.",
+      "promptPoseEn": "Show a natural left-foot-forward walking stance, NOT a lunge. Left foot points toward the training direction; right foot is one natural walking step behind and angled outward about 30 degrees. Legs are almost straight with natural soft knees; equal weight on both fully grounded feet. Inner foot edges align along the travel line without the feet crossing. The pelvis and torso have a comfortable partial turn (roughly 30–45 degrees), coordinated with both legs. Keep both fists chambered lightly at the waist, palms up. View from near the front, offset enough to see the back heel. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-05",
+      "name": "Ap kubi Sogui",
+      "alias": "Ap-gubi / Ap-kubi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=52",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Base larga, rodilla anterior flexionada y pierna posterior estirada; ambos talones apoyados, peso predominantemente delante.",
+      "stance": "Ap-gubi izquierdo. ",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie anterior hacia el objetivo; posterior abierto ~30°. Separación transversal de uno a dos puños, sin equilibrio en una cuerda. Pelvis natural, no perpendicular al frente.",
+      "promptPoseEn": "Left-foot-forward long front stance. Left knee bends in the direction of the left toes; rear right leg remains straight but not hyperextended, heel flat. Front foot points forward; rear foot turns out about 30 degrees. Keep the two foot tracks about one to two fist-widths apart and the front-back stride distinctly longer than a walking stance. About 70 percent of body weight over the front leg. Torso upright, hips naturally about 30 degrees open rather than twisted, shoulders in agreement. Fists gently chambered at waist, palms up. Avoid an excessively deep squat or a floating back heel. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-06",
+      "name": "Tuit Kubi Sogui",
+      "alias": "Dwit-gubi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=53",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Base en L, ambas rodillas flexionadas, mayor parte del peso en la pierna posterior.",
+      "stance": "Dwit-gubi con pie izquierdo delantero y derecho de apoyo posterior.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie izquierdo al frente; pie derecho hacia su lado a 90°. Hombro, cadera y apoyo posterior apilados; rodillas acompañan cada pie.",
+      "promptPoseEn": "Adopt a left-foot-forward back stance: left foot points along the attack line and right rear foot points to the right, making an L at 90 degrees. Both knees bend, the rear knee tracking the rear toes, front knee tracking the forward toes. Keep both heels grounded and roughly 70 percent of the weight over the rear leg, hips lowered over that support; rear shoulder, hip, knee and ankle visually stack in a balanced alignment. Torso upright and naturally side-on, head looks along the forward foot. Do not face the torso fully front while turning only the legs. Hands lightly chambered at waist. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-07",
+      "name": "Uen Sogui",
+      "alias": "Wen-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=54",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Desde la base paralela, abrir sólo el pie izquierdo 90° hacia la izquierda; piernas rectas y apoyo simétrico.",
+      "stance": "Wen-seogi, base lateral izquierda.",
+      "camera": "Tres cuartos frontal alto suficiente para distinguir ambos pies.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie derecho conserva orientación inicial; pie izquierdo gira sobre el talón. La cadera acompaña ligeramente sin torcer una rodilla recta.",
+      "promptPoseEn": "Start from a parallel stance one foot-length wide. Rotate the anatomical LEFT foot outward 90 degrees around its heel; the RIGHT foot still points toward the original front. Both legs are upright, knees unlocked, weight equal. The left knee naturally follows the left toes, without corkscrewing the shin. The hips and upper body may turn gently toward the opened left side; do not make a deep back stance or an exaggerated 90-degree torso twist. Hands chambered at waist, eyes toward the opened side. The two feet clearly make an L. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Apertura del pie izquierdo",
+        "paths": [
+          {
+            "d": "M 60 97 Q 80 98 82 91",
+            "kind": "rotation",
+            "label": "Apertura del pie izquierdo"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-08",
+      "name": "Orun Sogui",
+      "alias": "Oreun-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=55",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Desde la base paralela, abrir sólo el pie derecho 90° hacia la derecha; piernas rectas y apoyo simétrico.",
+      "stance": "Oreun-seogi, base lateral derecha.",
+      "camera": "Tres cuartos frontal alto suficiente para distinguir ambos pies.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie izquierdo conserva orientación inicial; pie derecho gira sobre el talón. Cadera y rodilla derecha acompañan naturalmente.",
+      "promptPoseEn": "Start from a parallel stance one foot-length wide. Rotate the anatomical RIGHT foot outward 90 degrees around its heel; the LEFT foot still points toward the original front. Both legs remain upright, knees unlocked, weight equal. The right knee follows the right toes without twisting the shin. Hips and torso turn gently toward the opened right side, naturally, without a deep back stance. Hands chambered at waist, eyes toward the opened side. The two feet clearly make an L. This is the actual mirror-side movement of Wen-seogi, not a mirrored hand-only variation. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Apertura del pie derecho",
+        "paths": [
+          {
+            "d": "M 31 96 Q 13 98 11 91",
+            "kind": "rotation",
+            "label": "Apertura del pie derecho"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "La ficha WT de Oreun contiene una errata de texto (left heel); el dibujo y la descripción siguiente muestran correctamente que gira el pie derecho."
+    },
+    {
+      "id": "pos-09",
+      "name": "Tuit Koa Sogui",
+      "alias": "Dwi-kkoa-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=58",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Pierna que cruza por detrás apoyada en metatarso; pierna delantera soporta el peso, ambas rodillas flexionadas.",
+      "stance": "Dwi-kkoa-seogi: izquierda plantada, derecha cruza por detrás.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie principal abierto aproximadamente 45°. Pie cruzado detrás con talón alto; pantorrilla anterior y espinilla posterior próximas. No girar rodillas contra sus apoyos.",
+      "promptPoseEn": "Show a compact back-cross stance with LEFT foot fully planted as the main support, turned naturally outward around 45 degrees. The RIGHT leg crosses BEHIND the left calf, right ball of foot lightly touching the floor and right heel distinctly raised. Both knees bend naturally; the back shin approaches the front calf. Feet are only a fist-width apart. Keep pelvis low and centered over the planted left leg, shoulders aligned comfortably with pelvis. Hands at waist. Make the front/back leg overlap unambiguous and show both feet; do not draw fused knees or an impossible crossed pelvis. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Cruzar por detrás",
+        "paths": [
+          {
+            "d": "M 74 89 C 62 83 48 84 41 88",
+            "kind": "action",
+            "label": "Cruzar por detrás"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-10",
+      "name": "Bom Sogui",
+      "alias": "Beom-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=56",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Tigre: base corta, piernas flexionadas, peso casi todo atrás y sólo metatarso delantero apoyado.",
+      "stance": "Beom-seogi izquierdo. ",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pie posterior gira ~30°, delantero apunta al objetivo. Talón delantero elevado cerca de la línea de los dedos del posterior, cadera sobre el apoyo posterior.",
+      "promptPoseEn": "Short tiger stance, LEFT foot in front and RIGHT foot as the rear supporting leg. Right rear foot stays fully grounded and turns outward about 30 degrees; left foot points forward with ONLY the ball and toes on the floor, left heel clearly raised. Front heel lies near the line of rear toes. Both knees flex, kept naturally close without collapsing inward. Place almost all weight over the rear leg, trunk upright and pelvis coherent with the rear support. Both fists chambered gently at waist. Do not draw a long lunge or both heels down. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-11",
+      "name": "Chuchum Sogui",
+      "alias": "Juchum-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=51",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Jinete: pies paralelos, base amplia y rodillas flexionadas; tronco erguido y peso igual.",
+      "stance": "Juchum-seogi.",
+      "camera": "Frontal, ligero ángulo elevado para ver pies paralelos.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Pies separados aproximadamente dos largos de pie, puntas al frente. Rodillas flexionan hacia las puntas, sin colapsar hacia dentro; pelvis al frente.",
+      "promptPoseEn": "Front-facing horse-riding stance. Both feet lie on the same lateral line, parallel and approximately two foot-lengths apart, toes directly forward. Bend both knees equally while keeping knees tracking their own toes, not squeezed together; thighs need not be horizontal. Torso upright, pelvis level and front-facing, weight equal, both heels flat. Both fists chambered at sides of waist with palms upward. Do not turn the feet outward into a sumo squat and do not exaggerate squat depth. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Postura estática: no añadir una trayectoria inventada.",
+        "paths": [],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "pos-12",
+      "name": "Ap Koa Sogui",
+      "alias": "Ap-kkoa-seogi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=57",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html",
+        "https://www.stevenagetaekwondo.co.uk/downloads/kukkiwon-terminology.pdf#page=64"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Pie derecho cruzado por delante y al otro lado del izquierdo, apoyado en metatarso con talón elevado; pie izquierdo plano detrás, rodillas flexionadas y cuerpo equilibrado.",
+      "stance": "Ap-kkoa-seogi: izquierda de apoyo atrás, derecha cruza por delante hasta el lado contrario.",
+      "camera": "Vista frontal oblicua de unos 30–35°, con suficiente visión del suelo para distinguir el pie derecho cruzado en primer plano y el apoyo izquierdo detrás.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "El pie derecho pasa por delante del tobillo izquierdo y termina al otro lado, apoyado en metatarso con el talón elevado. El pie izquierdo conserva toda la planta en el suelo detrás y se abre de forma natural unos 30°. Separación compacta aproximada de un puño entre pies, tibia posterior cerca de pantorrilla anterior, ambas rodillas flexionadas y pelvis equilibrada sobre el apoyo principal. Las rodillas siguen la orientación natural de los pies; el cruce debe poder seguirse desde cadera a tobillo.",
+      "promptPoseEn": "Show compact Ap-kkoa-seogi, FRONT CROSS stance, from a frontal oblique camera about 30–35 degrees. The anatomical RIGHT leg crosses IN FRONT of the LEFT supporting leg. The RIGHT foot passes the left foot and lands on the opposite side: it is clearly on the RIGHT of the planted left foot in the picture and nearer the camera, with the right ball and forefoot on the floor and heel visibly raised. The right shin passes visibly in front of the left shin. The LEFT foot remains fully planted behind, heel down, gently turned out about 30 degrees. Keep about one fist-width between the feet, both knees naturally bent, rear shin near front calf, pelvis balanced over the supporting rear left leg and torso upright. The entire right leg crosses naturally, not just its thigh; do not return the right foot to its original side. Hands chambered gently at waist with palms up, thumbs outside and neutral straight wrists. Keep both feet readable. No text, arrows, footprints or insets.",
+      "motionArrow": {
+        "description": "El pie derecho pasa por delante del apoyo izquierdo y llega al lado contrario.",
+        "paths": [
+          {
+            "d": "M 26 92 C 34 97 48 99 61 98",
+            "kind": "action",
+            "label": "Cruzar por delante"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración revisada 1.2.1; trayectoria situada por delante de los pies, como capa SVG separada."
+      },
+      "verificationComment": "La ficha representa el cruce delantero con pie móvil sobre metatarso y apoyo posterior plano, conforme a la lámina Forward crossed stance de WT2014 (página física 57). Los brazos recogidos a cintura son una elección ilustrativa para mostrar la base; Ap-kkoa-seogi no prescribe esa posición de brazos.",
+      "ambiguity": "El pie que cruza apoya en metatarso; el pie de apoyo queda plano detrás. Los brazos recogidos a cintura permiten ver la base y no definen la posición.",
+      "illustrationStatus": "Illustration visually reviewed for 1.2.1: front crossing foot and rear support are visible.",
+      "shortDescriptionEs": "Pie derecho cruza por delante sobre metatarso; izquierdo plano detrás y rodillas flexionadas."
+    },
+    {
+      "id": "pos-13",
+      "name": "Jakdari Sogui",
+      "alias": "Hakdari-seogi",
+      "referenceUrls": [
+        "https://www.masterkeyver.com/seogi.php",
+        "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Equilibrio sobre la pierna izquierda flexionada y completamente apoyada. La rodilla derecha se eleva al frente; el borde interno del pie recogido queda junto al interior de la rodilla izquierda, con los dedos orientados hacia delante y abajo. Mantener la pelvis nivelada y el tronco erguido.",
+      "stance": "Hakdari-seogi sobre la pierna izquierda.",
+      "camera": "Tres cuartos, con la rodilla elevada por delante y el pie recogido visibles; la ropa puede ocultar parte de la flexión del apoyo.",
+      "contactSurface": "No procede; se ilustra una posición.",
+      "fistsHands": "Puños cerrados suavemente a ambos lados de la cintura, palmas arriba y codos atrás sin alzarlos; elección ilustrativa, la postura de pies no prescribe brazos.",
+      "hipsFeet": "Rodilla de apoyo flexionada y alineada con el pie plantado. Rodilla elevada hacia delante, sin abrir la cadera al lateral; pie recogido junto al interior de la rodilla de apoyo, con el talón más alto que los dedos. No empujar las puntas del pie de lado contra la otra rodilla.",
+      "promptPoseEn": "Balance on the LEFT leg, supporting sole fully flat, left knee bent naturally and tracking its toes. Lift the RIGHT knee FORWARD in front of its hip rather than opening the thigh sideways. Fold the lower right leg under the raised thigh; place the raised foot's INNER EDGE/ARCH beside the medial crook of the LEFT supporting knee, heel near knee height and toes naturally pointing forward and downward. The raised foot must not lie sideways across the body with its toe tips pressed into the supporting knee. Both knees and both feet follow the same forward/back plane; pelvis level, torso upright and weight centered over planted sole. Hands lightly chambered at waist, wrists neutral. Full-body three-quarter view with all five toes and the relationship between raised foot and support knee visible. No text or baked-in arrows.",
+      "motionArrow": {
+        "description": "Elevar la rodilla al frente y recoger el pie junto a la rodilla de apoyo.",
+        "paths": [
+          {
+            "d": "M 29 91 Q 19 77 36 73",
+            "kind": "action",
+            "label": "Elevar y recoger al frente"
+          }
+        ],
+        "coordinateNote": "Coordenadas 0–100 de ancho y alto ajustadas a la ilustración 1.2.0; punta junto al pie recogido sin cubrirlo."
+      },
+      "ambiguity": "",
+      "shortDescriptionEs": "Rodilla elevada al frente y pie recogido junto al interior de la rodilla de apoyo.",
+      "verificationComment": "Representación ajustada a la referencia de competición aportada por el usuario y a la fotografía de Hakdari atribuida a Kukkiwon; no se atribuye el cambio a una fecha de reglamento no documentada."
+    },
+    {
+      "id": "ata-01",
+      "name": "Momtong Bande Jirugui",
+      "alias": "Momtong-bandae-jireugi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Puñetazo al plexo con la mano del mismo lado que el pie adelantado.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Nudillos del índice y corazón.",
+      "fistsHands": "Puño activo con palma abajo; recogido en cintura con palma arriba. Pulgar sobre índice/medio, fuera del puño.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. Punch the anatomical LEFT fist straight forward at the centerline solar-plexus level, with the LEFT leg forward. Left arm extends nearly straight without locking, forearm and wrist aligned, palm DOWN, first two knuckles forward. Right fist firmly chambered at right waist with palm UP and elbow pulled behind. Head looks toward the punch. Both fists have thumbs wrapped outside the fingers, never protruding in front. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Salida del puño / Recogida a cintura",
+        "paths": [
+          {
+            "d": "M 60 46 Q 76 44 87 42.6",
+            "kind": "action",
+            "label": "Salida del puño"
+          },
+          {
+            "d": "M 46 36 Q 34 38 23 43",
+            "kind": "support",
+            "label": "Recogida a cintura"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-02",
+      "name": "Momtong Baro Jirugui",
+      "alias": "Momtong-baro-jireugi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Puñetazo al plexo con la mano contraria al pie adelantado.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Nudillos del índice y corazón.",
+      "fistsHands": "Derecho activo palma abajo, izquierdo recogido palma arriba; muñecas rectas.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. Punch the anatomical RIGHT fist straight forward at solar-plexus level while the LEFT leg is forward. Right arm extends nearly straight without locking, wrist straight, palm DOWN, index and middle knuckles leading. Left fist returns to left waist palm UP. Use a coordinated modest hip rotation, without turning the right knee inward against its planted foot. Eyes toward the punch. Do not put the same-side fist and front foot together. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Puño contrario al pie",
+        "paths": [
+          {
+            "d": "M 29 48 Q 39 44 48 41",
+            "kind": "action",
+            "label": "Puño contrario al pie"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-03",
+      "name": "Olgul Bande Jirugui",
+      "alias": "Eolgul-bandae-jireugi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Puñetazo alto del mismo lado que el pie adelantado, a la altura de la base de la nariz.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Dos nudillos principales.",
+      "fistsHands": "Activo pronado y alineado; mano contraria recogida con supinación.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. With LEFT leg forward, extend the LEFT fist forward to the imagined opponent's philtrum/base-of-nose height, not above the head. Palm faces DOWN; fist, wrist and forearm stay on one line. Keep shoulder down and elbow just short of locked. Right fist chambered at right waist palm UP. The whole body maintains a coherent front stance and does not lean backward to reach the high target. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Golpe alto",
+        "paths": [
+          {
+            "d": "M 60 43 Q 76 32 89 26",
+            "kind": "action",
+            "label": "Golpe alto"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-04",
+      "name": "Momtong Dubong Jirugui",
+      "alias": "Momtong-dubeon-jireugi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://www.gimnasiolee.com/taekwondo_html/pumse3_tkd.html",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=32"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Dos puñetazos medios consecutivos. La imagen fija muestra el final del segundo, con el primero explicado por flechas numeradas.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Dos nudillos principales, sucesivamente.",
+      "fistsHands": "Un puño extendido, otro recogido; alternancia izquierda y derecha.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. Show ONLY the final posture of the SECOND of two alternating middle punches: LEFT foot stays forward, RIGHT fist extends at solar-plexus height with palm DOWN, LEFT fist has returned to the left waist with palm UP. The first punch was the left fist, the second is the right. Do not draw both fists fully extended together; this is consecutive, not simultaneous. Keep straight wrists and natural stance. No ghost arms; arrows will be added separately. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "1 · primer puño / 2 · segundo puño",
+        "paths": [
+          {
+            "d": "M 77 47 Q 72 42 65 40",
+            "kind": "action",
+            "label": "1 · primer puño"
+          },
+          {
+            "d": "M 29 48 Q 39 44 48 41",
+            "kind": "action",
+            "label": "2 · segundo puño"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "Una postura final aislada no expresa dos tiempos. Se ilustra izquierda-derecha y se conservan flechas numeradas; la secuencia puede invertirse."
+    },
+    {
+      "id": "ata-05",
+      "name": "Sonnal An Chigui",
+      "alias": "Sonnal-an-chigi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Canto de mano hacia dentro a altura del cuello, mano contraria al pie adelantado en la nomenclatura española del programa.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Canto cubital (lado del meñique).",
+      "fistsHands": "Mano activa abierta, dedos unidos, pulgar recogido y palma arriba; mano contraria cerrada en cintura.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. LEFT foot forward. The RIGHT open knife-hand has swept from its own outside inward to strike an imagined neck in front. Right forearm finishes near horizontal at neck height, elbow naturally bent, PALM UP, wrist straight. Four fingers stay together, thumb folded snugly beside the palm rather than sticking out; strike with the little-finger edge, NOT the thumb edge. Left fist chambered at waist palm up. Head looks at the target. Avoid a vertical palm or a finger-pointing spear thrust. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Arco interior al cuello",
+        "paths": [
+          {
+            "d": "M 20 31 Q 47 34 74 25",
+            "kind": "action",
+            "label": "Arco interior al cuello"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "An indica dirección hacia dentro; la asociación con mano contraria al pie se adopta de la nomenclatura española de esta escuela, no es parte universal del nombre."
+    },
+    {
+      "id": "ata-06",
+      "name": "Pioson Kut Seuo Chirugui",
+      "alias": "Pyeonsonkkeut-sewo-jjireugi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Punta de dedos al plexo con la mano vertical y mano contraria horizontal debajo del codo, en la variante reforzada de poomsae.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal a unos 45° desde el lado del brazo activo; muestra dedos, muñeca y palma auxiliar.",
+      "contactSurface": "Puntas de índice, corazón y anular alineadas funcionalmente.",
+      "fistsHands": "Derecha de canto vertical; izquierda horizontal palma abajo bajo el codo. Dedos largos juntos, pulgar plegado.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. LEFT leg forward. RIGHT arm extends to solar-plexus level in a vertical spear-hand: palm faces the body's LEFT side, thumb on top, four fingers together and fingertips pointing forward. Thumb is tightly folded alongside the palm, wrist straight, elbow not locked. The LEFT hand is open, palm DOWN, held horizontally under/near the right elbow as a pressing/supporting hand, not gripping the wrist and not palm up. Forearms are distinct, both hands have exactly five normal fingers. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Punta de dedos al frente",
+        "paths": [
+          {
+            "d": "M 61 40 L 92 38",
+            "kind": "action",
+            "label": "Punta de dedos al frente"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": "El nombre no exige apoyo; se muestra la variante Geodeureo-sewo-jjireugi usada en Taegeuk Sa Jang, documentada por Kukkiwon."
+    },
+    {
+      "id": "ata-07",
+      "name": "Dung Chumok Ap Chigui",
+      "alias": "Deung-jumeok-ap-chigi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Dorso del puño al frente a la altura de la base de la nariz, manteniendo el codo flexionado aproximadamente 100°.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Dorso de los nudillos de índice y corazón.",
+      "fistsHands": "Puño activo cerrado con dorso hacia el blanco; otro puño en cintura palma arriba.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. LEFT leg forward. Raise the LEFT backfist in front of the face to an imaginary opponent's philtrum level. Left elbow remains bent about 100 degrees, forearm rising forward; this is NOT a straight punch. The back surfaces of the index and middle knuckles face toward the target, fingers folded firmly and thumb outside. Right fist chambered palm UP at right waist. Keep the striking fist on body centerline, neither far outside shoulder nor tucked against forehead. Show the flexed elbow clearly. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Arco frontal del dorso de puño",
+        "paths": [
+          {
+            "d": "M 44 38 Q 85 38 75 17",
+            "kind": "action",
+            "label": "Arco frontal del dorso de puño"
+          }
+        ],
+        "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-08",
+      "name": "Palkup Dollyo Chigui",
+      "alias": "Palkkup-dollyeo-chigi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=25",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://image.aausports.org/dnn/tw/2025/SportPoomsae/25AAUTKD-RulesRegulations.pdf#page=10"
+      ],
+      "confidence": "medium",
+      "finalPoseEs": "Con el pie izquierdo adelantado, golpe circular del codo izquierdo hacia delante. Antebrazo plegado ante el pecho, puño izquierdo palma abajo y muñeca recta; puño derecho recogido en la cintura.",
+      "stance": "Ap kubi izquierdo: codo activo y pierna adelantada del mismo lado.",
+      "camera": "Tres cuartos frontal; codo izquierdo activo y pierna izquierda adelantada visibles al lado derecho de la imagen. Mirada hacia el objetivo del codo.",
+      "contactSurface": "Punta/región del codo.",
+      "fistsHands": "Puño izquierdo cerca del pecho con palma abajo, pulgar por fuera y muñeca en línea con el antebrazo; puño derecho en cintura, palma arriba.",
+      "hipsFeet": "Se conserva la base izquierda adelantada: rodilla delantera sobre sus dedos, pie posterior moderadamente abierto y ambos talones apoyados. Pelvis y hombros acompañan el codo izquierdo sin retorcer las rodillas.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance with the LEFT knee bent over left toes, right rear leg naturally extended, both heels grounded and feet on separate tracks. The active striking arm is the LEFT arm, on the SAME SIDE as the forward LEFT leg. Execute a LEFT circular elbow strike in front of the body: the left upper arm swings horizontally inward and the left elbow is the leading contact point toward the imagined opponent, near lower-jaw height. The LEFT forearm folds across the upper chest with the LEFT fist close to the chest, palm DOWN, thumb outside. Keep the forearm-wrist-metacarpal axis continuous, with no wrist flexion, extension or sideways bend. The RIGHT elbow pulls back and RIGHT fist chambers at the right waist palm UP; it does not form an open target. Turn pelvis and shoulders coherently with the left elbow while preserving natural knee-foot alignment and grounded heels. Head and eyes follow the elbow target. Front three-quarter view with left active elbow and left bent forward knee visible on SCREEN RIGHT, right chambered fist on SCREEN LEFT. Do not mirror feet or swap sides. One full-body final pose, no drawn arrows or text.",
+      "motionArrow": {
+        "description": "Trayectoria circular del codo izquierdo, del mismo lado que la pierna adelantada.",
+        "paths": [
+          {
+            "d": "M 84 34 C 95 27 94 18 80 20",
+            "kind": "action",
+            "label": "Arco del codo izquierdo"
+          }
+        ],
+        "coordinateNote": "Coordenadas 0–100 de ancho y alto ajustadas a la nueva ilustración. Flecha al lado derecho de la imagen, fuera del antebrazo y puño."
+      },
+      "ambiguity": "Se representa la variante con el codo y la pierna adelantada del mismo lado, y el puño contrario recogido en la cintura."
+    },
+    {
+      "id": "ata-09",
+      "name": "Me Chumok Neryo Yop Chigui",
+      "alias": "Me-jumeok-naeryeo-yeop-chigi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://www.gimnasiolee.com/taekwondo_html/pumse5_tkd.html",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26"
+      ],
+      "confidence": "medium",
+      "finalPoseEs": "Martillo descendente hacia el lateral, al nivel alto propio del Taegeuk Oh Jang.",
+      "stance": "Wen-seogi, como ejemplo de Taegeuk Oh Jang.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Base del puño, lado del meñique.",
+      "fistsHands": "Puño cerrado; base cubital hacia el sentido descendente, muñeca recta.",
+      "hipsFeet": "Pies en L sobre base corta, piernas rectas, cadera orientada de forma natural al lateral que ataca.",
+      "promptPoseEn": "Use a natural left-facing Wen-seogi side stance: start with feet a foot-length apart, left foot turned 90 degrees to the left, right foot along the original front. Both legs remain upright with knees unlocked and weight equal; hips turn naturally partway toward the left, not independently twisted. The LEFT closed hammerfist has completed a downward circular strike to the LEFT side at approximately temple/shoulder height. Left elbow remains gently bent and wrist straight. The padded little-finger base of the fist faces DOWN as the striking edge; do not make a low block finishing beside the thigh. Right fist chambered palm UP at right waist. Head looks toward the left strike; hand, pelvis and opened left foot share a natural direction. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Martillo descendente",
+        "paths": [
+          {
+            "d": "M 58 23 Q 78 18 77 39",
+            "kind": "action",
+            "label": "Martillo descendente"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": "La altura del golpe depende de la aplicación; se elige la referencia de poomsae al nivel alto y no un martillo hacia el suelo."
+    },
+    {
+      "id": "ata-10",
+      "name": "Du Checho Jirugui",
+      "alias": "Du-jeocheo-jireugi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Dos puños simultáneos hacia las costillas flotantes, palmas arriba y codos todavía flexionados.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Nudillos índice/corazón de ambos puños.",
+      "fistsHands": "Ambos puños supinados, pulgares fuera, muñecas rectas.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. Deliver BOTH fists forward simultaneously at floating-rib height, one on each side of the imagined opponent. Both palms face UP, both wrists straight, fists separated naturally about torso width. Elbows remain bent around 120 degrees and close to ribs; arms are not straight and not lifted toward the chin. Thumb wraps outside each fist. Use a compact stable stance; the illustration must clearly distinguish two upward-facing fists at equal level from an ordinary double straight punch. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Doble ataque / Doble ataque",
+        "paths": [
+          {
+            "d": "M 40 50 Q 34 42 33 38",
+            "kind": "action",
+            "label": "Doble ataque"
+          },
+          {
+            "d": "M 60 50 Q 66 42 67 38",
+            "kind": "action",
+            "label": "Doble ataque"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": "El programa no exige postura. Se elige Ap-gubi para mostrar brazos y pies con claridad; en Taegeuk Chil Jang aparece asociado a una base cruzada."
+    },
+    {
+      "id": "ata-11",
+      "name": "Dung Chumok Bakat Chigui",
+      "alias": "Deung-jumeok-bakkat-chigi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Dorso del puño en arco hacia fuera a altura de la sien; el otro puño se recoge.",
+      "stance": "Dwit-gubi como ejemplo WT.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Dorso de nudillos índice y corazón.",
+      "fistsHands": "Dorso del puño activo hacia el objetivo; mano contraria cerrada y supinada en cintura.",
+      "hipsFeet": "Base en L, peso atrás; pelvis natural de lado, cabeza al blanco.",
+      "promptPoseEn": "Use a LEFT-foot-forward dwit-gubi back stance: left foot along the target line, right foot turned 90 degrees outward, both knees bent in the directions of their respective toes, most weight over the rear leg. Upright torso is naturally side-on; head looks forward along the left foot. LEFT backfist has swept outward from across the body and finishes to the front-left at temple height. Left elbow stays slightly bent, shoulder low, and the back of index/middle knuckles faces the sideways target, not the palm or the front punching knuckles. Right fist chambered palm up at right waist. Eyes follow the target; torso remains naturally coordinated with the back stance. Do not extend the arm behind the shoulder or turn the wrist into a hammerfist. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Arco exterior",
+        "paths": [
+          {
+            "d": "M 48 33 Q 62 21 78 31",
+            "kind": "action",
+            "label": "Arco exterior"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-12",
+      "name": "Yop Jirugui",
+      "alias": "Yeop-jireugi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=36",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Puñetazo recto al lateral desde jinete; mirada en la dirección del golpe y otro puño recogido.",
+      "stance": "Juchum-seogi, ejemplo expresamente indicado por WT.",
+      "camera": "Frontal levemente en tres cuartos; encuadre amplio para no cortar brazo lateral.",
+      "contactSurface": "Nudillos principales.",
+      "fistsHands": "Puño lateral pronado; contraria supinada en cintura.",
+      "hipsFeet": "Pies paralelos y pelvis frontal; ligera rotación compatible, cabeza al lateral.",
+      "promptPoseEn": "Use a front-facing juchum-seogi horse stance: feet parallel and roughly two foot-lengths apart, both knees bent equally in line with toes, heels down, torso upright and pelvis level. Extend the LEFT fist directly to the body's LEFT SIDE at solar-plexus height. Left arm nearly straight, palm DOWN and wrist aligned. RIGHT fist is chambered at right waist palm UP. The face turns to the left to look along the punch, while pelvis and legs retain the coherent horse stance with only a modest natural hip turn. Do not rotate the entire lower body into a forward lunge or twist knees away from the toes. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Puño al lateral",
+        "paths": [
+          {
+            "d": "M 52 49 Q 72 41 88 39",
+            "kind": "action",
+            "label": "Puño al lateral"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-13",
+      "name": "Sonnal Mok Chigui",
+      "alias": "Sonnal-mok-chigi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://www.club-harondo.com/Programas_examen/CINTURON%20ROJO.pdf",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
+      ],
+      "confidence": "medium",
+      "finalPoseEs": "Canto de mano al cuello con mano del mismo lado del pie delantero, según la distinción española del programa.",
+      "stance": "Ap-gubi izquierdo como ejemplo técnico.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Canto externo del meñique.",
+      "fistsHands": "Canto activo con palma arriba y dedos juntos; contraria cerrada en cintura.",
+      "hipsFeet": "Ap-gubi natural: pie delantero al objetivo y posterior ~30°; pelvis y rodillas coordinadas, tronco erguido.",
+      "promptPoseEn": "Use a LEFT-foot-forward ap-gubi front stance: left knee bent over left toes, right rear leg straight but not locked, both heels grounded, rear foot naturally turned out about 30 degrees, feet on separate tracks. Keep the pelvis and torso naturally aligned with the attack, upright and balanced; shoulders must not rotate against fixed knees. LEFT foot forward. The LEFT open knife-hand strikes inward to an imaginary neck in front. Palm UP, forearm near horizontal at neck height, elbow gently bent; four fingers together and thumb folded against palm. The little-finger edge is the striking surface. RIGHT fist chambered palm UP at right waist. Coordinate the mild hip and shoulder turn with the left forward stance. Do not draw the opposite arm active: this card intentionally distinguishes same-side hand/foot from Sonnal An Chigui. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Canto hacia el cuello",
+        "paths": [
+          {
+            "d": "M 75 29 Q 64 23 55 33",
+            "kind": "action",
+            "label": "Canto hacia el cuello"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": "Mok nombra el blanco (cuello), no el lado. Aquí se sigue la distinción pedagógica española: Mok con mismo pie/mano, An con mano contraria. La denominación por sí sola no establece esa regla universal."
+    },
+    {
+      "id": "ata-14",
+      "name": "Sonnal Bakat Chigui",
+      "alias": "Sonnal-bakkat-chigi",
+      "referenceUrls": [
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Canto de mano hacia fuera al nivel del cuello, palma abajo y brazo sin bloquear el codo.",
+      "stance": "Dwit-gubi como ejemplo estable.",
+      "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
+      "contactSurface": "Canto externo de la mano.",
+      "fistsHands": "Mano abierta pronada, dedos juntos y pulgar recogido; contraria cerrada supinada.",
+      "hipsFeet": "Base en L coherente con brazo adelantado y mirada.",
+      "promptPoseEn": "Use a LEFT-foot-forward dwit-gubi back stance: left foot along the target line, right foot turned 90 degrees outward, both knees bent in the directions of their respective toes, most weight over the rear leg. Upright torso is naturally side-on; head looks forward along the left foot. LEFT knife-hand finishes an outward sweeping strike toward the front-left at neck level. PALM DOWN, four fingers tightly together and pointing along the hand, thumb folded in, little-finger edge leading the outward sweep. Elbow slightly bent, shoulder relaxed and wrist straight. RIGHT fist chambers at right waist palm UP. Make this visibly different from the palm-up inward knife-hand strike. Head looks at the left-side target, hip and knee alignment coherent. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Canto hacia fuera",
+        "paths": [
+          {
+            "d": "M 47 34 Q 65 25 79 32",
+            "kind": "action",
+            "label": "Canto hacia fuera"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": ""
+    },
+    {
+      "id": "ata-15",
+      "name": "Palkup Yop Chigui",
+      "alias": "Palkkup-yeop-chigi",
+      "referenceUrls": [
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76",
+        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28",
+        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      ],
+      "confidence": "high",
+      "finalPoseEs": "Codo lateral desde jinete, puño plegado al pecho y palma contraria reforzándolo.",
+      "stance": "Juchum-seogi, ejemplo WT y Koryo.",
+      "camera": "Frontal tres cuartos para ver contacto de palma con puño y codo lateral.",
+      "contactSurface": "Codo lateral.",
+      "fistsHands": "Puño del brazo que golpea pronado; palma de la otra mano sobre sus nudillos, dedos unidos hacia arriba de forma natural.",
+      "hipsFeet": "Rodillas sobre pies paralelos; pelvis frontal y rotación pequeña, sin forzar tibias.",
+      "promptPoseEn": "Use a front-facing juchum-seogi horse stance: feet parallel and roughly two foot-lengths apart, both knees bent equally in line with toes, heels down, torso upright and pelvis level. Strike to the anatomical LEFT side with the LEFT elbow held at middle-torso height. Fold the left forearm horizontally inward across the chest; left fist stays near center chest, PALM DOWN. The RIGHT open palm presses against the knuckles of that left fist to support the elbow strike, right fingers together and angled naturally upward. Elbow is the outermost contact point. Face turns toward the left elbow target; keep hips and feet coherent in horse stance. The supporting hand touches the FIST, not the striking elbow. Keep all hands, feet and joints unoccluded and anatomically natural. No text, no drawn arrows and no extra limbs; arrows are added later as a separate vector layer.",
+      "motionArrow": {
+        "description": "Empuje de codo",
+        "paths": [
+          {
+            "d": "M 52 42 Q 70 42 78 42",
+            "kind": "action",
+            "label": "Empuje de codo"
+          }
+        ],
+        "coordinateNote": "Borrador normalizado 0–100; ajustar tras revisar la posición real de articulaciones y no taparlas."
+      },
+      "ambiguity": ""
+    }
+  ]
+}

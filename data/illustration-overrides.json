@@ -1,0 +1,405 @@
+{
+  "ata-08": {
+    "arrows": [
+      {
+        "d": "M 84 34 C 95 27 94 18 80 20",
+        "kind": "action",
+        "label": "Arco del codo izquierdo"
+      }
+    ],
+    "description": "Golpe circular con el codo del lado adelantado. La palma derecha apoya los nudillos del puño izquierdo.",
+    "finalPoseEs": "La pierna izquierda avanza y el codo izquierdo golpea hacia delante en arco. La mano derecha abierta se apoya contra los nudillos del puño izquierdo.",
+    "cues": [
+      "La cadera y los hombros acompañan el giro.",
+      "Mantén el antebrazo izquierdo plegado y la muñeca recta.",
+      "La palma derecha queda vertical, con los dedos juntos hacia arriba."
+    ],
+    "diagramNote": ""
+  },
+  "ata-09": {
+    "arrows": [
+      {
+        "d": "M 67 12 Q 91 8 93 23",
+        "kind": "action",
+        "label": "Martillo descendente"
+      }
+    ]
+  },
+  "ata-10": {
+    "arrows": [
+      {
+        "d": "M 28 51 Q 23 42 31 37",
+        "kind": "action"
+      },
+      {
+        "d": "M 90 49 Q 97 40 88 34",
+        "kind": "action"
+      }
+    ]
+  },
+  "ata-11": {
+    "arrows": [
+      {
+        "d": "M 63 14 Q 83 5 94 13",
+        "kind": "action",
+        "label": "Dorso hacia fuera"
+      }
+    ]
+  },
+  "ata-12": {
+    "arrows": [
+      {
+        "d": "M 67 24 L 96 24",
+        "kind": "action",
+        "label": "Puño al lateral"
+      }
+    ]
+  },
+  "ata-13": {
+    "arrows": [
+      {
+        "d": "M 96 12 Q 97 5 86 13",
+        "kind": "action",
+        "label": "Canto hacia dentro"
+      }
+    ]
+  },
+  "ata-14": {
+    "arrows": [
+      {
+        "d": "M 65 12 Q 85 5 96 16",
+        "kind": "action",
+        "label": "Canto hacia fuera"
+      }
+    ]
+  },
+  "ata-15": {
+    "arrows": [
+      {
+        "d": "M 67 22 L 91 22",
+        "kind": "action",
+        "label": "Codo al lateral"
+      }
+    ]
+  },
+  "pum-14": {
+    "arrows": [
+      {
+        "d": "M 54 24 L 81 24",
+        "kind": "action",
+        "label": "Puño hacia la palma"
+      },
+      {
+        "d": "M 38 57 Q 50 61 62 56",
+        "kind": "rotation",
+        "label": "Giro natural de cadera"
+      }
+    ]
+  },
+  "pum-15": {
+    "arrows": [
+      {
+        "d": "M 55 38 Q 43 35 33 38",
+        "kind": "action",
+        "label": "Recogida del puño superior"
+      },
+      {
+        "d": "M 43 55 Q 34 57 28 54",
+        "kind": "action",
+        "label": "Recogida del puño inferior"
+      }
+    ]
+  },
+  "pum-16": {
+    "arrows": [
+      {
+        "d": "M 74 42 L 82 54",
+        "kind": "action",
+        "label": "Punta de dedos abajo al frente"
+      },
+      {
+        "d": "M 78 32 Q 65 25 53 29",
+        "kind": "action",
+        "label": "Tracción al hombro contrario"
+      }
+    ]
+  },
+  "pum-17": {
+    "arrows": [
+      {
+        "d": "M 38 4 C 10 14 9 44 40 54",
+        "kind": "action",
+        "label": "Arco de la mano derecha"
+      },
+      {
+        "d": "M 62 4 C 90 14 91 44 63 54",
+        "kind": "action",
+        "label": "Arco del puño martillo izquierdo"
+      }
+    ],
+    "description": "El canto del meñique del puño izquierdo golpea de lado la palma derecha, con los dedos hacia el suelo.",
+    "finalPoseEs": "El puño izquierdo y la mano derecha se encuentran delante del bajo abdomen. El contacto es lateral y la palma derecha queda vertical.",
+    "cues": [
+      "Pies juntos y paralelos en Moa Sogui.",
+      "Cierra el puño izquierdo con el pulgar por fuera. El borde del meñique llega a la palma derecha.",
+      "Mantén los dedos de la mano derecha juntos, apuntando al suelo."
+    ]
+  },
+  "pum-02": {
+    "arrows": [
+      {
+        "d": "M 78 32 Q 90 15 70 8",
+        "kind": "action",
+        "label": "Defensa alta abierta"
+      },
+      {
+        "d": "M 23 32 Q 57 40 91 28",
+        "kind": "action",
+        "label": "Golpe de canto interior al cuello"
+      }
+    ]
+  },
+  "pos-12": {
+    "arrows": [
+      {
+        "d": "M 26 92 C 34 97 48 99 61 98",
+        "kind": "action",
+        "label": "Cruce por delante"
+      }
+    ],
+    "description": "El pie derecho cruza por delante del izquierdo y apoya el metatarso con el talón elevado.",
+    "finalPoseEs": "La pierna derecha cruza por delante. El pie izquierdo se apoya por completo y sostiene la mayor parte del peso.",
+    "cues": [
+      "Flexiona las dos rodillas y mantén la pelvis equilibrada sobre el pie de apoyo.",
+      "El metatarso derecho toca el suelo al otro lado del pie izquierdo.",
+      "Puños recogidos a la cintura, con los codos atrás."
+    ]
+  },
+  "pum-03": {
+    "arrows": [
+      {
+        "d": "M 80 27 Q 87 34 74 36",
+        "kind": "action",
+        "label": "Codo hacia la palma"
+      },
+      {
+        "d": "M 65 46 Q 50 53 34 47",
+        "kind": "rotation",
+        "label": "Giro de cadera"
+      }
+    ]
+  },
+  "pos-03": {
+    "description": "Pies paralelos a un pie de distancia y puños recogidos en las caderas.",
+    "finalPoseEs": "Los bordes internos de los pies quedan paralelos, separados por la longitud de un pie. El peso se reparte por igual.",
+    "cues": [
+      "Mantén las piernas rectas y las rodillas hacia delante.",
+      "Recoge los puños a ambos lados de la cadera con las palmas hacia arriba y los codos atrás."
+    ],
+    "movement": ""
+  },
+  "def-08": {
+    "description": "Puño de bloqueo a la altura de los ojos, con los nudillos hacia la cara y la muñeca recta.",
+    "finalPoseEs": "El antebrazo izquierdo abre hacia fuera. El puño termina al lado de la cabeza con el dorso y los nudillos hacia la cara.",
+    "cues": [
+      "El codo se mantiene flexionado y por debajo del puño.",
+      "Completa el giro con el antebrazo, manteniendo la muñeca alineada.",
+      "El puño derecho se recoge en la cintura con la palma hacia arriba."
+    ],
+    "arrows": [
+      {
+        "d": "M 63 27 Q 60 0 84 4",
+        "kind": "action",
+        "label": "Apertura alta"
+      }
+    ]
+  },
+  "def-09": {
+    "description": "Defensa baja con ambos puños en paso largo. La pierna adelantada queda entre los brazos.",
+    "finalPoseEs": "En Ap Kubi, los brazos se abren hacia abajo y hacia delante con puños cerrados. La rodilla adelantada queda entre ellos.",
+    "cues": [
+      "Flexiona la rodilla delantera y apoya el talón trasero.",
+      "Mantén los brazos adelantados a ambos lados de la pierna, con las muñecas alineadas.",
+      "Gira los puños hacia dentro sin doblar las muñecas. El contacto se hace con los bordes externos de los antebrazos."
+    ],
+    "stanceLabel": "Ap Kubi con el pie izquierdo adelantado.",
+    "movement": "Desde el cruce, abre los dos brazos hacia abajo y hacia delante.",
+    "arrows": [
+      {
+        "d": "M 52 37 C 46 42 39 47 34 55",
+        "kind": "action",
+        "label": "Apertura baja derecha"
+      },
+      {
+        "d": "M 57 37 C 65 43 70 48 77 54",
+        "kind": "action",
+        "label": "Apertura baja izquierda"
+      }
+    ]
+  },
+  "def-23": {
+    "description": "Defensa baja con las manos abiertas en paso largo. La pierna adelantada queda entre los brazos.",
+    "finalPoseEs": "En Ap Kubi, los brazos se abren hacia abajo y hacia delante con manos abiertas. La rodilla adelantada queda entre ellos.",
+    "cues": [
+      "Flexiona la rodilla delantera y apoya el talón trasero.",
+      "Mantén los brazos adelantados a ambos lados de la pierna, con las muñecas alineadas.",
+      "Extiende los dedos juntos y recoge los pulgares. Los cantos externos de las manos defienden hacia fuera."
+    ],
+    "stanceLabel": "Ap Kubi con el pie izquierdo adelantado.",
+    "movement": "Desde el cruce, abre los dos brazos hacia abajo y hacia delante.",
+    "arrows": [
+      {
+        "d": "M 52 37 C 46 42 39 47 34 55",
+        "kind": "action",
+        "label": "Apertura baja derecha"
+      },
+      {
+        "d": "M 57 37 C 65 43 70 48 77 54",
+        "kind": "action",
+        "label": "Apertura baja izquierda"
+      }
+    ]
+  },
+  "def-22": {
+    "description": "Bloqueo de canto a altura media. La mano izquierda termina en la vertical de la rodilla adelantada.",
+    "finalPoseEs": "En la variante de Kumgang, la mano izquierda se detiene sobre la vertical de la rodilla delantera. El puño derecho queda en la cintura.",
+    "cues": [
+      "Mantén el peso atrás en Tuit Kubi.",
+      "El codo queda flexionado y los dedos juntos, casi verticales.",
+      "El pie delantero y la cadera completan el giro a la vez."
+    ],
+    "arrows": [
+      {
+        "d": "M 88 34 Q 83 26 69 26",
+        "kind": "action",
+        "label": "Bloqueo hacia dentro"
+      }
+    ],
+    "diagramNote": "Se muestra la variante hacia dentro de Kumgang."
+  },
+  "ata-05": {
+    "description": "Golpe hacia dentro con el canto de la mano derecha a la altura del cuello. Codo adelantado y algo bajo.",
+    "finalPoseEs": "La mano derecha golpea con el canto del meñique. El codo queda algo adelantado y por debajo de la mano.",
+    "cues": [
+      "Paso largo con la pierna izquierda adelantada.",
+      "Mantén hombro, codo y muñeca en un mismo plano, con el codo separado del tronco.",
+      "Dedos juntos, pulgar recogido y palma hacia arriba. El puño izquierdo vuelve a la cintura."
+    ],
+    "diagramNote": "",
+    "arrows": [
+      {
+        "d": "M 20 31 Q 47 34 74 25",
+        "kind": "action",
+        "label": "Arco interior al cuello"
+      }
+    ]
+  },
+  "pum-12": {
+    "description": "Mano en arco a la altura del cuello, del mismo lado que la pierna adelantada.",
+    "finalPoseEs": "La mano izquierda avanza en línea con el cuello. El pulgar se separa de los otros cuatro dedos para formar el arco.",
+    "cues": [
+      "Pie y mano izquierdos adelantados en Ap Kubi.",
+      "El pulgar y el índice quedan casi a la misma altura. Mantén juntos los otros dedos.",
+      "Puño derecho recogido en la cadera con la palma hacia arriba."
+    ],
+    "arrows": [
+      {
+        "d": "M 55 42 Q 59 32 67 27",
+        "kind": "action",
+        "label": "Proyección de la mano en arco"
+      },
+      {
+        "d": "M 35 48 Q 48 53 62 47",
+        "kind": "rotation",
+        "label": "Giro de cadera"
+      }
+    ]
+  },
+  "pum-13": {
+    "description": "El antebrazo derecho encaja entre el pulgar y los demás dedos de la mano izquierda, junto al codo.",
+    "finalPoseEs": "La mano derecha se dirige hacia delante y abajo. La izquierda queda abierta junto al codo derecho, con el pulgar por dentro y los demás dedos al otro lado.",
+    "cues": [
+      "Mantén el paso largo con la rodilla izquierda flexionada y el talón trasero apoyado.",
+      "Extiende la mano derecha con los cuatro dedos juntos y el pulgar abierto.",
+      "La mano izquierda hace contacto en la abertura entre el pulgar y el índice, sin cerrar el agarre."
+    ],
+    "arrows": [
+      {
+        "d": "M 63 32 Q 87 36 88 48",
+        "kind": "action",
+        "label": "Descenso de la derecha"
+      },
+      {
+        "d": "M 31 52 Q 28 45 37 43",
+        "kind": "support",
+        "label": "Encuentro de la izquierda junto al codo"
+      }
+    ]
+  },
+  "pum-18": {
+    "description": "Golpe al mentón con el talón de la palma derecha. Los dedos quedan juntos e inclinados en diagonal.",
+    "finalPoseEs": "El talón de la palma se proyecta hacia el mentón. El giro del antebrazo deja los dedos en diagonal y algo hacia atrás.",
+    "cues": [
+      "El pie izquierdo queda adelantado y el talón trasero apoyado.",
+      "La mano se inclina unos 45° y la base de la palma queda por delante de los dedos.",
+      "Recoge el puño izquierdo en la cintura con la palma hacia arriba."
+    ],
+    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=17",
+    "arrows": [
+      {
+        "d": "M 50 42 Q 62 30 74 24",
+        "kind": "action",
+        "label": "Trayectoria hacia el mentón"
+      },
+      {
+        "d": "M 35 48 Q 49 53 64 47",
+        "kind": "rotation",
+        "label": "Giro de cadera"
+      }
+    ]
+  },
+  "pum-21": {
+    "description": "Puños a la altura de las sienes con los nudillos hacia fuera, cada uno hacia su lado.",
+    "finalPoseEs": "Los brazos forman una U. Los nudillos apuntan hacia los lados y las palmas de los puños quedan enfrentadas.",
+    "cues": [
+      "Chuchum Sogui con los pies paralelos, las rodillas flexionadas y el peso centrado.",
+      "Los codos se sitúan a la altura de los hombros. Antebrazos verticales y paralelos, muñecas rectas.",
+      "La cabeza gira hacia la derecha del practicante."
+    ],
+    "arrows": [
+      {
+        "d": "M 40 31 Q 3 40 6 19",
+        "kind": "action",
+        "label": "Apertura del brazo derecho"
+      },
+      {
+        "d": "M 60 31 Q 97 40 94 19",
+        "kind": "action",
+        "label": "Apertura del brazo izquierdo"
+      }
+    ]
+  },
+  "pum-22": {
+    "description": "La mano derecha gira hacia dentro y abajo, inicia el agarre y se cierra al volver a la cadera derecha.",
+    "finalPoseEs": "La imagen muestra el inicio del agarre. Después del giro de muñeca, la mano se cierra y tira hacia la cadera del mismo lado.",
+    "cues": [
+      "Conserva el codo flexionado mientras la mano describe un círculo hacia dentro y abajo.",
+      "Curva los dedos para iniciar el agarre y recoge el puño a la cadera derecha.",
+      "Enlaza la tracción con el contraataque sin detener el movimiento."
+    ],
+    "diagramNote": "La flecha circular indica el giro de la muñeca. La segunda marca la recogida del puño.",
+    "movement": "Giro de muñeca, agarre y recogida del puño a la cadera derecha.",
+    "arrows": [
+      {
+        "d": "M 35.5 42.1 A 7.3 4.87 0 1 1 40.2 39.2",
+        "kind": "action",
+        "label": "Giro de muñeca hacia dentro y abajo"
+      },
+      {
+        "d": "M 49.5 43.5 Q 43 46 33.2 45.4",
+        "kind": "support",
+        "label": "Recogida del puño a la cadera derecha"
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Verify the signed 1.3.2 native package against the frozen 1.3.1 release.
+
+Run after building the final 1.3.2 APK.
+This inspects packaged code/resources; it does not emulate Android clipboard or IME.
+"""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import zipfile
+
+from bootstrap_toolchain import ensure_tools
+
+PROJECT = Path(__file__).resolve().parent.parent
+VERSION = '1.3.2'
+VERSION_CODE = 10
+PREVIOUS_VERSION = '1.3.1'
+PREVIOUS_SHA256 = 'd53ce2556db4eac638ab668b32c182acdac8ab91eee8f631e7546bfaeb922f08'
+RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
+CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
+PACKAGE = 'es.sergio.dojang3dan'
+NATIVE_SOURCE_SHA256 = 'a0daaa7ea3828a0d2073169c01179539c3ea856063b7b261c017173960e6a8d2'
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css'}
+DEFERRED = 'pum-10'
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def capture(arguments):
+    return subprocess.check_output([str(arg) for arg in arguments], text=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--apk', type=Path, default=PROJECT / 'dist/Dojang-3-Dan.apk')
+    parser.add_argument('--previous-apk', required=True, type=Path)
+    parser.add_argument('--output', type=Path, default=RELEASE_REPORT)
+    args = parser.parse_args()
+    previous_bytes = args.previous_apk.read_bytes()
+    apk_bytes = args.apk.read_bytes()
+    assert sha256(previous_bytes) == PREVIOUS_SHA256, f'Unexpected {PREVIOUS_VERSION} baseline'
+    native_source = PROJECT / 'android/src/es/sergio/dojang3dan/MainActivity.java'
+    assert sha256(native_source.read_bytes()) == NATIVE_SOURCE_SHA256, 'Native Java source changed'
+    tools = ensure_tools() / 'android-15'
+    signed = capture(['java', '-jar', tools / 'lib/apksigner.jar', 'verify',
+                      '--verbose', '--print-certs', args.apk])
+    certificate = re.search(r'Signer #1 certificate SHA-256 digest: ([0-9a-f]+)', signed).group(1)
+    assert certificate == CERTIFICATE_SHA256, 'Signing identity changed'
+    for scheme in (2, 3):
+        assert f'Verified using v{scheme} scheme (APK Signature Scheme v{scheme}): true' in signed
+    previous_signed = capture(['java', '-jar', tools / 'lib/apksigner.jar', 'verify',
+                               '--print-certs', args.previous_apk])
+    assert CERTIFICATE_SHA256 in previous_signed, 'Previous signing certificate differs'
+    badging = capture([tools / 'aapt', 'dump', 'badging', args.apk])
+    assert f"name='{PACKAGE}' versionCode='{VERSION_CODE}' versionName='{VERSION}'" in badging
+    assert "application-label:'Dojang 3 Dan'" in badging, 'Application label changed'
+    assert "sdkVersion:'24'" in badging and "targetSdkVersion:'35'" in badging
+    permissions = capture([tools / 'aapt', 'dump', 'permissions', args.apk])
+    assert 'uses-permission' not in permissions, 'Unexpected Android permission'
+    subprocess.run([str(tools / 'zipalign'), '-c', '-p', '4', str(args.apk)], check=True)
+    native_manifest = capture([tools / 'aapt', 'dump', 'xmltree', args.apk, 'AndroidManifest.xml'])
+    assert re.search(r'windowSoftInputMode[^\n]*0x10', native_manifest), 'adjustResize missing'
+    assert re.search(r'usesCleartextTraffic[^\n]*0x0(?:\s|$)', native_manifest), 'Cleartext enabled'
+    assert re.search(r'allowBackup[^\n]*0x0(?:\s|$)', native_manifest), 'Backup policy changed'
+
+    artwork = json.loads((PROJECT / 'data/illustration-manifest.json').read_text())
+    assert len(artwork) == 74 and DEFERRED in artwork
+    image_hashes = {}
+    image_dimensions = {}
+    web_hashes = {}
+    changed_assets = []
+    changed_images = []
+    changed_metadata = []
+    with zipfile.ZipFile(io.BytesIO(previous_bytes)) as previous, zipfile.ZipFile(io.BytesIO(apk_bytes)) as current:
+        assert current.testzip() is None
+        assert len(current.namelist()) == len(set(current.namelist())), 'Duplicate APK entries'
+        def native_files(archive):
+            return {name for name in archive.namelist()
+                    if not name.startswith(('assets/', 'META-INF/')) and name != 'AndroidManifest.xml'}
+        assert native_files(current) == native_files(previous), 'Native file set changed'
+        for name in native_files(previous):
+            assert current.read(name) == previous.read(name), 'Native file changed: ' + name
+        native_dex = current.read('classes.dex')
+        old_js = previous.read('assets/app.js').decode('utf-8')
+        current_js = current.read('assets/app.js').decode('utf-8')
+        assert "const KEY = 'dojang3.';" in old_js and "const KEY = 'dojang3.';" in current_js
+        assert f"const APP_VERSION = '{VERSION}';" in current_js, 'UI version is stale'
+        assert f"const APP_VERSION = '{PREVIOUS_VERSION}';" in old_js
+        review_js = current.read('assets/debug-review.js').decode('utf-8')
+        assert 'DojangAndroid' in review_js and 'copyReviewJson' in review_js
+        review_changed = previous.read('assets/debug-review.js') != current.read('assets/debug-review.js')
+        assert not review_changed, 'Review script changed'
+        old_artwork = json.loads(previous.read('assets/illustration-data.js').decode('utf-8')
+                                .removeprefix('window.TKD_ILLUSTRATION_DATA = ').strip().removesuffix(';'))
+        packaged_artwork = json.loads(current.read('assets/illustration-data.js').decode('utf-8')
+                                      .removeprefix('window.TKD_ILLUSTRATION_DATA = ').strip().removesuffix(';'))
+        assert packaged_artwork == artwork, 'Bundled illustration data differs from manifest'
+        assert set(old_artwork) == set(artwork), 'Technique IDs changed'
+        bundled = {name for name in current.namelist()
+                   if name.startswith('assets/images/techniques/') and name.endswith('.webp')}
+        assert bundled == {'assets/' + row['image'] for row in artwork.values()}
+        assert len(bundled) == 74
+        # Decode the exact APK image bytes as well as comparing their hashes.
+        from PIL import Image
+        for ident, row in artwork.items():
+            path = 'assets/' + row['image']
+            content = current.read(path)
+            digest = sha256(content)
+            assert digest == row['imageSha256'], ident + ': manifest differs'
+            assert digest == sha256((PROJECT / 'web' / row['image']).read_bytes()), ident + ': source differs'
+            if content != previous.read(path):
+                changed_images.append(ident)
+            if row != old_artwork[ident]:
+                changed_metadata.append(ident)
+            with Image.open(io.BytesIO(content)) as image:
+                image.load()
+                assert image.format == 'WEBP'
+                image_dimensions[ident] = list(image.size)
+            image_hashes[ident] = digest
+        assert not changed_images, 'Illustrations changed: ' + str(changed_images)
+        assert not changed_metadata, 'Illustration metadata changed: ' + str(changed_metadata)
+        old_assets = {name for name in previous.namelist() if name.startswith('assets/') and not name.endswith('/')}
+        current_assets = {name for name in current.namelist() if name.startswith('assets/') and not name.endswith('/')}
+        source_assets = {'assets/' + path.relative_to(PROJECT / 'web').as_posix(): path
+                         for path in (PROJECT / 'web').rglob('*')
+                         if path.is_file() and not any(part.startswith('.') for part in path.relative_to(PROJECT / 'web').parts)}
+        assert current_assets == set(source_assets), 'Packaged asset set differs from current source'
+        for name, path in source_assets.items():
+            content = current.read(name)
+            assert content == path.read_bytes(), 'Stale bundled asset: ' + name
+            web_hashes[name.removeprefix('assets/')] = sha256(content)
+            if name not in old_assets or content != previous.read(name):
+                changed_assets.append(name.removeprefix('assets/'))
+        removed_assets = old_assets - current_assets
+        assert not removed_assets, 'Assets removed: ' + str(sorted(removed_assets))
+        expected_assets = EXPECTED_UI_CHANGES
+        assert set(changed_assets) == expected_assets, 'Unexpected or missing UI changes: ' + str(sorted(set(changed_assets) ^ expected_assets))
+        assert not any(name.endswith('.p12') or 'password.txt' in name for name in current.namelist())
+        with tempfile.TemporaryDirectory(prefix='dojang-dex-') as directory:
+            dex_path = Path(directory) / 'classes.dex'
+            dex_path.write_bytes(current.read('classes.dex'))
+            dex_dump = capture([tools / 'dexdump', '-a', '-d', dex_path])
+        assert "name          : 'copyReviewJson'" in dex_dump
+        assert "type          : '(Ljava/lang/String;)Z'" in dex_dump
+        assert dex_dump.count('VISIBILITY_RUNTIME Landroid/webkit/JavascriptInterface;') == 1, 'Unexpected JS-exposed methods'
+        assert 'Landroid/content/ClipboardManager;.setPrimaryClip:' in dex_dump
+        for read_api in ('getPrimaryClip', 'getPrimaryClipDescription', 'getText', 'hasPrimaryClip', 'hasText'):
+            assert 'Landroid/content/ClipboardManager;.' + read_api + ':' not in dex_dump, 'Clipboard read API included'
+        for required in ('DojangAndroid', 'TKDNativeBack', 'appassets.androidplatform.net',
+                         "frame-src 'none'; object-src 'none';", 'Landroid/view/WindowInsets$Type;.ime:'):
+            assert required in dex_dump, 'Native integration missing: ' + required
+        for forbidden in ('runOnUiThread:', 'Ljava/util/concurrent/CountDownLatch;'):
+            assert forbidden not in dex_dump, 'Synchronous bridge must not wait for UI thread'
+
+    report = {
+        'version': VERSION, 'versionCode': VERSION_CODE, 'package': PACKAGE,
+        'apkSha256': sha256(apk_bytes), 'apkBytes': len(apk_bytes),
+        'previousVersion': PREVIOUS_VERSION, 'previousApkSha256': PREVIOUS_SHA256,
+        'certificateSha256': certificate, 'sameCertificate': True,
+        'nativeContainerUnchanged': True, 'nativeSourceSha256': NATIVE_SOURCE_SHA256,
+        'nativeDexSha256': sha256(native_dex),
+        'storageKeyUnchanged': True, 'localStorageOriginUnchanged': True,
+        'homeUiUpdated': True,
+        'reviewUiUnchanged': not review_changed,
+        'authorizedWebAssetChanges': sorted(changed_assets),
+        'permissions': [], 'signaturesVerified': ['v2', 'v3'], 'zipAligned': True,
+        'imageCount': len(artwork), 'changedImagesSince1_3_1': sorted(changed_images),
+        'changedIllustrationCount': len(changed_images),
+        'unchangedIllustrationCount': len(artwork) - len(changed_images),
+        'deferredUnchanged': [DEFERRED],
+        'changedMetadataSince1_3_1': sorted(changed_metadata),
+        'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
+        'allWebAssetsMatchPackagedBytes': True,
+        'nativeInspection': {
+            'clipboardMethodsExposedToJavaScript': ['copyReviewJson(String): boolean'],
+            'clipboardWritePresent': True, 'clipboardReadApisAbsent': True,
+            'synchronousUiThreadWaitAbsent': True, 'imeInsetsRetained': True,
+            'adjustResizeRetained': True, 'nativeBackContractRetained': True,
+            'externalRequestsStillRejected': True, 'documentFramesDisabled': True,
+        },
+        'imageSha256': image_hashes, 'imageDimensions': image_dimensions,
+        'webAssetSha256': web_hashes,
+        'validation': 'Signed APK and source inspection; images decoded from APK bytes with Pillow. No Android device/emulator execution.',
+        'nativeRuntimeUntested': ['Clipboard service write on device', 'Android keyboard/insets interaction'],
+        'uiTests': 'Tracked separately by the frontend QA report; this script does not claim to run them.',
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({key: value for key, value in report.items()
+                      if key not in ('imageSha256', 'imageDimensions', 'webAssetSha256')}, ensure_ascii=False, indent=2))
+    print(args.output)
+
+
+if __name__ == '__main__':
+    main()

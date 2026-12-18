@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Test the home screen and 14 previously corrected cards from the signed APK.
+
+This focused browser check uses an isolated profile and assets extracted from the
+signed package. It does not emulate Android clipboard, keyboard or installation.
+"""
+import argparse
+import functools
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import tempfile
+import threading
+import zipfile
+
+from playwright.sync_api import sync_playwright
+from verify_release import DEFERRED, PROJECT, RELEASE_REPORT, VERSION, VERSION_CODE
+
+
+# Keep the 1.3.1 regression set, including the two-arrow Kolcho Maki card.
+REGRESSION_CARDS = {
+    'pos-03', 'pos-12', 'def-08', 'def-09', 'def-22', 'def-23', 'ata-05', 'ata-08',
+    'pum-12', 'pum-13', 'pum-17', 'pum-18', 'pum-21', 'pum-22',
+}
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--apk', type=Path, default=PROJECT / 'dist/Dojang-3-Dan.apk')
+    parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
+    parser.add_argument('--out', type=Path, default=PROJECT / f'qa/revision-{VERSION}')
+    parser.add_argument('--release-report', type=Path, default=RELEASE_REPORT)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    browser_path = args.browser
+    if not browser_path:
+        candidate = PROJECT.parent / 'tooling/headless/chrome-headless-shell-linux64/chrome-headless-shell'
+        if candidate.is_file():
+            browser_path = str(candidate)
+    catalog = json.loads((PROJECT / 'data/catalog.json').read_text())['techniques']
+    by_id = {row['id']: row for row in catalog}
+    ordered = [row['id'] for row in catalog if row['id'] in REGRESSION_CARDS]
+    assert len(ordered) == len(REGRESSION_CARDS) == 14 and DEFERRED not in ordered
+    apk_sha256 = hashlib.sha256(args.apk.read_bytes()).hexdigest()
+    release = json.loads(args.release_report.read_text())
+    assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
+    assert release['versionCode'] == VERSION_CODE and release['reviewUiUnchanged']
+    assert not release['changedImagesSince1_3_1'] and not release['changedMetadataSince1_3_1']
+    assert release['unchangedIllustrationCount'] == 74 and release['deferredUnchanged'] == [DEFERRED]
+    errors = []
+    cards = []
+
+    with tempfile.TemporaryDirectory(prefix='dojang-packaged-cards-') as scratch:
+        web = Path(scratch) / 'web'
+        web.mkdir()
+        with zipfile.ZipFile(args.apk) as archive:
+            for name in archive.namelist():
+                if not name.startswith('assets/') or name.endswith('/'):
+                    continue
+                target = (web / name.removeprefix('assets/')).resolve()
+                assert target.is_relative_to(web.resolve())
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.read(name))
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0),
+            functools.partial(QuietHandler, directory=str(web)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f'http://127.0.0.1:{server.server_port}/'
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(executable_path=browser_path, headless=True,
+                    args=['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage'])
+                context = browser.new_context(viewport={'width':393, 'height':800},
+                    device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
+                page = context.new_page()
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.goto(url)
+                page.wait_for_selector('.category-card')
+                assert page.locator('.category-card').count() == 4
+                assert not page.locator('[data-delay-panel], [data-delay-input], [data-action="delay"]').count()
+                assert 'un paso más en el camino' not in page.locator('body').inner_text().lower()
+                page.screenshot(path=str(args.out / 'inicio.png'), animations='disabled')
+                page.locator('[data-action="settings"]').click()
+                assert page.locator('[data-delay-input]').input_value() == '5'
+                page.locator('[data-action="delay"][data-delay="8"]').click()
+                page.locator('[data-action="close-modal"]').click()
+                page.reload()
+                page.locator('[data-action="settings"]').click()
+                assert page.locator('[data-delay-input]').input_value() == '8'
+                page.locator('[data-action="close-modal"]').click()
+                page.set_viewport_size({'width':320, 'height':480})
+                layout = page.evaluate('''() => {
+                    const top = action => document.querySelector('[data-action="'+action+'"]').getBoundingClientRect().top;
+                    const fixed = () => ['settings','grade','start'].map(top);
+                    let list = document.querySelector('.category-card').parentElement;
+                    while (list && !['auto','scroll'].includes(getComputedStyle(list).overflowY)) list=list.parentElement;
+                    if (!list || list===document.body || list===document.documentElement) return null;
+                    const before = fixed();
+                    const first = top('category');
+                    list.scrollTop = list.scrollHeight;
+                    return {before, after:fixed(), listScroll:list.scrollTop, moved:first-top('category'),
+                        documentOverflow:document.scrollingElement.scrollHeight-innerHeight,
+                        bottom:document.querySelector('[data-action="start"]').getBoundingClientRect().bottom};
+                }''')
+                assert layout and layout['before'] == layout['after'], layout
+                assert layout['listScroll'] > 0 and layout['moved'] > 0, layout
+                assert layout['documentOverflow'] <= 1 and layout['bottom'] <= 481, layout
+                page.set_viewport_size({'width':393, 'height':800})
+                image_results = page.evaluate('''async () => {
+                  return await Promise.all(Object.entries(window.TKD_ILLUSTRATION_DATA).map(async ([id,d]) => {
+                    const image = new Image(); image.src=d.image;
+                    try { await image.decode(); return {id, loaded:true, width:image.naturalWidth, height:image.naturalHeight}; }
+                    catch (_) { return {id, loaded:false}; }
+                  }));
+                }''')
+                assert len(image_results) == 74 and all(row['loaded'] for row in image_results)
+                assert {row['id'] for row in image_results} == set(by_id) == set(release['imageSha256'])
+                page.evaluate('''deck => {
+                  localStorage.setItem('dojang3.settings', JSON.stringify({grade:3,
+                    categories:['posiciones','defensas','ataques','pum'], delay:0, arrows:true}));
+                  localStorage.setItem('dojang3.session', JSON.stringify({deck,index:0,answers:[],
+                    revealed:true,delay:0,remainingMs:0,reviewOnly:false}));
+                }''', ordered)
+                page.reload()
+                page.locator('[data-action="resume"]').click()
+                for ident in ordered:
+                    if page.locator('.question-face').count():
+                        page.locator('.name-panel').click()
+                    svg = page.locator('.diagram-board .technique-illustration')
+                    svg.wait_for()
+                    assert svg.get_attribute('data-technique') == ident
+                    assert page.locator('.technique-name').inner_text() == by_id[ident]['name']
+                    assert svg.locator('image').count() == 1, 'Legacy fallback used for ' + ident
+                    checks = page.evaluate('''id => {
+                      const d=window.TKD_ILLUSTRATION_DATA[id];
+                      const svg=document.querySelector('.diagram-board .technique-illustration');
+                      const paths=[...svg.querySelectorAll('.motion-arrows > g > path')].map(e=>e.getAttribute('d'));
+                      const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};};
+                      return {image:svg.querySelector('image').getAttribute('href'), imageSha256:d.imageSha256,
+                        expectedPaths:(d.arrows||[]).map(p=>p.d), paths,
+                        arrowsVisible:getComputedStyle(svg.querySelector('.motion-arrows')).display!=='none',
+                        caption:document.querySelector('.answer-caption').textContent,
+                        expectedCaption:d.description, captionBox:box('.answer-caption'),
+                        noteBox:box('.answer-note'), nameBox:box('.technique-name'), panelBox:box('.name-panel'),
+                        controlsBox:box('.practice-actions'), imageBox:box('.diagram-board .technique-illustration'),
+                        width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth};
+                    }''', ident)
+                    assert checks['paths'] == checks['expectedPaths'], ident + ': arrow paths differ'
+                    assert checks['arrowsVisible'], ident + ': arrows hidden'
+                    assert checks['caption'] == checks['expectedCaption'], ident + ': caption differs'
+                    assert checks['imageSha256'] == release['imageSha256'][ident]
+                    assert checks['captionBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': caption overlaps name'
+                    assert checks['noteBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': reference overlaps name'
+                    assert checks['nameBox']['bottom'] <= checks['controlsBox']['top'] + 2, ident + ': name overlaps controls'
+                    assert checks['controlsBox']['bottom'] <= checks['height'] + 2, ident + ': controls clipped'
+                    assert checks['scrollWidth'] <= checks['width'] + 1, ident + ': horizontal overflow'
+                    if ident == 'pum-22':
+                        assert len(set(checks['paths'])) == len(checks['paths']) == 2, 'Kolcho Maki requires two distinct arrows'
+                        toggle = page.locator('.artwork-controls [data-action="toggle-arrows"]:visible')
+                        motion = svg.locator('.motion-arrows')
+                        assert toggle.count() == 1 and toggle.get_attribute('aria-pressed') == 'true'
+                        for pressed in ('false', 'true'):
+                            toggle.click()
+                            assert toggle.get_attribute('aria-pressed') == pressed
+                            assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
+                            assert svg.locator('image').get_attribute('href') == checks['image']
+                            assert svg.locator('image').is_visible()
+                        assert svg.locator('.motion-arrows > g > path').count() == 2
+                    screenshot = args.out / (ident + '-con-flechas.png')
+                    page.screenshot(path=str(screenshot), animations='disabled')
+                    cards.append({'id':ident, 'name':by_id[ident]['name'], 'imageSha256':checks['imageSha256'],
+                        'arrowCount':len(checks['paths']), 'arrowsVisible':True, 'arrowPathsMatchPackagedData':True,
+                        'caption':checks['caption'], 'controlsVisible':True,
+                        'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
+                        'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
+                    page.locator('[data-action="answer"][data-known="true"]').click()
+                assert not errors, errors
+                browser_version = browser.version
+                browser.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+    report = {'version':VERSION, 'apkSha256':apk_sha256,
+        'scope':'Home layout, timer in settings, 14 regression cards and decoding of all 74 packaged images.',
+        'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
+        'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
+        'kolchoMakiTwoArrowsToggleVerified':True,
+        'imageCount':74, 'allImagesDecodedInChromium':True, 'images':image_results,
+        'regressionCards':cards, 'javascriptErrors':errors,
+        'validation':'Chromium with reduced motion and isolated localStorage; not an Android device/emulator. Arrow placement requires visual review.'}
+    destination = args.out / 'packaged-card-verification.json'
+    destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps({'report':str(destination),'version':VERSION,'apkSha256':apk_sha256,
+                      'decodedImages':74,'capturedCards':len(cards),'javascriptErrors':errors},indent=2))
+
+
+if __name__ == '__main__':
+    main()

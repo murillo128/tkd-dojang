@@ -1,0 +1,753 @@
+{
+  "pos-01": {
+    "standardName": "Charyeot-seogi",
+    "description": "Atención; brazos junto al cuerpo.",
+    "cues": [
+      "Talones juntos; puntas en V"
+    ],
+    "kind": "stance",
+    "stance": "attention",
+    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf"
+  },
+  "pos-02": {
+    "standardName": "Moa-seogi",
+    "description": "Posición con ambos pies unidos.",
+    "cues": [
+      "Base cerrada"
+    ],
+    "kind": "stance",
+    "stance": "closed",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-03": {
+    "standardName": "Narani-seogi",
+    "description": "Posición natural con pies paralelos.",
+    "cues": [
+      "Anchura cómoda"
+    ],
+    "kind": "stance",
+    "stance": "parallel",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-04": {
+    "standardName": "Ap-seogi",
+    "description": "Paso corto, como al caminar.",
+    "cues": [
+      "Tronco erguido"
+    ],
+    "kind": "stance",
+    "stance": "walk",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-05": {
+    "standardName": "Ap-gubi",
+    "description": "Posición larga; rodilla delantera flexionada.",
+    "cues": [
+      "Apoyo adelantado"
+    ],
+    "kind": "stance",
+    "stance": "front",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-06": {
+    "standardName": "Dwit-gubi",
+    "description": "Posición en L con apoyo atrás.",
+    "cues": [
+      "Rodillas flexionadas"
+    ],
+    "kind": "stance",
+    "stance": "back",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-07": {
+    "standardName": "Wen-seogi",
+    "description": "Posición lateral hacia la izquierda.",
+    "cues": [
+      "Pie izquierdo girado"
+    ],
+    "kind": "stance",
+    "stance": "left",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-08": {
+    "standardName": "Oreun-seogi",
+    "description": "Posición lateral hacia la derecha.",
+    "cues": [
+      "Pie derecho girado"
+    ],
+    "kind": "stance",
+    "stance": "right",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-09": {
+    "standardName": "Dwi-kkoa-seogi",
+    "description": "Cruce por detrás del pie de apoyo.",
+    "cues": [
+      "Rodillas flexionadas"
+    ],
+    "kind": "stance",
+    "stance": "crossBack",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-10": {
+    "standardName": "Beom-seogi",
+    "description": "Posición de tigre; apoyo principalmente atrás.",
+    "cues": [
+      "Talón delantero elevado"
+    ],
+    "kind": "stance",
+    "stance": "tiger",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-11": {
+    "standardName": "Juchum-seogi",
+    "description": "Posición de jinete, amplia y flexionada.",
+    "cues": [
+      "Pies paralelos"
+    ],
+    "kind": "stance",
+    "stance": "horse",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-12": {
+    "standardName": "Ap-kkoa-seogi",
+    "description": "Cruce por delante del pie de apoyo.",
+    "cues": [
+      "Rodillas flexionadas"
+    ],
+    "kind": "stance",
+    "stance": "crossFront",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "pos-13": {
+    "standardName": "Hakdari-seogi",
+    "description": "Equilibrio sobre una pierna: la grulla.",
+    "cues": [
+      "Pie junto a rodilla"
+    ],
+    "kind": "stance",
+    "stance": "crane",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+  },
+  "def-01": {
+    "standardName": "Arae-makgi",
+    "description": "Bloqueo descendente con el antebrazo.",
+    "cues": [
+      "Zona baja"
+    ],
+    "kind": "low",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-02": {
+    "standardName": "Momtong-makgi",
+    "description": "Bloqueo interior con antebrazo.",
+    "cues": [
+      "Mismo lado que el avance"
+    ],
+    "kind": "in",
+    "relation": "same",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-03": {
+    "standardName": "Eolgul-makgi",
+    "description": "Antebrazo en protección sobre la cabeza.",
+    "cues": [
+      "Zona alta"
+    ],
+    "kind": "high",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-04": {
+    "standardName": "Momtong-an-makgi",
+    "description": "Bloqueo interior con antebrazo.",
+    "cues": [
+      "Brazo contrario al avance"
+    ],
+    "kind": "in",
+    "relation": "opposite",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-05": {
+    "standardName": "Han-sonnal-momtong-bakkat-makgi",
+    "description": "Bloqueo exterior con una mano abierta.",
+    "cues": [
+      "Canto externo"
+    ],
+    "kind": "out",
+    "hand": "knife",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-06": {
+    "standardName": "Sonnal-momtong-makgi",
+    "description": "Defensa media con ambas manos abiertas.",
+    "cues": [
+      "Una mano acompaña"
+    ],
+    "kind": "out",
+    "hand": "knife",
+    "support": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-07": {
+    "standardName": "Momtong-bakkat-makgi",
+    "description": "Antebrazo hacia el exterior a media altura.",
+    "cues": [
+      "Puño cerrado"
+    ],
+    "kind": "out",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-08": {
+    "standardName": "Eolgul-bakkat-makgi",
+    "description": "Antebrazo hacia el exterior a altura alta.",
+    "cues": [
+      "Protección lateral"
+    ],
+    "kind": "out",
+    "level": "high",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-09": {
+    "standardName": "Hecheo-arae-makgi",
+    "description": "Apertura simultánea de los dos antebrazos.",
+    "cues": [
+      "Zona baja"
+    ],
+    "kind": "doublelow",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-10": {
+    "standardName": "Batangson-momtong-makgi",
+    "description": "Bloqueo interior con base de la palma.",
+    "cues": [
+      "Mismo lado que el avance"
+    ],
+    "kind": "in",
+    "hand": "palm",
+    "relation": "same",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-11": {
+    "standardName": "Batangson-momtong-an-makgi",
+    "description": "Bloqueo interior con base de la palma.",
+    "cues": [
+      "Brazo contrario al avance"
+    ],
+    "kind": "in",
+    "hand": "palm",
+    "relation": "opposite",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-12": {
+    "standardName": "Sonnal-arae-makgi",
+    "description": "Defensa baja con manos abiertas.",
+    "cues": [
+      "Una mano acompaña"
+    ],
+    "kind": "low",
+    "hand": "knife",
+    "support": true,
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-13": {
+    "standardName": "Geodeureo-batangson-momtong-an-makgi",
+    "description": "Bloqueo interior con palma y refuerzo.",
+    "cues": [
+      "Apoyo bajo el codo"
+    ],
+    "kind": "in",
+    "hand": "palm",
+    "relation": "opposite",
+    "support": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-14": {
+    "standardName": "Hecheo-momtong-makgi",
+    "description": "Apertura de ambos antebrazos a media altura.",
+    "cues": [
+      "Superficie exterior"
+    ],
+    "kind": "doublemid",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-15": {
+    "standardName": "Eotgeoreo-arae-makgi",
+    "description": "Antebrazos cruzados en protección baja.",
+    "cues": [
+      "Forma de X"
+    ],
+    "kind": "crosslow",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-16": {
+    "standardName": "Han-sonnal-momtong-yeop-makgi",
+    "description": "Defensa lateral con una mano abierta.",
+    "cues": [
+      "Canto externo"
+    ],
+    "kind": "sideblock",
+    "hand": "knife",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-17": {
+    "standardName": "Geodeureo-momtong-makgi",
+    "description": "Defensa media con un brazo de refuerzo.",
+    "cues": [
+      "Puños cerrados"
+    ],
+    "kind": "out",
+    "support": true,
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-18": {
+    "standardName": "Geodeureo-arae-makgi",
+    "description": "Defensa baja con un brazo de refuerzo.",
+    "cues": [
+      "Puños cerrados"
+    ],
+    "kind": "low",
+    "support": true,
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-19": {
+    "standardName": "Han-sonnal-arae-makgi",
+    "description": "Bloqueo bajo con una sola mano abierta.",
+    "cues": [
+      "Otra mano recogida"
+    ],
+    "kind": "low",
+    "hand": "knife",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-20": {
+    "standardName": "An-palmok-hecheo-momtong-makgi",
+    "description": "Apertura de ambos antebrazos a media altura.",
+    "cues": [
+      "Superficie interior"
+    ],
+    "kind": "doublemid",
+    "inside": true,
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-21": {
+    "standardName": "Batangson-nulleo-makgi",
+    "description": "Presión descendente con base de la palma.",
+    "cues": [
+      "Palma hacia abajo"
+    ],
+    "kind": "press",
+    "hand": "palm",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "def-22": {
+    "standardName": "Han-sonnal-momtong-makgi",
+    "description": "Defensa media con una sola mano abierta.",
+    "cues": [
+      "Canto de una mano"
+    ],
+    "kind": "in",
+    "hand": "knife",
+    "ambiguous": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
+    "diagramNote": "El PDF no indica dirección. El esquema muestra una mano a media altura sin fijar trayectoria; confirma la ejecución usada en tu escuela."
+  },
+  "def-23": {
+    "standardName": "Sonnal-hecheo-arae-makgi",
+    "description": "Apertura baja con ambos cantos de mano.",
+    "cues": [
+      "Manos abiertas"
+    ],
+    "kind": "doublelow",
+    "hand": "knife",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-01": {
+    "standardName": "Momtong-bandae-jireugi",
+    "description": "Puñetazo recto dirigido al tronco.",
+    "cues": [
+      "Mismo lado que el avance"
+    ],
+    "kind": "punch",
+    "relation": "same",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-02": {
+    "standardName": "Momtong-baro-jireugi",
+    "description": "Puñetazo recto dirigido al tronco.",
+    "cues": [
+      "Brazo contrario al avance"
+    ],
+    "kind": "punch",
+    "relation": "opposite",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-03": {
+    "standardName": "Eolgul-bandae-jireugi",
+    "description": "Puñetazo recto a altura de la cara.",
+    "cues": [
+      "Mismo lado que el avance"
+    ],
+    "kind": "punch",
+    "level": "high",
+    "relation": "same",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-04": {
+    "standardName": "Momtong-dubeon-jireugi",
+    "description": "Dos puñetazos medios, uno tras otro.",
+    "cues": [
+      "Alternar brazos"
+    ],
+    "kind": "doublepunch",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-05": {
+    "standardName": "Sonnal-an-chigi",
+    "description": "Golpe interior con el canto de la mano.",
+    "cues": [
+      "Arco hacia dentro"
+    ],
+    "kind": "knifestrike",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-06": {
+    "standardName": "Pyeonsonkkeut-sewo-jjireugi",
+    "description": "Ataque recto con punta de dedos.",
+    "cues": [
+      "Mano vertical"
+    ],
+    "kind": "spear",
+    "hand": "spear",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-07": {
+    "standardName": "Deung-jumeok-ap-chigi",
+    "description": "Golpe frontal con dorso del puño.",
+    "cues": [
+      "Recorrido ascendente"
+    ],
+    "kind": "backfist",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-08": {
+    "standardName": "Palkkup-dollyeo-chigi",
+    "description": "Golpe circular con el codo.",
+    "cues": [
+      "Brazo flexionado"
+    ],
+    "kind": "elbowround",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-09": {
+    "standardName": "Me-jumeok-naeryeo-yeop-chigi",
+    "description": "Puño martillo descendente hacia el lateral.",
+    "cues": [
+      "Golpea la base del puño"
+    ],
+    "kind": "hammer",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-10": {
+    "standardName": "Du-jeocheo-jireugi",
+    "description": "Dos puños atacan simultáneamente boca arriba.",
+    "cues": [
+      "Ambos brazos"
+    ],
+    "kind": "doubleup",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-11": {
+    "standardName": "Deung-jumeok-bakkat-chigi",
+    "description": "Golpe exterior con dorso del puño.",
+    "cues": [
+      "Arco hacia fuera"
+    ],
+    "kind": "backfist",
+    "out": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-12": {
+    "standardName": "Yeop-jireugi",
+    "description": "Puñetazo recto hacia el lateral.",
+    "cues": [
+      "Mirada al golpe"
+    ],
+    "kind": "sidepunch",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-13": {
+    "standardName": "Sonnal-mok-chigi",
+    "description": "Golpe de canto dirigido al cuello.",
+    "cues": [
+      "Mano abierta"
+    ],
+    "kind": "knifestrike",
+    "neck": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-14": {
+    "standardName": "Sonnal-bakkat-chigi",
+    "description": "Golpe exterior con canto de mano.",
+    "cues": [
+      "Arco hacia fuera"
+    ],
+    "kind": "knifestrike",
+    "out": true,
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "ata-15": {
+    "standardName": "Palkkup-yeop-chigi",
+    "description": "Golpe de codo hacia un lado.",
+    "cues": [
+      "Puño cerca del pecho"
+    ],
+    "kind": "elbowside",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
+    "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
+  },
+  "pum-01": {
+    "standardName": "Gibon-junbi",
+    "description": "Preparación básica, puños delante del cinturón.",
+    "cues": [
+      "Pies paralelos"
+    ],
+    "kind": "ready",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-02": {
+    "standardName": "Jebipum-mok-chigi",
+    "description": "Defensa alta y golpe de canto simultáneos.",
+    "cues": [
+      "Forma de golondrina"
+    ],
+    "kind": "swallow",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-03": {
+    "standardName": "Momtong-pyojeok-palkkup-chigi",
+    "description": "Codo dirigido a la palma que marca.",
+    "cues": [
+      "Objetivo a media altura"
+    ],
+    "kind": "elbowtarget",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-04": {
+    "standardName": "Biteureo-han-sonnal-eolgul-bakkat-makgi",
+    "description": "Defensa alta exterior con torsión.",
+    "cues": [
+      "Una mano abierta"
+    ],
+    "kind": "twist",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-05": {
+    "standardName": "Bojumeok-junbi",
+    "description": "Preparación con una mano cubriendo el puño.",
+    "cues": [
+      "Puño envuelto"
+    ],
+    "kind": "covered",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-06": {
+    "standardName": "Gawi-makgi",
+    "description": "Defensas baja y media simultáneas.",
+    "cues": [
+      "Forma de tijera"
+    ],
+    "kind": "scissor",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-07": {
+    "standardName": "Dangyeo-ollyeo-mureup-chigi",
+    "description": "Rodilla ascendente con tracción de manos.",
+    "cues": [
+      "Tirar y subir"
+    ],
+    "kind": "knee",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-08": {
+    "standardName": "Pyojeok-chagi",
+    "description": "Patada dirigida a la palma como objetivo.",
+    "cues": [
+      "Trayectoria interior"
+    ],
+    "kind": "kicktarget",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-09": {
+    "standardName": "Oe-santeul-makgi",
+    "description": "Defensa alta lateral y baja simultáneas.",
+    "cues": [
+      "Media montaña"
+    ],
+    "kind": "halfmountain",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-10": {
+    "standardName": "Dangyeo-teok-jireugi",
+    "description": "Puño ascendente con tracción contraria.",
+    "cues": [
+      "Altura del mentón"
+    ],
+    "kind": "uppercutpull",
+    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf"
+  },
+  "pum-11": {
+    "standardName": "Tongmilgi-junbi",
+    "description": "Preparación con ambas palmas empujando delante.",
+    "cues": [
+      "Movimiento controlado"
+    ],
+    "kind": "logready",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-12": {
+    "standardName": "Ageumson-kaljaebi",
+    "description": "Ataque frontal con mano en arco.",
+    "cues": [
+      "Arco entre índice y pulgar"
+    ],
+    "kind": "arc",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-13": {
+    "standardName": "Mureup-kkeokgi",
+    "description": "Acción de palanca sobre una rodilla.",
+    "cues": [
+      "Manos en oposición"
+    ],
+    "kind": "kneelock",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-14": {
+    "standardName": "Pyojeok-jireugi",
+    "description": "Puñetazo hacia la palma que marca.",
+    "cues": [
+      "Objetivo lateral"
+    ],
+    "kind": "targetpunch",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-15": {
+    "standardName": "Jageun-doljjeogwi",
+    "description": "Preparación compacta de bisagra pequeña.",
+    "cues": [
+      "Nudillos superiores al frente"
+    ],
+    "kind": "smallhinge",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-16": {
+    "standardName": "Dangyeo-arae-pyeonsonkkeut-jeocheo-jjireugi",
+    "description": "Ataque bajo de dedos con tracción.",
+    "cues": [
+      "Palma atacante arriba"
+    ],
+    "kind": "spearLowPull",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-17": {
+    "standardName": "Me-jumeok-arae-pyojeok-chigi",
+    "description": "Puño martillo hacia la palma baja.",
+    "cues": [
+      "Objetivo bajo"
+    ],
+    "kind": "hammertarget",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-18": {
+    "standardName": "Batangson-teok-chigi",
+    "description": "Golpe de base de palma al mentón.",
+    "cues": [
+      "Trayectoria ascendente"
+    ],
+    "kind": "palmup",
+    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+  },
+  "pum-19": {
+    "standardName": "Geumgang-makgi",
+    "description": "Defensa sobre cabeza y defensa baja.",
+    "cues": [
+      "Brazos simultáneos"
+    ],
+    "kind": "diamond",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-20": {
+    "standardName": "Keun-doljjeogwi",
+    "description": "Preparación de bisagra grande.",
+    "cues": [
+      "Nudillos superiores arriba"
+    ],
+    "kind": "bighinge",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-21": {
+    "standardName": "Santeul-makgi",
+    "description": "Protección alta a ambos lados.",
+    "cues": [
+      "Forma de montaña"
+    ],
+    "kind": "mountain",
+    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+  },
+  "pum-22": {
+    "standardName": "Kolcho Maki",
+    "description": "Desvío fluido con mano abierta.",
+    "cues": [
+      "Prepara el contraataque"
+    ],
+    "kind": "hook",
+    "ambiguous": true,
+    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
+    "diagramNote": "Se conserva «Kolcho» del PDF. Desvío de preparación, sin impacto final."
+  },
+  "pum-23": {
+    "standardName": "An-palmok-geumgang-momtong-makgi",
+    "description": "Defensa alta y exterior media simultáneas.",
+    "cues": [
+      "Antebrazo interior al medio"
+    ],
+    "kind": "diamondmid",
+    "sourceUrl": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord="
+  }
+}
