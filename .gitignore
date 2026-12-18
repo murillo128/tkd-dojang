@@ -1,0 +1,35 @@
+# Credenciales de firma y configuración local
+/android/signing/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.pem
+password.txt
+keystore.properties
+local.properties
+.env
+.env.*
+
+# Archivos compilados y herramientas locales
+/android/build/
+/android-toolchain/
+/dist/
+*.apk
+*.aab
+*.idsig
+/SHA256SUMS
+.gradle/
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+# Referencias de trabajo, archivos fuente sin optimizar y resultados de pruebas
+/assets/
+/data/*.pdf
+/data/generation/
+/data/*audit*.md
+/qa/
