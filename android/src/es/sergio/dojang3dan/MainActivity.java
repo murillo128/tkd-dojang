@@ -196,7 +196,7 @@ public final class MainActivity extends Activity {
             try {
                 // WebView bridge calls are synchronous on its worker thread. Waiting for the UI
                 // thread here can deadlock; ClipboardManager talks directly to the system service.
-                clipboard.setPrimaryClip(ClipData.newPlainText("Revisión Dojang 3 Dan", text));
+                clipboard.setPrimaryClip(ClipData.newPlainText("Revisión Dojang", text));
                 return true;
             } catch (RuntimeException unavailable) {
                 // Includes system policy, service failure and Binder transaction size limits.

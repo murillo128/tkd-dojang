@@ -103,6 +103,7 @@ def report(page, teacher, note, digests):
     label(page, '.debug-summary', teacher)
     data = json.loads(page.locator('#debug-json').input_value())
     rows = data['techniques']
+    assert data['app'] == 'Dojang'
     assert data['appVersion'] == VERSION and data['completed']
     assert data['totals'] == {'total': 74, 'reviewed': 74, 'ok': 73, 'mal': 1, 'pending': 0}
     assert [row['id'] for row in rows] == list(digests)

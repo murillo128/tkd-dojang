@@ -16,7 +16,7 @@ import threading
 import zipfile
 
 from playwright.sync_api import sync_playwright
-from verify_release import (DEFERRED, EXPECTED_UI_CHANGES, PREVIOUS_VERSION, PROJECT, RELEASE_REPORT,
+from verify_release import (APP_NAME, DEFERRED, EXPECTED_UI_CHANGES, PREVIOUS_VERSION, PROJECT, RELEASE_REPORT,
                             TEACHER_NAMES, VERSION, VERSION_CODE)
 
 
@@ -142,10 +142,12 @@ def main():
     release = json.loads(args.release_report.read_text())
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
+    assert release['applicationLabel'] == APP_NAME and release['launcherIcons']
+    assert release['onlyNativeCodeChangeIsClipboardLabel']
     assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES
-    assert not release['changedImagesSince1_4_0'] and not release['changedMetadataSince1_4_0']
+    assert not release['changedImagesSince1_4_1'] and not release['changedMetadataSince1_4_1']
     assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148
@@ -179,6 +181,7 @@ def main():
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
                 page.goto(url)
+                assert page.title() == APP_NAME, 'Stale web title'
                 page.wait_for_selector('.category-card')
                 assert page.locator('.category-card').count() == 4
                 assert not page.locator('[data-delay-panel], [data-delay-input], [data-action="delay"]').count()

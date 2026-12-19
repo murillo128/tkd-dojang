@@ -243,7 +243,7 @@
         const c = counts();
         return {
           schemaVersion: 1,
-          app: 'Dojang 3 Dan',
+          app: 'Dojang',
           appVersion: ui.version,
           catalogRevision: 'pdf-74-v1',
           teacherId: teacher.id,

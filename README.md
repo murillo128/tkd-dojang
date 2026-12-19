@@ -1,6 +1,8 @@
-# Dojang 3 Dan
+# <img src="web/icon.svg" width="38" height="38" alt=""> Dojang
 
 Aplicación Android para practicar **74 técnicas de taekwondo hasta tercer dan**. Funciona sin conexión, sin cuentas y sin permisos de Android. El progreso y las correcciones se guardan en el dispositivo.
+
+Descarga el APK de la [última versión de Dojang](https://github.com/murillo128/tkd-dojang/releases/latest). Si ya tienes la aplicación, elige **Actualizar** para conservar tus datos.
 
 | Grupo | 1.er dan | Hasta 2.º dan | Hasta 3.er dan |
 | --- | ---: | ---: | ---: |
@@ -12,7 +14,7 @@ Aplicación Android para practicar **74 técnicas de taekwondo hasta tercer dan*
 
 ## Practicar
 
-En la versión **1.4.1** elige al **Maestro Gomi** o a la **Maestra Nabi** al entrar por primera vez. Ambos muestran las 74 técnicas. La elección se guarda en el dispositivo y se cambia desde **Ajustes → Tu elección → Cambiar**. El progreso, los ajustes y la sesión en curso se conservan al cambiar de maestro.
+Elige al **Maestro Gomi** o a la **Maestra Nabi** al entrar por primera vez. Ambos muestran las 74 técnicas. La elección se guarda en el dispositivo y se cambia desde **Ajustes → Tu elección → Cambiar**. El progreso, los ajustes y la sesión en curso se conservan al cambiar de maestro.
 
 Elige el grado máximo y uno o varios grupos. Cada práctica recorre las técnicas elegidas en orden aleatorio y sin repeticiones. Toca la pantalla para ver la postura o espera cinco segundos. En **Ajustes → Tiempo para pensar** puedes cambiar la espera a un valor entre 1 y 60 segundos o elegir **Al tocar**. Una sesión guardada conserva su duración original.
 

@@ -1,10 +1,20 @@
 # Contenedor Android
 
-Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.4.1` (código 13).
+Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.2` (código 14).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
 por la propia actividad. Las imágenes y el progreso guardado permanecen en el dispositivo.
+
+El nombre visible es **Dojang**. Se mantiene el identificador de instalación de
+la versión 1.4.1 y su firma para poder actualizarla. El icono tiene versiones
+vectoriales para Android 7, adaptativas desde Android 8 y una capa monocroma
+para los iconos temáticos de Android 13 y posteriores.
+
+El diseño en color está en [web/icon.svg](../web/icon.svg). Después de editarlo,
+ejecuta `python3 tools/build_icons.py` desde la raíz para regenerar los vectores.
+Usa `python3 tools/build_icons.py --check` para comprobarlos sin escribir cambios.
+El dibujo monocromo se mantiene por separado en `res/drawable/ic_dojang_mono.xml`.
 
 El Maestro Gomi y la Maestra Nabi muestran las mismas 74 técnicas, con una ilustración
 propia de cada personaje para cada postura. Puedes cambiar de maestro en Ajustes.
@@ -26,7 +36,8 @@ los SHA-256 fijados en el script. Las siguientes reutilizan esas herramientas.
 Se puede elegir su directorio mediante `TKD_ANDROID_TOOLCHAIN`.
 No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
-y `zipalign`. `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
+y `zipalign`. El archivo se publica como `Dojang-1.4.2.apk`.
+`dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
 ambos maestros y que los archivos coincidan con los hashes SHA-256 registrados.
@@ -42,28 +53,32 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.4.0 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.4.1 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.4.0.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.4.1.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.4.1-verification.json`. Exige que se
-mantengan el identificador de aplicación, el certificado y el código nativo de la
-versión 1.4.0. Compara los bytes de las 148 ilustraciones y de los manifiestos de
-ambos maestros con los del APK anterior y comprueba la integración con el
-portapapeles. En los recursos empaquetados solo deben cambiar `app.js` y
-`debug-review.js`. El verificador decodifica los 148 WebP del APK, comprueba
+La primera comprobación genera `qa/release-1.4.2-verification.json`. Comprueba
+el nuevo nombre y las distintas variantes del icono. Exige que se mantengan
+el identificador de aplicación y el certificado de la versión 1.4.1. Compara el
+fuente de la actividad y el código DEX desensamblado con los de la versión
+anterior y solo admite el cambio de la etiqueta del portapapeles.
+
+Compara los bytes de las 148 ilustraciones y de los manifiestos de ambos
+maestros con los del APK anterior. Entre los recursos web solo deben cambiar
+`app.js`, `debug-review.js`, `index.html` e `icon.svg`.
+El verificador decodifica los 148 WebP del APK, comprueba
 los hashes y contrasta los recursos empaquetados con los archivos de `web/`.
 También verifica la proporción 2:3 de las ilustraciones de Nabi y detecta
 si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.4.1/packaged-card-verification.json`
+La segunda comprobación genera `qa/revision-1.4.2/packaged-card-verification.json`
 y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1 con cada maestro.
 Verifica el nombre de cada maestro en Ajustes y en la sección de depuración.
 Comprueba que el temporizador se configura en Ajustes, que conserva su valor al

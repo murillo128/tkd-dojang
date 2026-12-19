@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher tints this alpha mask. Gaps separate the taegeuk and the belt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30 33L36 28L52 52H43Z M78 33L72 28L56 52H65Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M45 32C47 22 63 23 63 36C60 32 56 31 52 35C49 38 45 37 45 32Z M63 39C61 49 45 48 45 35C48 39 52 40 56 36C59 33 63 34 63 39Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M24 53L41 55L43 64L24 62Z M84 53L67 55L65 64L84 62Z M44 55H64L61 65L54 69L47 65Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M44 67L51 71L41 83L33 76Z M64 67L57 71L67 83L75 76Z"/>
+</vector>

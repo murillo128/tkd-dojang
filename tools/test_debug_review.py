@@ -16,7 +16,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.1'
+VERSION = '1.4.2'
 PREVIOUS_VERSION = '1.3.3'
 BEAR = {'teacherId': 'bear', 'teacherName': 'Maestro Gomi'}
 BEAR_INIT = "localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))"
@@ -115,6 +115,7 @@ def assert_teacher(payload):
 def validate_export(payload, expected_notes, reviewed=74, complete=True):
     assert_teacher(payload)
     assert payload['schemaVersion'] == 1
+    assert payload['app'] == 'Dojang'
     assert payload['appVersion'] == VERSION, payload['appVersion']
     assert payload['completed'] is complete
     assert payload['reviewId']

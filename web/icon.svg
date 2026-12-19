@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#101c28"/><path d="M26 50H102V66H26Z" fill="#f4f0e9"/><path d="M56 59L37 100H56L71 67Z" fill="#f4f0e9"/><path d="M65 59L78 96H97L79 59Z" fill="#d95737"/><path d="M81 79L92 75M84 86L95 82M87 93L98 89" stroke="#101c28" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <title>Dojang</title>
+  <defs>
+    <clipPath id="frame"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath>
+    <linearGradient id="fabric" gradientUnits="userSpaceOnUse" x1="30" y1="27" x2="73" y2="88">
+      <stop stop-color="#FFFEF9"/><stop offset="1" stop-color="#D4DDE8"/>
+    </linearGradient>
+    <linearGradient id="neck" gradientUnits="userSpaceOnUse" x1="54" y1="21" x2="54" y2="54">
+      <stop stop-color="#F1F4F7"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="collar" gradientUnits="userSpaceOnUse" x1="43" y1="19" x2="45" y2="57">
+      <stop stop-color="#283E55"/><stop offset="1" stop-color="#0B1628"/>
+    </linearGradient>
+    <linearGradient id="belt" gradientUnits="userSpaceOnUse" x1="54" y1="55" x2="54" y2="68">
+      <stop stop-color="#354C61"/><stop offset="1" stop-color="#0B1522"/>
+    </linearGradient>
+    <linearGradient id="knot" gradientUnits="userSpaceOnUse" x1="50" y1="54" x2="57" y2="70">
+      <stop stop-color="#4F657B"/><stop offset="1" stop-color="#0E192B"/>
+    </linearGradient>
+    <linearGradient id="tails" gradientUnits="userSpaceOnUse" x1="52" y1="67" x2="54" y2="83">
+      <stop stop-color="#101D30"/><stop offset="1" stop-color="#293F54"/>
+    </linearGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="51" y1="23" x2="56" y2="40">
+      <stop stop-color="#FF6340"/><stop offset="1" stop-color="#DB233B"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="49" y1="32" x2="57" y2="47">
+      <stop stop-color="#2388EB"/><stop offset="1" stop-color="#1148A7"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <g id="dobok">
+      <path fill="url(#fabric)" d="M0 0H108V108H0Z"/>
+      <path fill="#C5D0DE" d="M36 0L63 65L40 108H32L54 62L12 0Z"/>
+      <path fill="#FFFDF8" d="M47 64L108 2V108H34Z"/>
+      <path fill="#E0E7EE" d="M6 38L42 57L20 55Z M108 34L75 55L108 48Z M44 70L32 108H0V99Z M73 70L108 87V108H97Z"/>
+      <path fill="url(#neck)" d="M11 0H97L54 59Z"/>
+      <path fill="url(#collar)" d="M0 0H11L54 56L97 0H108V6L65 61H43L0 6Z"/>
+      <path fill="#071325" d="M6 0H11L54 56L97 0H102L57 60H51Z"/>
+      <path fill="#506178" d="M0 0L44 57H42L0 3Z M108 0V3L66 57H64Z"/>
+      <path fill="#C3CFDA" d="M0 6L43 61H40L0 12Z M108 6V12L68 61H65Z"/>
+    </g>
+    <g id="taegeuk">
+      <path fill="url(#red)" d="M43 34A11 11 0 1 1 65 34A11 11 0 1 1 43 34Z"/>
+      <path fill="url(#blue)" d="M44.847 27.898A5.5 5.5 0 0 0 54 34A5.5 5.5 0 0 1 63.153 40.102A11 11 0 0 1 44.847 27.898Z"/>
+    </g>
+    <g id="black-belt">
+      <path fill="#C9D2DF" d="M0 57Q54 63 108 57V68Q95 69 70 70Q74 73 77 79L68 86Q62 78 54 74Q46 78 40 86L31 79Q34 73 38 70Q13 69 0 68Z"/>
+      <path fill="url(#belt)" d="M0 52Q54 59 108 52V65Q54 70 0 65Z"/>
+      <path fill="#43576A" d="M0 53Q54 60 108 53V54Q54 61 0 54Z"/>
+      <path fill="#081220" d="M33 67L48 56H61L75 67L59 67L54 73L48 67Z"/>
+      <path fill="url(#tails)" d="M55 59Q68 63 77 76L68 83.5Q60 73 52 68Z"/>
+      <path fill="#41566A" d="M60 61Q71 67 77 76L75.8 77Q70 69 60 63Z"/>
+      <path fill="url(#tails)" d="M53 59Q40 63 31 76L40 83.5Q48 73 56 68Z"/>
+      <path fill="#FFBF53" d="M32.65 73.75L41.8 81.25L43.4 79.35L34.25 71.85Z M35.9 70.1L45 77.5L46.7 75.7L37.7 68.35Z M39.45 66.8L48.35 74.15L50.2 72.45L41.45 65.2Z"/>
+      <path fill="#08121D" d="M44 56Q54 52 64 56L62 66Q54 75 46 66Z"/>
+      <path fill="url(#knot)" d="M43.5 56Q43 53 46 53H62Q65 53 64.5 56L62 64Q61.5 65.5 60 66.5L55.5 69Q54 70 52.5 69L48 66.5Q46.5 65.5 46 64Z"/>
+      <path fill="#62758A" d="M45 55Q45 54 47 54H62L55 55.8L46 58Z"/>
+      <path fill="#1B2A3C" d="M46 64L64 55L63 58L48 66.5Z"/>
+    </g>
+  </g>
+</svg>

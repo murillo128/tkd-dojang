@@ -12,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.1'
+VERSION = '1.4.2'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -42,6 +42,9 @@ with sync_playwright() as p:
     page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
     page.goto(url)
     page.wait_for_selector('.category-card')
+    assert page.title() == 'Dojang'
+    page.locator('.brand img').evaluate('img => img.decode()')
+    passed('Dojang title and vector icon load on the home screen')
     artwork = page.evaluate("""async () => {
       const entries = Object.entries(window.TKD_ILLUSTRATION_DATA || {});
       return await Promise.all(entries.map(async ([id, entry]) => {
