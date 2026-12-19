@@ -16,7 +16,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.3'
+VERSION = '1.4.4'
 PREVIOUS_VERSION = '1.3.3'
 BEAR = {'teacherId': 'bear', 'teacherName': 'Maestro Gomi'}
 BEAR_INIT = "localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))"

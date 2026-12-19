@@ -3,6 +3,7 @@
 import argparse
 from functools import partial
 import hashlib
+from io import BytesIO
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -10,6 +11,7 @@ from pathlib import Path
 import threading
 from xml.etree import ElementTree
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,9 +55,29 @@ def check_brand(page, header):
     }''')
 
 
+def check_portraits(page):
+    # Check the screen itself before touching either card. A loaded but
+    # unpainted mask on the unselected card used to pass DOM-only checks.
+    for teacher in NAMES:
+        slot = page.locator(f'.teacher-card[data-teacher-id="{teacher}"] .teacher-portrait')
+        image = slot.locator('canvas[data-ready="true"]')
+        image.wait_for(state='visible')
+        assert image.get_attribute('data-teacher-id') == teacher
+        assert image.get_attribute('data-technique') == PORTRAIT
+    screen = Image.open(BytesIO(page.screenshot(scale='css'))).convert('RGB')
+    for teacher in NAMES:
+        box = page.locator(f'.teacher-card[data-teacher-id="{teacher}"] .teacher-portrait').bounding_box()
+        x, y, w, h = (box[k] for k in ('x', 'y', 'width', 'height'))
+        # The warm and green mountain backgrounds have no dark pixels.
+        face = screen.crop((x + w*.20, y + h*.20, x + w*.80, y + h*.68))
+        dark = sum(face.convert('L').histogram()[:96])
+        assert dark > face.width * face.height * .03, (teacher, 'Missing portrait', dark)
+
+
 def pick(page, teacher):
     choices = page.locator('.teacher-chooser [data-action="pick-teacher"]')
     assert choices.count() == 2
+    check_portraits(page)
     page.locator(f'[data-action="pick-teacher"][data-teacher-id="{teacher}"]').click()
     assert 'de prueba' not in page.locator('.teacher-chooser').inner_text().lower()
     for ident, name in NAMES.items():
@@ -263,8 +285,7 @@ def run(browser, url, web, out):
     page.wait_for_selector('.teacher-chooser')
     assert stored(page, 'teacher') is None
     pick(page, 'cat')
-    for teacher in NAMES:
-        illustration(page, f'[data-action="pick-teacher"][data-teacher-id="{teacher}"]', PORTRAIT, teacher)
+    check_portraits(page)
     page.screenshot(animations='disabled', path=str(out / 'teachers-01-selector.png'))
     choose_first(page, 'cat')
     check_catalog(page, 'cat', ids, out)
@@ -288,6 +309,7 @@ def run(browser, url, web, out):
     passed('All 74 bear illustrations and hashes match the copied JSON without altering the cat review')
 
     change(page, 'cat')
+    passed('Both portraits are painted before any tap on first launch and when changing either teacher')
     click(page, 'debug-start')
     restored = report(page, 'cat', cat_note, hashes['cat'])
     assert restored['reviewId'] == cat['reviewId'] and restored['techniques'] == cat['techniques']

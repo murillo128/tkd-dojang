@@ -355,7 +355,12 @@
 .teacher-sun:after{inset:-12%;opacity:.17}
 .teacher-scene>svg{position:absolute;bottom:0;left:0;height:60%;width:100%}
 .teacher-portrait{display:block;position:relative;width:49%;height:100%;pointer-events:none}
-.teacher-portrait .technique-illustration{width:100%;height:100%;overflow:visible;background:transparent}
+/* Match the original 46 × 46 portrait window, centred at (50, 23). */
+.teacher-portrait>canvas,.teacher-portrait>img{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-23%);
+  max-width:calc(100% * 100 / 46);max-height:calc(100% * 100 / 46);
+}
+.teacher-portrait>img{max-height:calc(100% * 150 / 46);transform:translate(-50%,calc(-100% * 23 / 150))}
 .teacher-copy{display:grid;position:relative;align-content:center;line-height:1.1;margin-left:4%;gap:3px}
 .teacher-copy small,.teacher-setting small{color:var(--tint);font-size:clamp(9px,2.7vw,12px);letter-spacing:1.9px;text-transform:uppercase;font-weight:740}
 .teacher-copy strong{font-size:clamp(29px,min(9.8vw,5.6vh),48px);font-weight:710;letter-spacing:-1.55px}

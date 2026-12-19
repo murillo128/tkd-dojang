@@ -1427,12 +1427,12 @@
     "sourceTitle": "Referencia de técnica y posición",
     "arrows": [
       {
-        "d": "M 44 38 Q 85 38 75 17",
-        "kind": "action",
-        "label": "Arco frontal del dorso de puño"
+        "d": "M 34 34.5 Q 40 26 59 21",
+        "kind": "backfist",
+        "label": "Arco ascendente desde el lado contrario del torso hasta el puño"
       }
     ],
-    "movement": "Arco frontal del dorso de puño"
+    "movement": "El puño sube en diagonal desde el lado contrario del torso hacia la base de la nariz."
   },
   "ata-08": {
     "standardName": "Palkkup-dollyeo-chigi",

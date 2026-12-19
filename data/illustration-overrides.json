@@ -1,4 +1,14 @@
 {
+  "ata-07": {
+    "arrows": [
+      {
+        "d": "M 34 34.5 Q 40 26 59 21",
+        "kind": "backfist",
+        "label": "Arco ascendente desde el lado contrario del torso hasta el puño"
+      }
+    ],
+    "movement": "El puño sube en diagonal desde el lado contrario del torso hacia la base de la nariz."
+  },
   "ata-08": {
     "arrows": [
       {

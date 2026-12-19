@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.4.3';
+  const APP_VERSION = '1.4.4';
   const TEACHERS = [
     {id:'bear', title:'Maestro', short:'Gomi'},
     {id:'cat', title:'Maestra', short:'Nabi'}
@@ -158,9 +158,23 @@
     for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
     return a;
   }
+  const portraits = new Map();
   function portrait(item) {
-    return '<span class="teacher-portrait" aria-hidden="true">' +
-      ILLUSTRATIONS.render(byId[PORTRAIT_POSE], {teacherId:item.id,portrait:true,showArrows:false}) + '</span>';
+    return `<span class="teacher-portrait" data-portrait="${item.id}" aria-hidden="true"></span>`;
+  }
+  function showPortraits(root) {
+    // Warm both portraits on entering Settings, before the chooser opens.
+    for (const {id} of TEACHERS) {
+      if (!portraits.has(id)) portraits.set(id, ILLUSTRATIONS.makePortrait(PORTRAIT_POSE,id));
+      const slot = root.querySelector(`[data-portrait="${id}"]`);
+      if (!slot) continue;
+      portraits.get(id).then(image => {
+        if (!slot.isConnected) return;
+        image.dataset.teacherId = id;
+        image.dataset.technique = PORTRAIT_POSE;
+        slot.appendChild(image);
+      });
+    }
   }
   function teacherCard(item) {
     const count = DATA.techniques.filter(t => ILLUSTRATIONS.hasPose(t,item.id)).length;
@@ -208,6 +222,7 @@
         </footer>
       </div>
     </main>`;
+    showPortraits(app);
     pickTeacher(candidate);
   }
   function finishTeacherChoice(save) {
@@ -421,6 +436,7 @@
   }
   function openSettings() {
     openModal('settings','A tu ritmo',teacherSetting()+delayControls('settings')+(debugReview?debugReview.settingsHtml():'')+'<div class="setting"><label>Tu progreso</label><p>Se guarda en este dispositivo, sin cuentas ni conexión. «Repasar» marca una ficha como pendiente; «La sé» la quita de pendientes.</p><button class="danger-btn" data-action="confirm-reset">Borrar el progreso de estudio</button></div><p class="saved-note">El tiempo se guarda automáticamente. El valor inicial es de 5 segundos.</p>');
+    showPortraits(modalRoot);
   }
   function showAbout() {
     openModal('about','Sobre este programa','<div class="eyebrow">Dojang · versión '+APP_VERSION+'</div><h3>Tu documento, organizado para estudiar</h3><p>74 técnicas de las cinco páginas de tu PDF: 13 posiciones, 23 defensas, 15 ataques y 23 movimientos PUM. Se incluyen de forma acumulada los grados primero, segundo y tercero. Las grafías conservan el nombre del documento.</p><p>Estas páginas no contienen un apartado independiente de patadas ni secuencias completas de pumsae. Por ejemplo, Piochok Chagui permanece dentro de PUM.</p><h3>Sobre las ilustraciones</h3><p>El PDF original contiene las listas, pero no dibujos. El Maestro Gomi y la Maestra Nabi muestran las 74 técnicas. Puedes cambiar de maestro en Ajustes sin perder tu progreso. Cada maestro tiene su propia revisión en el modo depuración. Las imágenes representan la posición final y las flechas señalan recorridos y giros. Puedes ocultarlas y ampliar la postura para observar manos y pies.</p><p>En ataques y defensas se muestra una postura de apoyo de ejemplo. Las variantes y las referencias se explican en cada ficha. Son ilustraciones de estudio generadas con IA y revisadas visualmente, no láminas oficiales ni una evaluación técnica de tu maestro.</p><h3>Cómo practicar</h3><p>Elige uno o varios grupos. Cada sesión baraja todas las técnicas elegidas sin repetirlas. El nombre aparece abajo y la imagen se revela al tocar la pantalla o al terminar la cuenta. Marca «La sé» o «Repasar» para avanzar. Al salir, la sesión queda guardada.</p><h3>Indicaciones que aparecen en tu PDF</h3>'+DATA.examNotes.map(n=>'<p><strong>'+escape(n.categories.map(c=>byCategory[c].name).join(', '))+'.</strong> '+escape(n.text)+'</p>').join('')+'<h3>Documento aportado</h3>'+[1,2,3,4,5].map(n=>'<button class="source-link" data-action="source" data-page="'+n+'">'+icon('book')+'Página '+(n+9)+' del documento (hoja '+n+' del PDF)</button>').join('')+'<p class="saved-note">Aplicación privada de estudio. Sin registro, publicidad ni conexión a Internet.</p>');

@@ -81,9 +81,31 @@
       alpha.data[4*i+3] = opacity;
     }
     ctx.putImageData(alpha,0,0);
-    return new Promise((resolve,reject) => {
-      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Mask unavailable')), 'image/png');
-    });
+    return canvas;
+  }
+
+  // The selector can reopen while WebView is replacing the settings dialog.
+  // Bake each portrait into one bitmap, without waiting for a second SVG
+  // image load or a repaint of the unselected button. Keep the top square.
+  async function makePortrait(t,teacherId) {
+    const source = new Image();
+    source.alt = '';
+    source.src = getDetails(t,teacherId).image;
+    try {
+      await source.decode();
+      const mask = figureMask(source);
+      const canvas = document.createElement('canvas');
+      const size = canvas.width = canvas.height = source.naturalWidth;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(source,0,0);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(mask,0,0,size,size*1.5);
+      canvas.dataset.ready = 'true';
+      return canvas;
+    } catch (_) {
+      // Keep the original visible even without canvas pixel access.
+      return source;
+    }
   }
 
   // Local blob URLs keep generated masks inside the WebView, offline. Reuse
@@ -92,7 +114,10 @@
     const source = new Image();
     source.src = src;
     await source.decode();
-    const blob = await figureMask(source);
+    const canvas = figureMask(source);
+    const blob = await new Promise((resolve,reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Mask unavailable')), 'image/png');
+    });
     return URL.createObjectURL(blob);
   }
 
@@ -149,6 +174,7 @@
     }
   }
 
+  const arrowColors = {action:'#c8482c', rotation:'#bd7338', support:'#2d7767', backfist:'#2155e4'};
   let serial = 0;
   function getDetails(t, teacherId = 'bear') {
     const id = t.id || t, base = DATA[id];
@@ -162,10 +188,10 @@
     if (!d) return '';
     const id = 'pose-' + esc(t.id || t) + '-' + (++serial);
     prepareFigure(id,d.image);
-    const paths = options.portrait ? [] : (d.arrows || []).filter(p => p && typeof p.d === 'string');
+    const paths = (d.arrows || []).filter(p => p && typeof p.d === 'string');
     const arrows = paths.map(p => {
-      const color = p.kind === 'support' ? '#2d7767' : p.kind === 'rotation' ? '#bd7338' : '#c8482c';
-      return '<path d="' + esc(p.d) + '" fill="none" stroke="' + color + '" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#' + id + '-' + (p.kind || 'action') + ')"/>';
+      const kind = Object.prototype.hasOwnProperty.call(arrowColors, p.kind) ? p.kind : 'action';
+      return '<path d="' + esc(p.d) + '" fill="none" stroke="' + arrowColors[kind] + '" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#' + id + '-' + kind + ')"/>';
     }).join('');
     const steps = paths.map(p => {
       const step = /^([1-9])\s*[·.\-]/.exec(p.label || '');
@@ -174,12 +200,11 @@
       const x = Number(start[1]), y = Number(start[2]) * 1.5;
       return '<g transform="translate(' + x + ' ' + y + ')" aria-label="' + esc(p.label) + '"><circle r="3.2" fill="#fffdf8" stroke="#c8482c" stroke-width="0.55"/><text x="0" y="0.15" text-anchor="middle" dominant-baseline="central" fill="#a93b25" font-family="sans-serif" font-size="4.2" font-weight="700">' + step[1] + '</text></g>';
     }).join('');
-    const view = options.portrait ? '27 0 46 46' : '0 0 100 150';
-    return '<svg class="technique-illustration" id="' + id + '" viewBox="' + view + '" data-teacher-id="' + teacherId + '" role="img" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-description" data-technique="' + esc(t.id || t) + '" xmlns="http://www.w3.org/2000/svg">' +
+    return '<svg class="technique-illustration" id="' + id + '" viewBox="0 0 100 150" data-teacher-id="' + teacherId + '" role="img" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-description" data-technique="' + esc(t.id || t) + '" xmlns="http://www.w3.org/2000/svg">' +
       '<title id="' + id + '-title">Posición final · ' + esc(t.name || d.name) + '</title><desc id="' + id + '-description">' + esc(d.finalPoseEs || d.description) + '</desc>' +
-      '<defs>' + [['action','#c8482c'],['rotation','#bd7338'],['support','#2d7767']].map(([kind,color]) => '<marker id="' + id + '-' + kind + '" markerWidth="4" markerHeight="4" refX="3.4" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0L4 2L0 4L1 2Z" fill="' + color + '"/></marker>').join('') + '</defs>' +
+      '<defs>' + Object.entries(arrowColors).map(([kind,color]) => '<marker id="' + id + '-' + kind + '" markerWidth="4" markerHeight="4" refX="3.4" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0L4 2L0 4L1 2Z" fill="' + color + '"/></marker>').join('') + '</defs>' +
       '<image href="' + esc(d.image) + '" x="0" y="0" width="100" height="150" preserveAspectRatio="xMidYMid meet"/>' +
       '<g class="motion-arrows"' + (options.showArrows === false ? ' style="display:none"' : '') + '><g transform="scale(1 1.5)">' + arrows + '</g>' + steps + '</g></svg>';
   }
-  global.TKD_ILLUSTRATIONS = {getDetails, render, preload, hasPose, data: DATA};
+  global.TKD_ILLUSTRATIONS = {getDetails, render, preload, makePortrait, hasPose, data: DATA};
 })(window);

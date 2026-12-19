@@ -1,6 +1,6 @@
 # Contenedor Android
 
-Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.3` (código 15).
+Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.4` (código 16).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
@@ -38,7 +38,7 @@ los SHA-256 fijados en el script. Las siguientes reutilizan esas herramientas.
 Se puede elegir su directorio mediante `TKD_ANDROID_TOOLCHAIN`.
 No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
-y `zipalign`. El archivo se publica como `Dojang-1.4.3.apk`.
+y `zipalign`. El archivo se publica como `Dojang-1.4.4.apk`.
 `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
@@ -55,33 +55,35 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.4.2 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.4.3 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-1.4.2.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-1.4.3.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.4.3-verification.json`. Verifica
+La primera comprobación genera `qa/release-1.4.4-verification.json`. Verifica
 los recursos del icono y exige que se mantengan el identificador de aplicación,
-el certificado y el código Java de la versión 1.4.2. También compara el archivo
+el certificado y el código Java de la versión 1.4.3. También compara el archivo
 `classes.dex` byte a byte con el del APK anterior.
 
-Compara los bytes de las 148 ilustraciones y de los manifiestos de ambos
-maestros con los del APK anterior. Entre los recursos web solo deben cambiar
-`app.js`, `styles.css` e `icon.svg`. El único archivo nuevo es `brand.svg`.
+Compara los bytes de las 148 ilustraciones con los del APK anterior y comprueba
+que solo cambien la flecha y la descripción del movimiento de Dung Chumok Ap
+Chigui en el catálogo compartido. Los únicos recursos web que cambian son
+`app.js`, `styles.css`, `illustrations.js` e `illustration-data.js`.
 El verificador decodifica los 148 WebP del APK, comprueba
 los hashes y contrasta los recursos empaquetados con los archivos de `web/`.
 También verifica la proporción 2:3 de las ilustraciones de Nabi y detecta
 si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.4.3/packaged-card-verification.json`
-y capturas del selector, del inicio y de las 14 fichas revisadas en la versión
-1.3.1 con cada maestro. Verifica que ambas cabeceras carguen `brand.svg`, que
+La segunda comprobación genera `qa/revision-1.4.4/packaged-card-verification.json`
+y capturas del selector, del inicio y de 15 fichas con cada maestro. Comprueba
+los dos retratos antes de tocar las tarjetas, tanto al empezar como al abrir
+el selector desde Ajustes con Gomi o Nabi. Verifica que ambas cabeceras carguen `brand.svg`, que
 el selector de maestros no muestre el grado y que sigan disponibles los tres
 grados de práctica. Comprueba los nombres en Ajustes y en la sección de depuración.
 Comprueba que el temporizador se configura en Ajustes, que conserva su valor al
@@ -92,7 +94,8 @@ empiezan con el maestro ya seleccionado. Para cada técnica, el verificador espe
 a que la ilustración esté lista y comprueba que corresponda al maestro elegido.
 Compara las cuatro coordenadas del recuadro entre fichas y entre maestros con
 una tolerancia inferior a medio píxel. También comprueba los textos, las flechas
-y los controles, incluido el doble trazado de Kolcho Maki.
+y los controles, incluida la trayectoria azul de Dung Chumok Ap Chigui y
+el doble trazado de Kolcho Maki.
 Estas pruebas no ejecutan la instalación, el portapapeles ni el teclado en Android.
 
 ## Integración con la interfaz

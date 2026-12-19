@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.4.3 package against the frozen 1.4.2 release.
+"""Verify the signed 1.4.4 package against the frozen 1.4.3 release.
 
-Run after building the final 1.4.3 APK.
+Run after building the final 1.4.4 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -19,17 +19,17 @@ from bootstrap_toolchain import ensure_tools
 from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.4.3'
-VERSION_CODE = 15
+VERSION = '1.4.4'
+VERSION_CODE = 16
 APP_NAME = 'Dojang'
-PREVIOUS_VERSION = '1.4.2'
-PREVIOUS_SHA256 = 'e731f13719bfbabd89745193defe70b6b296e005a557e5a02d2c342857bdcbda'
+PREVIOUS_VERSION = '1.4.3'
+PREVIOUS_SHA256 = '06676151e684b82c2d6dcd87bca227545f257f8bce65ec7fcffdc49669778b3d'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 PREVIOUS_NATIVE_SOURCE_SHA256 = '705a74270bfd0aeb23e3f5be0565ddbc0c131349758fa1e7ec26c3ac665cb546'
 CLIPBOARD_LABEL = f'"Revisión {APP_NAME}"'
-EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'icon.svg', 'brand.svg'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'illustrations.js', 'illustration-data.js'}
 TEACHER_NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 DEFERRED = 'pum-10'
 
@@ -53,16 +53,14 @@ def check_launcher_icons(tools, apk, previous, current):
             tree = capture([tools / 'aapt', 'dump', 'xmltree', apk, name])
             for element in elements:
                 assert f'E: {element} ' in tree, f'{name} lacks {element}'
-            if version == 21:
-                assert current.read(name) != previous.read(name), f'Legacy icon unchanged: {name}'
     files = {name for name in current.namelist() if not name.startswith(('assets/', 'META-INF/'))}
     for layer in ('ic_taegeuk', 'ic_belt', 'ic_dojang_mono'):
         name = f'res/drawable/{layer}.xml'
         tree = capture([tools / 'aapt', 'dump', 'xmltree', apk, name])
         assert 'E: vector ' in tree and 'E: path ' in tree, name
-        if name in previous.namelist():
-            assert current.read(name) != previous.read(name), f'Launcher artwork unchanged: {name}'
         icons.add(name)
+    for name in icons:
+        assert current.read(name) == previous.read(name), f'Unexpected launcher change: {name}'
     expected = icons | {'classes.dex', 'resources.arsc', 'AndroidManifest.xml'}
     assert files == expected, files ^ expected
     return sorted(icons)
@@ -126,9 +124,8 @@ def main():
         review_js = current.read('assets/debug-review.js').decode('utf-8')
         assert 'DojangAndroid' in review_js and 'copyReviewJson' in review_js
         assert 'teacherId' in review_js and 'teacherName' in review_js, 'Teacher missing from review'
-        for manifest in ('illustration-data.js', CAT_MANIFEST):
-            path = 'assets/' + manifest
-            assert current.read(path) == previous.read(path), 'Illustration manifest changed: ' + manifest
+        path = 'assets/' + CAT_MANIFEST
+        assert current.read(path) == previous.read(path), 'Unexpected cat manifest change'
         old_artwork = json.loads(previous.read('assets/illustration-data.js').decode('utf-8')
                                 .removeprefix('window.TKD_ILLUSTRATION_DATA = ').strip().removesuffix(';'))
         packaged_artwork = json.loads(current.read('assets/illustration-data.js').decode('utf-8')
@@ -170,7 +167,11 @@ def main():
                 assert image.width * 3 == image.height * 2, f'Wrong aspect ratio for cat/{ident}: {image.size}'
                 cat_dimensions[ident] = list(image.size)
         assert not changed_images, 'Illustrations changed: ' + str(changed_images)
-        assert not changed_metadata, 'Illustration metadata changed: ' + str(changed_metadata)
+        assert changed_metadata == ['ata-07'], changed_metadata
+        expected = dict(old_artwork['ata-07'])
+        expected.update({key: artwork['ata-07'][key] for key in ('arrows', 'movement')})
+        assert artwork['ata-07'] == expected, 'Only the backfist trajectory may change'
+        assert 'arrows' not in cat_artwork['ata-07'], 'Both teachers must use the corrected trajectory'
         old_assets = {name for name in previous.namelist() if name.startswith('assets/') and not name.endswith('/')}
         current_assets = {name for name in current.namelist() if name.startswith('assets/') and not name.endswith('/')}
         source_assets = {'assets/' + path.relative_to(PROJECT / 'web').as_posix(): path
@@ -183,8 +184,7 @@ def main():
             web_hashes[name.removeprefix('assets/')] = sha256(content)
             if name not in old_assets or content != previous.read(name):
                 changed_assets.append(name.removeprefix('assets/'))
-        assert current_assets - old_assets == {'assets/brand.svg'}, 'Unexpected new asset set'
-        assert not old_assets - current_assets, 'Existing assets removed'
+        assert current_assets == old_assets, 'Bundled file list changed'
         missing = EXPECTED_UI_CHANGES - set(changed_assets)
         extra = set(changed_assets) - EXPECTED_UI_CHANGES
         assert not missing and not extra, f'Missing changes: {sorted(missing)}, unexpected: {sorted(extra)}'
@@ -222,11 +222,11 @@ def main():
         'imageCount': len(artwork) + len(cat_artwork), 'techniqueCount': len(artwork),
         'teacherImageCounts': {'bear': len(artwork), 'cat': len(cat_artwork)},
         'teacherNames': TEACHER_NAMES,
-        'changedImagesSince1_4_2': sorted(changed_images),
+        'changedImagesSince1_4_3': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) + len(cat_artwork) - len(changed_images),
         'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_4_2': sorted(changed_metadata),
+        'changedMetadataSince1_4_3': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {

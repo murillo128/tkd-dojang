@@ -22,7 +22,7 @@ from verify_release import (APP_NAME, DEFERRED, EXPECTED_UI_CHANGES, PREVIOUS_VE
 
 # Keep the 1.3.1 regression set, including the two-arrow Kolcho Maki card.
 REGRESSION_CARDS = {
-    'pos-03', 'pos-12', 'def-08', 'def-09', 'def-22', 'def-23', 'ata-05', 'ata-08',
+    'pos-03', 'pos-12', 'def-08', 'def-09', 'def-22', 'def-23', 'ata-05', 'ata-07', 'ata-08',
     'pum-12', 'pum-13', 'pum-17', 'pum-18', 'pum-21', 'pum-22',
 }
 
@@ -37,6 +37,21 @@ def check_brand(page):
     mark.wait_for(state='visible')
     assert mark.get_attribute('src') == 'brand.svg', 'Header must use the outlined belt'
     mark.evaluate('image => image.decode()')
+
+
+def check_portraits(page):
+    # Inspect before interacting with either card, particularly the unselected one.
+    for teacher in TEACHER_NAMES:
+        portrait = page.locator(f'.teacher-card[data-teacher-id="{teacher}"] .teacher-portrait canvas[data-ready="true"]')
+        portrait.wait_for(state='visible', timeout=5000)
+        assert portrait.get_attribute('data-teacher-id') == teacher
+        assert portrait.evaluate("""canvas => {
+            const {width:w, height:h} = canvas;
+            const data = canvas.getContext('2d').getImageData(0,0,w,h).data;
+            let visible = 0;
+            for(let i=3;i<data.length;i+=4) if (data[i]>180) visible++;
+            return visible > w*h*0.1;
+        }"""), f'Missing {teacher} portrait'
 
 
 def verify_deck(page, teacher, by_id, release, output):
@@ -101,8 +116,16 @@ def verify_deck(page, teacher, by_id, release, output):
         reference = board_boxes.get(ordered[0], box)
         assert all(abs(box[edge]-reference[edge]) < 0.5 for edge in reference), (ident, reference, box)
         board_boxes[ident] = box
-        if ident == 'pum-22':
-            assert len(set(checks['paths'])) == len(checks['paths']) == 2, 'Kolcho Maki requires two distinct arrows'
+        if ident == 'ata-07':
+            assert checks['paths'] == ['M 34 34.5 Q 40 26 59 21'], 'Wrong backfist trajectory'
+            path = svg.locator('.motion-arrows > g > path')
+            assert path.get_attribute('stroke') == '#2155e4'
+            marker = svg.get_attribute('id') + '-backfist'
+            assert path.get_attribute('marker-end') == f'url(#{marker})'
+            assert svg.locator(f'#{marker} path').get_attribute('fill') == '#2155e4'
+        if ident in ('pum-22', 'ata-07'):
+            count = 2 if ident == 'pum-22' else 1
+            assert len(set(checks['paths'])) == len(checks['paths']) == count
             toggle = page.locator('.artwork-controls [data-action="toggle-arrows"]:visible')
             motion = svg.locator('.motion-arrows')
             assert toggle.count() == 1 and toggle.get_attribute('aria-pressed') == 'true'
@@ -112,7 +135,7 @@ def verify_deck(page, teacher, by_id, release, output):
                 assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
                 assert svg.locator(':scope > image').get_attribute('href') == checks['image']
                 assert svg.locator(':scope > image').is_visible()
-            assert svg.locator('.motion-arrows > g > path').count() == 2
+            assert svg.locator('.motion-arrows > g > path').count() == count
         if ident in REGRESSION_CARDS:
             screenshot = output / f'{teacher}-{ident}-con-flechas.png'
             page.screenshot(path=str(screenshot), animations='disabled')
@@ -122,7 +145,7 @@ def verify_deck(page, teacher, by_id, release, output):
                 'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
                 'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
         page.locator('[data-action="answer"][data-known="true"]').click()
-    assert len(board_boxes) == 74 and len(cards) == 14
+    assert len(board_boxes) == 74 and len(cards) == len(REGRESSION_CARDS)
     return board_boxes, cards, image_results
 
 
@@ -143,7 +166,7 @@ def main():
     by_id = {row['id']: row for row in catalog}
     ordered = [row['id'] for row in catalog]
     assert len(ordered) == len(by_id) == 74
-    assert REGRESSION_CARDS <= by_id.keys() and len(REGRESSION_CARDS) == 14
+    assert REGRESSION_CARDS <= by_id.keys() and len(REGRESSION_CARDS) == 15
     assert DEFERRED in by_id and DEFERRED not in REGRESSION_CARDS
     apk_sha256 = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     release = json.loads(args.release_report.read_text())
@@ -151,10 +174,10 @@ def main():
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
     assert release['applicationLabel'] == APP_NAME and release['launcherIcons']
     assert release['nativeContainerUnchanged']
-    assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
+    assert release['previousVersion'] == PREVIOUS_VERSION and release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES
-    assert not release['changedImagesSince1_4_2'] and not release['changedMetadataSince1_4_2']
+    assert not release['changedImagesSince1_4_3'] and release['changedMetadataSince1_4_3'] == ['ata-07']
     assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148
@@ -191,6 +214,7 @@ def main():
                 check_brand(page)
                 assert page.locator('.teacher-top').inner_text().strip().upper() == APP_NAME.upper()
                 assert not page.locator('.teacher-dan').count(), 'Selector still shows a grade badge'
+                check_portraits(page)
                 page.screenshot(path=str(args.out / 'selector.png'), animations='disabled')
                 page.locator('[data-action="pick-teacher"][data-teacher-id="bear"]').click()
                 page.locator('[data-action="confirm-teacher"]').click()
@@ -239,6 +263,11 @@ def main():
                     assert page.locator('.teacher-setting strong').text_content() == name
                     badge = page.locator(f'.debug-setting .debug-teacher[data-teacher-id="{teacher}"]')
                     assert badge.text_content() == name
+                    page.locator('[data-action="change-teacher"]').click()
+                    check_portraits(page)
+                    page.screenshot(path=str(args.out / f'selector-from-{teacher}.png'), animations='disabled')
+                    page.locator('[data-action="cancel-teacher"]').click()
+                    assert page.locator('.teacher-setting strong').text_content() == name
                     page.locator('[data-action="close-modal"]').click()
                     boxes, regression, images = verify_deck(page, teacher, by_id, release, args.out)
                     board_boxes[teacher] = boxes
@@ -254,7 +283,8 @@ def main():
             server.shutdown()
             server.server_close()
     report = {'version':VERSION, 'apkSha256':apk_sha256,
-        'scope':'Teacher selection, home, timer settings, 148 teacher cards and 28 regression screenshots at 393 × 800.',
+        'scope':'Teacher selection, home, timer settings, 148 teacher cards and 30 regression screenshots at 393 × 800.',
+        'bothPortraitsBeforeSelection':True, 'blueBackfistArrowVerified':True,
         'branding':{'headerIcon':'brand.svg', 'selectorGradeBadge':False, 'gradeChoices':[1, 2, 3]},
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
         'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
