@@ -71,6 +71,22 @@ if missing:
     raise SystemExit('Missing verified specifications or illustration assets: ' + ', '.join(missing))
 if len(details) != 74:
     raise SystemExit('Expected exactly 74 technique illustrations')
+# Keep shared names and descriptions in the base catalog. The second
+# layer can override arrow geometry when the two silhouettes differ.
+cat = {}
+arrows_path = ROOT / 'data/cat-arrows.json'
+arrows = json.loads(arrows_path.read_text()) if arrows_path.exists() else {}
+if not set(arrows) <= set(details):
+    raise SystemExit('Unknown cat technique in ' + str(arrows_path))
+for ident in details:
+    path = f'images/teachers/cat/{ident}.webp'
+    asset = ROOT / 'web' / path
+    if not asset.is_file():
+        raise SystemExit('Missing cat illustration: ' + ident)
+    cat[ident] = {'image': path, 'imageSha256': hashlib.sha256(asset.read_bytes()).hexdigest()}
+    if ident in arrows:
+        cat[ident]['arrows'] = arrows[ident]
+(ROOT / 'web/teacher-cat.js').write_text('window.TKD_CAT_ILLUSTRATIONS = ' + json.dumps(cat, ensure_ascii=False, indent=2) + ';\n')
 (ROOT / 'data/illustration-manifest.json').write_text(json.dumps(details, ensure_ascii=False, indent=2) + '\n')
 (ROOT / 'web/illustration-data.js').write_text('window.TKD_ILLUSTRATION_DATA = ' + json.dumps(details, ensure_ascii=False, separators=(',', ':')) + ';\n')
-print('Packaged', len(details), 'illustrations and their technical references')
+print('Packaged', len(details), 'techniques and', len(details) + len(cat), 'illustrations')

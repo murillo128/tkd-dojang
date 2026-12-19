@@ -6,7 +6,12 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.3.3';
+  const APP_VERSION = '1.4.0';
+  const TEACHERS = [
+    {id:'bear', name:'Maestro Oso', title:'Maestro', short:'Oso'},
+    {id:'cat', name:'Maestra Gata', title:'Maestra', short:'Gata'}
+  ];
+  const PORTRAIT_POSE = 'pos-05';
   const DEFAULT_DELAY = 5, MAX_DELAY = 60;
   const DELAY_PRESETS = [3,5,8,10,0];
   function validDelay(value) { return Number.isInteger(value) && value >= 0 && value <= MAX_DELAY; }
@@ -52,6 +57,9 @@
   let catalogFilter = 'all', searchQuery = '', homeListOffset = 0;
   let completed = null, toastTimer = null;
   let debugReview = null;
+  const savedTeacher = read('teacher', null);
+  let teacher = TEACHERS.find(item => item.id === savedTeacher);
+  let candidate = teacher || TEACHERS[0];
 
   function validSession(s) {
     if (!s || !Array.isArray(s.deck) || !s.deck.length || s.deck.some(id => !allIds.has(id)) || !Number.isInteger(s.index) || s.index < 0 || s.index >= s.deck.length) return null;
@@ -68,18 +76,18 @@
   function gradeLabel(n) { return n === 3 ? '3.er dan' : n+'.º dan'; }
   function badge(t) { return '<span class="grade-badge">'+gradeLabel(t.dan)+'</span>'; }
   function details(t) {
-    const illustrated = ILLUSTRATIONS && ILLUSTRATIONS.getDetails(t);
+    const illustrated = ILLUSTRATIONS && ILLUSTRATIONS.getDetails(t,teacher.id);
     if (illustrated) return illustrated;
     if (DIAGRAMS && typeof DIAGRAMS.getDetails === 'function') return DIAGRAMS.getDetails(t) || {};
     return DIAGRAMS && DIAGRAMS.details ? (DIAGRAMS.details[t.id] || DIAGRAMS.details[t.name] || {}) : {};
   }
   function svgFor(t) {
-    if (ILLUSTRATIONS && ILLUSTRATIONS.getDetails(t)) return ILLUSTRATIONS.render(t, {showArrows:prefs.arrows});
+    if (ILLUSTRATIONS && ILLUSTRATIONS.getDetails(t,teacher.id)) return ILLUSTRATIONS.render(t, {showArrows:prefs.arrows,teacherId:teacher.id});
     return DIAGRAMS && typeof DIAGRAMS.render === 'function' ? DIAGRAMS.render(t) : '';
   }
   function artworkControls(t) {
-    if (!ILLUSTRATIONS || !ILLUSTRATIONS.getDetails(t)) return '';
-    const hasArrows=(ILLUSTRATIONS.getDetails(t).arrows||[]).length>0;
+    if (!ILLUSTRATIONS || !ILLUSTRATIONS.getDetails(t,teacher.id)) return '';
+    const hasArrows=(ILLUSTRATIONS.getDetails(t,teacher.id).arrows||[]).length>0;
     return '<div class="artwork-controls">'+(hasArrows?'<button data-action="toggle-arrows" aria-pressed="'+prefs.arrows+'">'+icon('repeat')+'Flechas</button>':'')+'<button data-action="zoom-illustration" data-id="'+t.id+'">'+icon('search')+'Ampliar postura</button></div>';
   }
   function toggleArrows() {
@@ -149,6 +157,80 @@
     const a=items.slice();
     for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
     return a;
+  }
+  function portrait(item) {
+    return '<span class="teacher-portrait" aria-hidden="true">' +
+      ILLUSTRATIONS.render(byId[PORTRAIT_POSE], {teacherId:item.id,portrait:true,showArrows:false}) + '</span>';
+  }
+  function teacherCard(item) {
+    const count = DATA.techniques.filter(t => ILLUSTRATIONS.hasPose(t,item.id)).length;
+    return `<button class="teacher-card" data-action="pick-teacher" data-teacher-id="${item.id}"
+        aria-pressed="${item.id===candidate.id}">
+      <span class="teacher-scene" aria-hidden="true">
+        <span class="teacher-sun"></span>
+        <svg viewBox="0 0 360 110" preserveAspectRatio="none">
+          <path fill="currentColor" opacity=".10" d="M0 22L17 38 29 34 62 68 111 33 155 63 176 52 201 78 222 72 273 94 310 76 331 82 360 53V110H0Z"/>
+          <path fill="currentColor" opacity=".13" d="M0 51L14 56 41 83 63 71 111 100 141 88 199 108 262 103 306 91 318 96 360 75V110H0Z"/>
+        </svg>
+      </span>
+      ${portrait(item)}
+      <span class="teacher-copy"><small>${item.title}</small><strong>${item.short}</strong>
+        <span>${count} técnicas</span>
+      </span>
+      <span class="teacher-check">${icon('check')}</span>
+    </button>`;
+  }
+  function pickTeacher(item) {
+    if (!item) return;
+    candidate = item;
+    app.querySelectorAll('.teacher-card').forEach(button => {
+      button.setAttribute('aria-pressed',String(button.dataset.teacherId===item.id));
+    });
+    app.querySelector('.teacher-confirm span').textContent = teacher ? 'Guardar elección' :
+      item.id === 'cat' ? 'Continuar con la Gata' : 'Continuar con el Oso';
+  }
+  function openTeacherChooser() {
+    if (modalKind) closeModal();
+    screen='teacher';
+    candidate = teacher || TEACHERS[0];
+    app.innerHTML = `<main class="teacher-chooser">
+      <div class="teacher-inner">
+        <header class="teacher-top">
+          ${teacher?'<button class="icon-btn" data-action="cancel-teacher" aria-label="Volver a Ajustes">'+icon('back')+'</button>':''}
+          <div class="brand"><img src="icon.svg" alt=""><span>DOJANG</span></div>
+          <span class="teacher-dan">3.er DAN</span>
+        </header>
+        <h1 id="teacher-title">¿Quién será<br><em>tu maestro?</em></h1>
+        <section class="teacher-choices" role="group" aria-labelledby="teacher-title">
+          ${TEACHERS.map(teacherCard).join('')}
+        </section>
+        <footer>
+          <p class="teacher-hint">Puedes cambiar de maestro en Ajustes sin perder tu progreso.</p>
+          <button class="primary-btn teacher-confirm" data-action="confirm-teacher"><span></span>${icon('arrow')}</button>
+        </footer>
+      </div>
+    </main>`;
+    pickTeacher(candidate);
+  }
+  function finishTeacherChoice(save) {
+    const editing = !!teacher;
+    if (save) {
+      teacher = candidate;
+      write('teacher',teacher.id);
+      setupReview();
+    }
+    if (!teacher) return;
+    renderHome();
+    if (editing) openSettings();
+  }
+  function teacherSetting() {
+    return `<section class="teacher-setting">
+      <button data-action="change-teacher" aria-label="Cambiar de maestro. ${teacher.name}">
+        ${portrait(teacher)}
+        <span><small>Tu elección</small><strong>${teacher.name}</strong></span>
+        <b>Cambiar</b>${icon('chevron')}
+      </button>
+    </section>`;
   }
   function renderHome() {
     stopTimer();screen='home';manualPause=false;
@@ -263,7 +345,7 @@
     renderStage();
     if (!session.revealed) {
       armTimer();
-      ILLUSTRATIONS?.preload(t);
+      ILLUSTRATIONS?.preload(t,teacher.id);
     }
   }
   function renderStage() {
@@ -340,10 +422,10 @@
     if(screen==='practice')armTimer();
   }
   function openSettings() {
-    openModal('settings','A tu ritmo',delayControls('settings')+(debugReview?debugReview.settingsHtml():'')+'<div class="setting"><label>Tu progreso</label><p>Se guarda en este dispositivo, sin cuentas ni conexión. «Repasar» marca una ficha como pendiente; «La sé» la quita de pendientes.</p><button class="danger-btn" data-action="confirm-reset">Borrar el progreso de estudio</button></div><p class="saved-note">El tiempo se guarda automáticamente. El valor inicial es de 5 segundos.</p>');
+    openModal('settings','A tu ritmo',teacherSetting()+delayControls('settings')+(debugReview?debugReview.settingsHtml():'')+'<div class="setting"><label>Tu progreso</label><p>Se guarda en este dispositivo, sin cuentas ni conexión. «Repasar» marca una ficha como pendiente; «La sé» la quita de pendientes.</p><button class="danger-btn" data-action="confirm-reset">Borrar el progreso de estudio</button></div><p class="saved-note">El tiempo se guarda automáticamente. El valor inicial es de 5 segundos.</p>');
   }
   function showAbout() {
-    openModal('about','Sobre este programa','<div class="eyebrow">Dojang · versión '+APP_VERSION+'</div><h3>Tu documento, organizado para estudiar</h3><p>74 técnicas de las cinco páginas de tu PDF: 13 posiciones, 23 defensas, 15 ataques y 23 movimientos PUM. Se incluyen de forma acumulada los grados primero, segundo y tercero. Las grafías conservan el nombre del documento.</p><p>Estas páginas no contienen un apartado independiente de patadas ni secuencias completas de pumsae. Por ejemplo, Piochok Chagui permanece dentro de PUM.</p><h3>Sobre las ilustraciones</h3><p>El PDF original contiene las listas, pero no dibujos. Cada técnica tiene una ilustración propia de un oso con dobok, preparada como ayuda visual a partir de referencias de técnica y terminología. Las imágenes representan la posición final; las flechas señalan recorridos y giros. Puedes ocultarlas y ampliar la postura para observar manos y pies.</p><p>En ataques y defensas se muestra una postura de apoyo de ejemplo. Las variantes y las referencias se explican en cada ficha. Son ilustraciones de estudio generadas con IA y revisadas visualmente, no láminas oficiales ni una evaluación técnica de tu maestro.</p><h3>Cómo practicar</h3><p>Elige uno o varios grupos. Cada sesión baraja todas las técnicas elegidas sin repetirlas. El nombre aparece abajo y la imagen se revela al tocar la pantalla o al terminar la cuenta. Marca «La sé» o «Repasar» para avanzar. Al salir, la sesión queda guardada.</p><h3>Indicaciones que aparecen en tu PDF</h3>'+DATA.examNotes.map(n=>'<p><strong>'+escape(n.categories.map(c=>byCategory[c].name).join(', '))+'.</strong> '+escape(n.text)+'</p>').join('')+'<h3>Documento aportado</h3>'+[1,2,3,4,5].map(n=>'<button class="source-link" data-action="source" data-page="'+n+'">'+icon('book')+'Página '+(n+9)+' del documento (hoja '+n+' del PDF)</button>').join('')+'<p class="saved-note">Aplicación privada de estudio. Sin registro, publicidad ni conexión a Internet.</p>');
+    openModal('about','Sobre este programa','<div class="eyebrow">Dojang · versión '+APP_VERSION+'</div><h3>Tu documento, organizado para estudiar</h3><p>74 técnicas de las cinco páginas de tu PDF: 13 posiciones, 23 defensas, 15 ataques y 23 movimientos PUM. Se incluyen de forma acumulada los grados primero, segundo y tercero. Las grafías conservan el nombre del documento.</p><p>Estas páginas no contienen un apartado independiente de patadas ni secuencias completas de pumsae. Por ejemplo, Piochok Chagui permanece dentro de PUM.</p><h3>Sobre las ilustraciones</h3><p>El PDF original contiene las listas, pero no dibujos. El Maestro Oso y la Maestra Gata muestran las 74 técnicas. Puedes cambiar de maestro en Ajustes sin perder tu progreso. Cada maestro tiene su propia revisión en el modo depuración. Las imágenes representan la posición final y las flechas señalan recorridos y giros. Puedes ocultarlas y ampliar la postura para observar manos y pies.</p><p>En ataques y defensas se muestra una postura de apoyo de ejemplo. Las variantes y las referencias se explican en cada ficha. Son ilustraciones de estudio generadas con IA y revisadas visualmente, no láminas oficiales ni una evaluación técnica de tu maestro.</p><h3>Cómo practicar</h3><p>Elige uno o varios grupos. Cada sesión baraja todas las técnicas elegidas sin repetirlas. El nombre aparece abajo y la imagen se revela al tocar la pantalla o al terminar la cuenta. Marca «La sé» o «Repasar» para avanzar. Al salir, la sesión queda guardada.</p><h3>Indicaciones que aparecen en tu PDF</h3>'+DATA.examNotes.map(n=>'<p><strong>'+escape(n.categories.map(c=>byCategory[c].name).join(', '))+'.</strong> '+escape(n.text)+'</p>').join('')+'<h3>Documento aportado</h3>'+[1,2,3,4,5].map(n=>'<button class="source-link" data-action="source" data-page="'+n+'">'+icon('book')+'Página '+(n+9)+' del documento (hoja '+n+' del PDF)</button>').join('')+'<p class="saved-note">Aplicación privada de estudio. Sin registro, publicidad ni conexión a Internet.</p>');
   }
   function showDetail(id) {
     const t=byId[id];if(!t)return;detailId=id;const d=details(t);
@@ -362,6 +444,10 @@
     if(modalKind&&!modalRoot.contains(el))return;
     if(debugReview?.handleAction(action,el))return;
     switch(action){
+      case 'change-teacher':openTeacherChooser();break;
+      case 'pick-teacher':pickTeacher(TEACHERS.find(t=>t.id===el.dataset.teacherId));break;
+      case 'confirm-teacher':finishTeacherChoice(true);break;
+      case 'cancel-teacher':finishTeacherChoice(false);break;
       case 'grade':prefs.grade=Number(el.dataset.grade);savePrefs();updateSelection();break;
       case 'category':{const c=el.dataset.category;prefs.categories=prefs.categories.includes(c)?prefs.categories.filter(x=>x!==c):prefs.categories.concat(c);savePrefs();updateSelection();break;}
       case 'select-all':prefs.categories=prefs.categories.length===categories.length?[]:categories.slice();savePrefs();updateSelection();break;
@@ -413,16 +499,22 @@
   window.addEventListener('tkd:pause',suspend);window.addEventListener('tkd:resume',resume);
   window.addEventListener('pagehide',()=>{debugReview?.suspend();stopTimer(true);saveSession();});
   window.TKDNativeBack=function(){
+    if(screen==='teacher'){if(!teacher)return false;finishTeacherChoice(false);return true;}
     if(modalKind){if(modalKind==='source'&&sourceReturnId){showDetail(sourceReturnId);sourceReturnId=null;}else closeModal();return true;}
     if(debugReview?.handleBack())return true;
     if(screen==='practice'){if(manualPause)togglePause();else exitPractice();return true;}
     if(screen!=='home'){renderHome();return true;}return false;
   };
-  debugReview=window.TKD_DEBUG_REVIEW.create({
-    data:DATA,version:APP_VERSION,app,read,write,escape,icon,details,svgFor,artworkControls,byCategory,badge,gradeLabel,toast,
-    getScreen:()=>screen,setScreen:value=>{screen=value;},
-    enter:()=>{closeModal();stopTimer(true);saveSession();session=null;manualPause=false;screen='debug';},
-    exit:()=>{renderHome();openSettings();}
-  });
-  renderHome();
+  function setupReview() {
+    debugReview?.destroy();
+    const techniques = DATA.techniques.filter(t => ILLUSTRATIONS.hasPose(t,teacher.id));
+    debugReview=window.TKD_DEBUG_REVIEW.create({
+      data:{...DATA,techniques},teacher,version:APP_VERSION,app,read,write,escape,icon,details,svgFor,artworkControls,byCategory,badge,gradeLabel,toast,
+      getScreen:()=>screen,setScreen:value=>{screen=value;},
+      enter:()=>{closeModal();stopTimer(true);saveSession();session=null;manualPause=false;screen='debug';},
+      exit:()=>{renderHome();openSettings();}
+    });
+  }
+  if (teacher) { setupReview(); renderHome(); }
+  else openTeacherChooser();
 })();

@@ -8,11 +8,15 @@ import json
 import os
 from pathlib import Path
 import threading
+from xml.etree import ElementTree
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = ElementTree.parse(ROOT / 'android/AndroidManifest.xml').getroot().attrib[
+    '{http://schemas.android.com/apk/res/android}versionName']
+IMAGE_DIRS = {'bear': 'images/techniques', 'cat': 'images/teachers/cat'}
 SIZES = [(393, 800), (320, 568), (360, 640), (360, 740), (412, 915),
          (540, 320), (640, 320), (800, 393), (768, 1024)]
 WHITE = (255, 255, 255)
@@ -37,7 +41,7 @@ def inspect_pixels(page, rect):
         for dy in (y+3, top+2, top+height-3, y+h-4):
             samples.add((int(left+i*width/100), int(dy)))
     errors = [(point, screen.getpixel(point)) for point in samples if screen.getpixel(point) != WHITE]
-    # The bear and its uniform must be painted. The label and arrows alone
+    # The teacher and uniform must be painted. The label and arrows alone
     # cannot meet both thresholds if an SVG image or a mask failed to load.
     pixels = [screen.getpixel((i, j)) for i in range(int(left)+5, int(left+width)-5, 3)
               for j in range(int(top)+22, int(top+height)-5, 3)]
@@ -57,7 +61,9 @@ MEASURE = """debug => {
   range.selectNodeContents(title);
   const a = range.getBoundingClientRect(), b = title.getBoundingClientRect();
   const r = box.getBoundingClientRect();
-  return {id:svg.dataset.technique, frame:[r.x,r.y,r.width,r.height],
+  return {id:svg.dataset.technique, teacher:svg.dataset.teacherId,
+          src:svg.querySelector(':scope > image').getAttribute('href'),
+          frame:[r.x,r.y,r.width,r.height],
           background:getComputedStyle(box).backgroundColor,
           captionOverflow:caption.scrollHeight-caption.clientHeight,
           titleOverflow:Math.max(b.top-a.top, a.bottom-b.bottom, b.left-a.left, a.right-b.right),
@@ -65,8 +71,9 @@ MEASURE = """debug => {
 }"""
 
 
-def run(browser, url, output):
-    report, failures = {}, []
+def run(browser, url, output, teacher='bear'):
+    report, failures = {'appVersion': VERSION, 'teacherId': teacher}, []
+    suffix = '' if teacher == 'bear' else '-' + teacher
     for debug in (False, True):
         mode = 'review' if debug else 'practice'
         frames, pixels = {}, {}
@@ -78,7 +85,10 @@ def run(browser, url, output):
             page.set_default_timeout(5000)
             # Some arrows deliberately extend into the margin. Test the ground
             # and the figure alone here, and the paths in verify_packaged_cards.
-            page.add_init_script("""localStorage.setItem('dojang3.settings', '{"arrows":false}')""")
+            page.add_init_script(f"""
+                localStorage.setItem('dojang3.teacher', JSON.stringify({json.dumps(teacher)}));
+                localStorage.setItem('dojang3.settings', '{{"arrows":false}}');
+            """)
             page.goto(url)
             deck = page.evaluate('TKD_DATA.techniques.map(t => t.id)')
             assert len(set(deck)) == len(deck) == 74
@@ -99,10 +109,12 @@ def run(browser, url, output):
                         document.querySelector('.name-panel').click();
                       }
                     }""", debug)
-                page.wait_for_function("""() => document.querySelector('svg.technique-illustration')
+                page.wait_for_function("""() => document.querySelector(
+                    '.debug-board svg.technique-illustration, .diagram-board svg.technique-illustration')
                     ?.dataset.ready === 'true'""")
                 result = page.evaluate(MEASURE, debug)
-                assert result['id'] == ident
+                assert result['id'] == ident and result['teacher'] == teacher, (mode, key, ident, result)
+                assert result['src'] == f'{IMAGE_DIRS[teacher]}/{ident}.webp', (mode, key, ident, result)
                 frame = frames.setdefault(key, result['frame'])
                 if (frame != result['frame'] or frame[3] < 90 or
                         result['background'] != 'rgb(255, 255, 255)' or
@@ -112,12 +124,12 @@ def run(browser, url, output):
                     stats = pixels[ident] = inspect_pixels(page, frame)
                     if stats['offWhite'] or stats['dark'] < .012 or stats['warm'] < .014:
                         failures.append([mode, ident, stats])
-                        page.screenshot(path=str(output / f'frame-{mode}-{ident}.png'))
+                        page.screenshot(path=str(output / f'frame{suffix}-{mode}-{ident}.png'))
             page.close()
-            print(mode, key, len(deck), 'cards', len(failures), 'issues so far', flush=True)
+            print(teacher, mode, key, len(deck), 'cards', len(failures), 'issues so far', flush=True)
         report[mode] = dict(frames=frames, cards=pixels)
     report['failures'] = failures
-    (output/'frame-verification.json').write_text(json.dumps(report, indent=2))
+    (output / f'frame-verification{suffix}.json').write_text(json.dumps(report, indent=2))
     assert not failures, (len(failures), failures[:3])
 
 
@@ -125,7 +137,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
     parser.add_argument('--web-root', type=Path, default=ROOT/'web')
-    parser.add_argument('--out', type=Path, default=ROOT/'qa/revision-1.3.3')
+    parser.add_argument('--teacher', choices=tuple(IMAGE_DIRS), default='bear')
+    parser.add_argument('--out', type=Path, default=ROOT / 'qa' / f'revision-{VERSION}')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(args.web_root)))
@@ -133,7 +146,7 @@ if __name__ == '__main__':
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=args.browser, args=['--no-sandbox','--disable-dev-shm-usage'])
-            run(browser, f'http://127.0.0.1:{server.server_port}/', args.out)
+            run(browser, f'http://127.0.0.1:{server.server_port}/', args.out, args.teacher)
             browser.close()
     finally:
         server.shutdown()

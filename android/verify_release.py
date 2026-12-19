@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.3.3 native package against the frozen 1.3.2 release.
+"""Verify the signed 1.4.0 package against the frozen 1.3.3 release.
 
-Run after building the final 1.3.3 APK.
+Run after building the final 1.4.0 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -15,17 +15,19 @@ import tempfile
 import zipfile
 
 from bootstrap_toolchain import ensure_tools
+from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.3.3'
-VERSION_CODE = 11
-PREVIOUS_VERSION = '1.3.2'
-PREVIOUS_SHA256 = '2b32f25b86069b07ae621163503498f8006a4d2e74f0f83812892eeecaf4f2e4'
+VERSION = '1.4.0'
+VERSION_CODE = 12
+PREVIOUS_VERSION = '1.3.3'
+PREVIOUS_SHA256 = 'c1f2d299730cb069f8aa8be3d1e1ea909ac23e0d32aef7511bb772f2cc0b8d64'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 NATIVE_SOURCE_SHA256 = 'a0daaa7ea3828a0d2073169c01179539c3ea856063b7b261c017173960e6a8d2'
-EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'debug-review.css', 'illustrations.js', 'index.html'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'debug-review.js', 'illustrations.js', 'index.html'}
+OPTIONAL_UI_CHANGES = {'debug-review.css'}
 DEFERRED = 'pum-10'
 
 
@@ -95,8 +97,7 @@ def main():
         assert f"const APP_VERSION = '{PREVIOUS_VERSION}';" in old_js
         review_js = current.read('assets/debug-review.js').decode('utf-8')
         assert 'DojangAndroid' in review_js and 'copyReviewJson' in review_js
-        review_changed = previous.read('assets/debug-review.js') != current.read('assets/debug-review.js')
-        assert not review_changed, 'Review script changed'
+        assert 'teacherId' in review_js and 'teacherName' in review_js, 'Teacher missing from review'
         old_artwork = json.loads(previous.read('assets/illustration-data.js').decode('utf-8')
                                 .removeprefix('window.TKD_ILLUSTRATION_DATA = ').strip().removesuffix(';'))
         packaged_artwork = json.loads(current.read('assets/illustration-data.js').decode('utf-8')
@@ -126,6 +127,15 @@ def main():
             image_hashes[ident] = digest
         assert not changed_images, 'Illustrations changed: ' + str(changed_images)
         assert not changed_metadata, 'Illustration metadata changed: ' + str(changed_metadata)
+        cat_artwork = load_cat_artwork(lambda name: current.read('assets/' + name), artwork)
+        cat_hashes = {ident: row['imageSha256'] for ident, row in cat_artwork.items()}
+        cat_dimensions = {}
+        for ident, row in cat_artwork.items():
+            with Image.open(io.BytesIO(current.read('assets/' + row['image']))) as image:
+                image.load()
+                assert image.format == 'WEBP' and not image.is_animated, f'Invalid WebP for cat/{ident}'
+                assert image.width * 3 == image.height * 2, f'Wrong aspect ratio for cat/{ident}: {image.size}'
+                cat_dimensions[ident] = list(image.size)
         old_assets = {name for name in previous.namelist() if name.startswith('assets/') and not name.endswith('/')}
         current_assets = {name for name in current.namelist() if name.startswith('assets/') and not name.endswith('/')}
         source_assets = {'assets/' + path.relative_to(PROJECT / 'web').as_posix(): path
@@ -140,8 +150,12 @@ def main():
                 changed_assets.append(name.removeprefix('assets/'))
         removed_assets = old_assets - current_assets
         assert not removed_assets, 'Assets removed: ' + str(sorted(removed_assets))
-        expected_assets = EXPECTED_UI_CHANGES
-        assert set(changed_assets) == expected_assets, 'Unexpected or missing UI changes: ' + str(sorted(set(changed_assets) ^ expected_assets))
+        additions = {CAT_MANIFEST} | {row['image'] for row in cat_artwork.values()}
+        assert current_assets - old_assets == {'assets/' + name for name in additions}, 'Unexpected new assets'
+        expected = EXPECTED_UI_CHANGES | additions
+        missing = expected - set(changed_assets)
+        extra = set(changed_assets) - expected - OPTIONAL_UI_CHANGES
+        assert not missing and not extra, f'Missing changes: {sorted(missing)}, unexpected: {sorted(extra)}'
         assert not any(name.endswith('.p12') or 'password.txt' in name for name in current.namelist())
         with tempfile.TemporaryDirectory(prefix='dojang-dex-') as directory:
             dex_path = Path(directory) / 'classes.dex'
@@ -168,14 +182,16 @@ def main():
         'nativeDexSha256': sha256(native_dex),
         'storageKeyUnchanged': True, 'localStorageOriginUnchanged': True,
         'illustrationRendererUpdated': 'illustrations.js' in changed_assets,
-        'reviewScriptUnchanged': not review_changed,
+        'teacherAwareReview': True,
         'authorizedWebAssetChanges': sorted(changed_assets),
         'permissions': [], 'signaturesVerified': ['v2', 'v3'], 'zipAligned': True,
-        'imageCount': len(artwork), 'changedImagesSince1_3_2': sorted(changed_images),
+        'imageCount': len(artwork) + len(cat_artwork), 'techniqueCount': len(artwork),
+        'teacherImageCounts': {'bear': len(artwork), 'cat': len(cat_artwork)},
+        'changedImagesSince1_3_3': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) - len(changed_images),
         'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_3_2': sorted(changed_metadata),
+        'changedMetadataSince1_3_3': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {
@@ -186,6 +202,7 @@ def main():
             'externalRequestsStillRejected': True, 'documentFramesDisabled': True,
         },
         'imageSha256': image_hashes, 'imageDimensions': image_dimensions,
+        'catImageSha256': cat_hashes, 'catImageDimensions': cat_dimensions,
         'webAssetSha256': web_hashes,
         'validation': 'Signed APK and source inspection; images decoded from APK bytes with Pillow. No Android device/emulator execution.',
         'nativeRuntimeUntested': ['Clipboard service write on device', 'Android keyboard/insets interaction'],
@@ -194,7 +211,9 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({key: value for key, value in report.items()
-                      if key not in ('imageSha256', 'imageDimensions', 'webAssetSha256')}, ensure_ascii=False, indent=2))
+                      if key not in ('imageSha256', 'imageDimensions', 'catImageSha256',
+                                     'catImageDimensions', 'webAssetSha256', 'authorizedWebAssetChanges')},
+                     ensure_ascii=False, indent=2))
     print(args.output)
 
 

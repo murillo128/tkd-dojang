@@ -12,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.3'
+VERSION = '1.4.0'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -39,6 +39,7 @@ with sync_playwright() as p:
     context = browser.new_context(viewport={'width':393,'height':800}, device_scale_factor=2, is_mobile=True, has_touch=True)
     page = context.new_page()
     page.on('pageerror', lambda e: errors.append(str(e)))
+    page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
     page.goto(url)
     page.wait_for_selector('.category-card')
     artwork = page.evaluate("""async () => {
@@ -219,6 +220,7 @@ with sync_playwright() as p:
     timing_context = browser.new_context(viewport={'width':393,'height':800}, device_scale_factor=2, is_mobile=True, has_touch=True)
     timing = timing_context.new_page()
     timing.on('pageerror', lambda e: errors.append(str(e)))
+    timing.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
     timing.goto(url)
     panel = timing.locator('#modal-root [data-delay-panel]')
     field = panel.locator('#settings-delay-seconds')

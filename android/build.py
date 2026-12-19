@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import zipfile
 from bootstrap_toolchain import ensure_tools
+from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -37,6 +38,10 @@ def main():
     js_data = (WEB / "illustration-data.js").read_text()
     if json.loads(js_data.removeprefix("window.TKD_ILLUSTRATION_DATA = ").strip().removesuffix(";")) != artwork:
         raise SystemExit("illustration-data.js differs from the reviewed manifest.")
+    try:
+        cat_artwork = load_cat_artwork(lambda name: (WEB / name).read_bytes(), artwork)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Cannot package the cat illustrations: {error}") from error
     for tool in ("java", "keytool"):
         if not shutil.which(tool):
             raise SystemExit("Install Java 17+ (java and keytool required).")
@@ -106,15 +111,21 @@ def main():
             if expected not in names:
                 raise RuntimeError("APK is missing " + expected)
         asset_count = sum(n.startswith("assets/") for n in names)
-        expected_images = {"assets/" + detail["image"] for detail in artwork.values()}
-        bundled_images = {n for n in names if n.startswith("assets/images/techniques/") and n.endswith(".webp")}
+        expected_images = {"assets/" + detail["image"]
+                           for teacher in (artwork, cat_artwork) for detail in teacher.values()}
+        bundled_images = {n for n in names if n.startswith(("assets/images/techniques/", "assets/images/teachers/"))
+                          and n.endswith(".webp")}
         if bundled_images != expected_images:
-            raise RuntimeError("APK does not contain exactly the 74 expected illustrations")
+            raise RuntimeError("APK does not contain the 74 expected illustrations for each teacher")
+        if archive.read("assets/" + CAT_MANIFEST) != (WEB / CAT_MANIFEST).read_bytes():
+            raise RuntimeError("Stale cat manifest in the APK")
     report = {
         "file": apk.name, "bytes": apk.stat().st_size,
         "sha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
         "minAndroidApi": 24, "targetAndroidApi": 35, "permissions": [],
-        "assets": asset_count, "techniqueIllustrations": len(bundled_images), "signatureVerification": verification.strip(),
+        "assets": asset_count, "techniqueIllustrations": len(bundled_images),
+        "teacherImageCounts": {"bear": len(artwork), "cat": len(cat_artwork)},
+        "signatureVerification": verification.strip(),
         "packageInspection": badging.strip(),
     }
     (DIST / "apk-verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.3'
+VERSION = '1.4.0'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -114,6 +114,7 @@ try:
         page=browser.new_page(viewport={'width':393,'height':800},has_touch=True,is_mobile=True,reduced_motion='reduce')
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.set_default_timeout(5000)
+        page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
         page.goto('http://127.0.0.1:%s/' % server.server_port)
         assert page.locator('.category-card').count()==4
         assert page.locator('.timing-panel').count()==0

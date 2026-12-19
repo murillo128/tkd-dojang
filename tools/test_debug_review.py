@@ -16,8 +16,10 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.3'
-PREVIOUS_VERSION = '1.3.2'
+VERSION = '1.4.0'
+PREVIOUS_VERSION = '1.3.3'
+BEAR = {'teacherId': 'bear', 'teacherName': 'Maestro Oso'}
+BEAR_INIT = "localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))"
 previous_qa = ROOT / 'tools' / 'fixtures' / PREVIOUS_VERSION
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
@@ -105,7 +107,13 @@ def assert_editor_layout(page, label):
     return metrics
 
 
+def assert_teacher(payload):
+    for item in (payload, *payload['techniques']):
+        assert item['teacherId'] == BEAR['teacherId'] and item['teacherName'] == BEAR['teacherName']
+
+
 def validate_export(payload, expected_notes, reviewed=74, complete=True):
+    assert_teacher(payload)
     assert payload['schemaVersion'] == 1
     assert payload['appVersion'] == VERSION, payload['appVersion']
     assert payload['completed'] is complete
@@ -141,6 +149,7 @@ try:
             is_mobile=True,has_touch=True,reduced_motion='reduce')
         context.add_init_script("""window.__nativeCopies=[];window.DojangAndroid={copyReviewJson(text){window.__nativeCopies.push(text);return true;}};""")
         page = context.new_page()
+        page.add_init_script(BEAR_INIT)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(url)
         original_progress = {'def-08':{'seen':4,'known':2,'review':2,'status':'review','lastAt':123456}}
@@ -288,6 +297,7 @@ try:
         clipboard_context=browser.new_context(viewport={'width':393,'height':800},
             permissions=['clipboard-read','clipboard-write'],reduced_motion='reduce')
         cp=clipboard_context.new_page()
+        cp.add_init_script(BEAR_INIT)
         cp.on('pageerror',lambda e: errors.append(str(e)))
         cp.goto(url)
         cp.evaluate("s=>localStorage.setItem('dojang3.debugReview',s)",state)
@@ -328,6 +338,7 @@ try:
         # A damaged local value should not prevent starting a fresh review.
         damaged=browser.new_context(viewport={'width':393,'height':800},reduced_motion='reduce')
         damaged_page=damaged.new_page()
+        damaged_page.add_init_script(BEAR_INIT)
         damaged_page.on('pageerror',lambda e: errors.append(str(e)))
         damaged_page.goto(url)
         damaged_page.evaluate("localStorage.setItem('dojang3.debugReview','{broken-json')")
@@ -371,6 +382,7 @@ try:
                 {'name':'dojang3.' + key, 'value':json.dumps(value)} for key,value in persisted.items()
             ]}]})
         page = upgrade.new_page()
+        page.add_init_script(BEAR_INIT)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(url)
         assert page.evaluate("JSON.parse(localStorage.getItem('dojang3.debugReview'))") == old_state
@@ -378,7 +390,11 @@ try:
         assert page.locator('.debug-summary').count() == 1
         old_export = json.loads(page.locator('#debug-json').input_value())
         assert old_export['appVersion'] == VERSION
-        assert old_export['techniques'] == prior['techniques']
+        assert_teacher(old_export)
+        # Exports from 1.3.3 predate the selector. Preserve every old field
+        # while attributing the existing reviews to their original teacher.
+        attributed = [dict(row, **BEAR) for row in prior['techniques']]
+        assert old_export['techniques'] == attributed
         assert old_export['reviewId'] == prior['reviewId']
         action(page,'debug-from-first').click()
         for index in range(3):
@@ -387,7 +403,8 @@ try:
         action(page,'debug-summary').click()
         updated = json.loads(page.locator('#debug-json').input_value())
         assert updated['reviewId'] == prior['reviewId']
-        assert updated['techniques'][3:] == prior['techniques'][3:]
+        assert_teacher(updated)
+        assert updated['techniques'][3:] == attributed[3:]
         for row in updated['techniques'][:3]:
             assert row['status'] == 'ok' and row['correction'] == ''
             assert row['reviewedInVersion'] == VERSION

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the home screen, 74 practice cards and 14 regression screenshots from the signed APK.
+"""Test the home screen, both sets of 74 teacher cards from the signed APK.
 
 This focused browser check uses an isolated profile and assets extracted from the
 signed package. It does not emulate Android clipboard, keyboard or installation.
@@ -31,6 +31,93 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def verify_deck(page, teacher, by_id, release, output):
+    ordered = list(by_id)
+    hashes = release['catImageSha256' if teacher == 'cat' else 'imageSha256']
+    dimensions = release['catImageDimensions' if teacher == 'cat' else 'imageDimensions']
+    assert set(hashes) == set(dimensions) == set(by_id)
+    cards, board_boxes, image_results = [], {}, []
+    page.evaluate('''deck => {
+      localStorage.setItem('dojang3.settings', JSON.stringify({grade:3,
+        categories:['posiciones','defensas','ataques','pum'], delay:0, arrows:true}));
+      localStorage.setItem('dojang3.session', JSON.stringify({deck,index:0,answers:[],
+        revealed:true,delay:0,remainingMs:0,reviewOnly:false}));
+    }''', ordered)
+    page.reload()
+    page.locator('[data-action="resume"]').click()
+    for ident in ordered:
+        if page.locator('.question-face').count():
+            page.locator('.name-panel').click()
+        svg = page.locator('.diagram-board svg.technique-illustration[data-ready="true"]')
+        svg.wait_for(timeout=10000)
+        assert svg.get_attribute('data-technique') == ident
+        assert svg.get_attribute('data-teacher-id') == teacher, (teacher, ident, 'wrong teacher')
+        assert page.locator('.technique-name').inner_text() == by_id[ident]['name']
+        assert svg.locator(':scope > image').count() == 1, 'Legacy fallback used for ' + ident
+        checks = page.evaluate('''async ([id, teacher]) => {
+          const base = window.TKD_ILLUSTRATION_DATA[id];
+          const d = teacher === 'cat' ? {...base, ...window.TKD_CAT_ILLUSTRATIONS[id]} : base;
+          const image = new Image();
+          image.src = d.image;
+          await image.decode();
+          const svg=document.querySelector('.diagram-board .technique-illustration');
+          const paths=[...svg.querySelectorAll('.motion-arrows > g > path')].map(e=>e.getAttribute('d'));
+          const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};};
+          return {image:svg.querySelector(':scope > image').getAttribute('href'), imageSha256:d.imageSha256,
+            expectedPaths:(d.arrows||[]).map(p=>p.d), paths,
+            arrowsVisible:getComputedStyle(svg.querySelector('.motion-arrows')).display!=='none',
+            caption:document.querySelector('.answer-caption').textContent,
+            expectedCaption:d.description, captionBox:box('.answer-caption'),
+            noteBox:box('.answer-note'), nameBox:box('.technique-name'), panelBox:box('.name-panel'),
+            controlsBox:box('.practice-actions'), imageBox:box('.diagram-board .technique-illustration'),
+            boardBox:box('.diagram-board'), expectedImage:d.image,
+            dimensions:[image.naturalWidth,image.naturalHeight],
+            width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth};
+        }''', [ident, teacher])
+        assert checks['paths'] == checks['expectedPaths'], ident + ': arrow paths differ'
+        assert not checks['paths'] or checks['arrowsVisible'], ident + ': arrows hidden'
+        assert checks['image'] == checks['expectedImage'], ident + ': wrong image reference'
+        assert checks['caption'] == checks['expectedCaption'], ident + ': caption differs'
+        assert checks['imageSha256'] == hashes[ident] == release['webAssetSha256'][checks['image']]
+        assert checks['dimensions'] == dimensions[ident], (teacher, ident, 'wrong image dimensions')
+        image_results.append({'id':ident, 'teacherId':teacher, 'loaded':True, 'image':checks['image'],
+                              'width':checks['dimensions'][0], 'height':checks['dimensions'][1]})
+        assert checks['captionBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': caption overlaps name'
+        assert checks['noteBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': reference overlaps name'
+        assert checks['nameBox']['bottom'] <= checks['controlsBox']['top'] + 2, ident + ': name overlaps controls'
+        assert checks['controlsBox']['bottom'] <= checks['height'] + 2, ident + ': controls clipped'
+        assert checks['scrollWidth'] <= checks['width'] + 1, ident + ': horizontal overflow'
+        box = checks['boardBox']
+        assert 0 <= box['top'] < box['bottom'] <= checks['height'], (ident, box)
+        assert 0 <= box['left'] < box['right'] <= checks['width'], (ident, box)
+        reference = board_boxes.get(ordered[0], box)
+        assert all(abs(box[edge]-reference[edge]) < 0.5 for edge in reference), (ident, reference, box)
+        board_boxes[ident] = box
+        if ident == 'pum-22':
+            assert len(set(checks['paths'])) == len(checks['paths']) == 2, 'Kolcho Maki requires two distinct arrows'
+            toggle = page.locator('.artwork-controls [data-action="toggle-arrows"]:visible')
+            motion = svg.locator('.motion-arrows')
+            assert toggle.count() == 1 and toggle.get_attribute('aria-pressed') == 'true'
+            for pressed in ('false', 'true'):
+                toggle.click()
+                assert toggle.get_attribute('aria-pressed') == pressed
+                assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
+                assert svg.locator(':scope > image').get_attribute('href') == checks['image']
+                assert svg.locator(':scope > image').is_visible()
+            assert svg.locator('.motion-arrows > g > path').count() == 2
+        if ident in REGRESSION_CARDS:
+            screenshot = output / f'{teacher}-{ident}-con-flechas.png'
+            page.screenshot(path=str(screenshot), animations='disabled')
+            cards.append({'id':ident, 'teacherId':teacher, 'name':by_id[ident]['name'], 'imageSha256':checks['imageSha256'],
+                'arrowCount':len(checks['paths']), 'arrowsVisible':checks['arrowsVisible'], 'arrowPathsMatchPackagedData':True,
+                'caption':checks['caption'], 'controlsVisible':True,
+                'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
+                'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
+        page.locator('[data-action="answer"][data-known="true"]').click()
+    assert len(board_boxes) == 74 and len(cards) == 14
+    return board_boxes, cards, image_results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apk', type=Path, default=PROJECT / 'dist/Dojang-3-Dan.apk')
@@ -53,13 +140,16 @@ def main():
     apk_sha256 = hashlib.sha256(args.apk.read_bytes()).hexdigest()
     release = json.loads(args.release_report.read_text())
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
-    assert release['versionCode'] == VERSION_CODE and release['reviewScriptUnchanged']
+    assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
     assert release['illustrationRendererUpdated']
-    assert not release['changedImagesSince1_3_2'] and not release['changedMetadataSince1_3_2']
+    assert not release['changedImagesSince1_3_3'] and not release['changedMetadataSince1_3_3']
     assert release['unchangedIllustrationCount'] == 74 and release['deferredUnchanged'] == [DEFERRED]
+    assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
+    assert release['techniqueCount'] == 74 and release['imageCount'] == 148
     errors = []
     cards = []
     board_boxes = {}
+    image_results = []
 
     with tempfile.TemporaryDirectory(prefix='dojang-packaged-cards-') as scratch:
         web = Path(scratch) / 'web'
@@ -84,6 +174,7 @@ def main():
                     device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
                 page = context.new_page()
                 page.on('pageerror', lambda error: errors.append(str(error)))
+                page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
                 page.goto(url)
                 page.wait_for_selector('.category-card')
                 assert page.locator('.category-card').count() == 4
@@ -116,84 +207,20 @@ def main():
                 assert layout['listScroll'] > 0 and layout['moved'] > 0, layout
                 assert layout['documentOverflow'] <= 1 and layout['bottom'] <= 481, layout
                 page.set_viewport_size({'width':393, 'height':800})
-                image_results = page.evaluate('''async () => {
-                  return await Promise.all(Object.entries(window.TKD_ILLUSTRATION_DATA).map(async ([id,d]) => {
-                    const image = new Image(); image.src=d.image;
-                    try { await image.decode(); return {id, loaded:true, width:image.naturalWidth, height:image.naturalHeight}; }
-                    catch (_) { return {id, loaded:false}; }
-                  }));
-                }''')
-                assert len(image_results) == 74 and all(row['loaded'] for row in image_results)
-                assert {row['id'] for row in image_results} == set(by_id) == set(release['imageSha256'])
-                page.evaluate('''deck => {
-                  localStorage.setItem('dojang3.settings', JSON.stringify({grade:3,
-                    categories:['posiciones','defensas','ataques','pum'], delay:0, arrows:true}));
-                  localStorage.setItem('dojang3.session', JSON.stringify({deck,index:0,answers:[],
-                    revealed:true,delay:0,remainingMs:0,reviewOnly:false}));
-                }''', ordered)
-                page.reload()
-                page.locator('[data-action="resume"]').click()
+                for teacher in ('bear', 'cat'):
+                    if teacher == 'cat':
+                        page.close()
+                        page = context.new_page()
+                        page.on('pageerror', lambda error: errors.append(str(error)))
+                        page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('cat'))")
+                        page.goto(url)
+                    boxes, regression, images = verify_deck(page, teacher, by_id, release, args.out)
+                    board_boxes[teacher] = boxes
+                    cards.extend(regression)
+                    image_results.extend(images)
                 for ident in ordered:
-                    if page.locator('.question-face').count():
-                        page.locator('.name-panel').click()
-                    svg = page.locator('.diagram-board svg.technique-illustration[data-ready="true"]')
-                    svg.wait_for(timeout=10000)
-                    assert svg.get_attribute('data-technique') == ident
-                    assert page.locator('.technique-name').inner_text() == by_id[ident]['name']
-                    assert svg.locator(':scope > image').count() == 1, 'Legacy fallback used for ' + ident
-                    checks = page.evaluate('''id => {
-                      const d=window.TKD_ILLUSTRATION_DATA[id];
-                      const svg=document.querySelector('.diagram-board .technique-illustration');
-                      const paths=[...svg.querySelectorAll('.motion-arrows > g > path')].map(e=>e.getAttribute('d'));
-                      const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};};
-                      return {image:svg.querySelector(':scope > image').getAttribute('href'), imageSha256:d.imageSha256,
-                        expectedPaths:(d.arrows||[]).map(p=>p.d), paths,
-                        arrowsVisible:getComputedStyle(svg.querySelector('.motion-arrows')).display!=='none',
-                        caption:document.querySelector('.answer-caption').textContent,
-                        expectedCaption:d.description, captionBox:box('.answer-caption'),
-                        noteBox:box('.answer-note'), nameBox:box('.technique-name'), panelBox:box('.name-panel'),
-                        controlsBox:box('.practice-actions'), imageBox:box('.diagram-board .technique-illustration'),
-                        boardBox:box('.diagram-board'), expectedImage:d.image,
-                        width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth};
-                    }''', ident)
-                    assert checks['paths'] == checks['expectedPaths'], ident + ': arrow paths differ'
-                    assert not checks['paths'] or checks['arrowsVisible'], ident + ': arrows hidden'
-                    assert checks['image'] == checks['expectedImage'], ident + ': wrong image reference'
-                    assert checks['caption'] == checks['expectedCaption'], ident + ': caption differs'
-                    assert checks['imageSha256'] == release['imageSha256'][ident]
-                    assert checks['captionBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': caption overlaps name'
-                    assert checks['noteBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': reference overlaps name'
-                    assert checks['nameBox']['bottom'] <= checks['controlsBox']['top'] + 2, ident + ': name overlaps controls'
-                    assert checks['controlsBox']['bottom'] <= checks['height'] + 2, ident + ': controls clipped'
-                    assert checks['scrollWidth'] <= checks['width'] + 1, ident + ': horizontal overflow'
-                    box = checks['boardBox']
-                    assert 0 <= box['top'] < box['bottom'] <= checks['height'], (ident, box)
-                    assert 0 <= box['left'] < box['right'] <= checks['width'], (ident, box)
-                    reference = board_boxes.get(ordered[0], box)
-                    assert all(abs(box[edge]-reference[edge]) < 0.5 for edge in reference), (ident, reference, box)
-                    board_boxes[ident] = box
-                    if ident == 'pum-22':
-                        assert len(set(checks['paths'])) == len(checks['paths']) == 2, 'Kolcho Maki requires two distinct arrows'
-                        toggle = page.locator('.artwork-controls [data-action="toggle-arrows"]:visible')
-                        motion = svg.locator('.motion-arrows')
-                        assert toggle.count() == 1 and toggle.get_attribute('aria-pressed') == 'true'
-                        for pressed in ('false', 'true'):
-                            toggle.click()
-                            assert toggle.get_attribute('aria-pressed') == pressed
-                            assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
-                            assert svg.locator(':scope > image').get_attribute('href') == checks['image']
-                            assert svg.locator(':scope > image').is_visible()
-                        assert svg.locator('.motion-arrows > g > path').count() == 2
-                    if ident in REGRESSION_CARDS:
-                        screenshot = args.out / (ident + '-con-flechas.png')
-                        page.screenshot(path=str(screenshot), animations='disabled')
-                        cards.append({'id':ident, 'name':by_id[ident]['name'], 'imageSha256':checks['imageSha256'],
-                            'arrowCount':len(checks['paths']), 'arrowsVisible':checks['arrowsVisible'], 'arrowPathsMatchPackagedData':True,
-                            'caption':checks['caption'], 'controlsVisible':True,
-                            'screenshot':str(screenshot.relative_to(PROJECT)) if screenshot.is_relative_to(PROJECT) else str(screenshot),
-                            'layout':{key:checks[key] for key in ('width','height','scrollWidth','captionBox','nameBox','controlsBox','imageBox')}})
-                    page.locator('[data-action="answer"][data-known="true"]').click()
-                assert len(board_boxes) == 74 and len(cards) == 14
+                    bear, cat = board_boxes['bear'][ident], board_boxes['cat'][ident]
+                    assert all(abs(cat[k] - v) < 0.5 for k, v in bear.items()), (ident, bear, cat)
                 assert not errors, errors
                 browser_version = browser.version
                 browser.close()
@@ -201,18 +228,18 @@ def main():
             server.shutdown()
             server.server_close()
     report = {'version':VERSION, 'apkSha256':apk_sha256,
-        'scope':'Home screen, timer settings, 74 practice card layouts at 393 × 800 and 14 regression screenshots.',
+        'scope':'Home, timer settings, 148 teacher cards and 28 regression screenshots at 393 × 800.',
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
         'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
         'kolchoMakiTwoArrowsToggleVerified':True,
-        'imageCount':74, 'allImagesDecodedInChromium':True, 'images':image_results,
-        'practiceBoards':{'viewport':[393,800], 'stableBounds':True, 'boundsById':board_boxes},
+        'imageCount':len(image_results), 'allImagesDecodedInChromium':True, 'images':image_results,
+        'practiceBoards':{'viewport':[393,800], 'stableBounds':True, 'boundsByTeacher':board_boxes},
         'regressionCards':cards, 'javascriptErrors':errors,
         'validation':'Chromium with reduced motion and isolated localStorage; not an Android device/emulator. Arrow placement requires visual review.'}
     destination = args.out / 'packaged-card-verification.json'
     destination.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'report':str(destination),'version':VERSION,'apkSha256':apk_sha256,
-                      'decodedImages':74,'measuredBoards':len(board_boxes),
+                      'decodedImages':len(image_results),'measuredBoards':sum(map(len, board_boxes.values())),
                       'capturedCards':len(cards),'javascriptErrors':errors},indent=2))
 
 

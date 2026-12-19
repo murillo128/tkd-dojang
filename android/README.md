@@ -1,10 +1,15 @@
 # Contenedor Android
 
-Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.3.3` (código 11).
+Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.4.0` (código 12).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
 por la propia actividad. Las imágenes y el progreso guardado permanecen en el dispositivo.
+
+El Maestro Oso y la Maestra Gata muestran las mismas 74 técnicas, con una ilustración
+propia de cada personaje para cada postura. La selección inicial se puede
+cambiar desde Ajustes. El modo de depuración identifica al maestro y mantiene
+separadas las revisiones de ambos personajes.
 
 ## Compilar
 
@@ -22,6 +27,13 @@ No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
 y `zipalign`. `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
+Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
+ambos maestros y que los archivos coincidan con los hashes SHA-256 registrados.
+Los datos del oso están en `data/illustration-manifest.json`. La gata utiliza
+`web/teacher-cat.js` y las imágenes de `web/images/teachers/cat/`. Cada entrada
+de la gata puede definir sus propias flechas mediante `arrows`. Cuando este
+campo se omite, el visor utiliza las flechas de la ficha original.
+
 El repositorio excluye las credenciales de firma. Antes de compilar una
 actualización compatible, restaura `android/signing/` del proyecto privado. Si la
 carpeta falta, la compilación genera una firma distinta. Conserva la clave y la
@@ -29,34 +41,36 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.3.2 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.3.3 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.3.2.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.3.3.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.3.3-verification.json`. Exige que se
-mantengan el identificador de aplicación, el certificado, el código nativo y el
-script de revisión de la versión 1.3.2. Compara los bytes y metadatos de las 74
-ilustraciones con los del APK anterior y comprueba la integración con el portapapeles.
-Los cambios de presentación afectan a `app.js`, `styles.css`, `illustrations.js`
-y `debug-review.css`. En `index.html`, la política de contenido permite imágenes
-locales `blob:` para las máscaras. Los WebP originales conservan sus hashes SHA-256.
+La primera comprobación genera `qa/release-1.4.0-verification.json`. Exige que se
+mantengan el identificador de aplicación, el certificado y el código nativo de la
+versión 1.3.3. Compara los bytes y metadatos de las 74 ilustraciones del oso con
+los del APK anterior y comprueba la integración con el portapapeles. El verificador
+decodifica los 148 WebP del APK, comprueba los hashes y contrasta los recursos
+empaquetados con los archivos de `web/`. También verifica la proporción 2:3 de
+las ilustraciones de la gata y detecta si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.3.3/packaged-card-verification.json`
-y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1.
+La segunda comprobación genera `qa/revision-1.4.0/packaged-card-verification.json`
+y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1 con cada maestro.
 Verifica que el temporizador se configura en Ajustes, que conserva su valor al
 recargar y que en una pantalla pequeña se desplaza la lista mientras la cabecera,
-el grado y el botón de inicio permanecen fijos. Chromium abre las 74 fichas en una
-pantalla de 393 × 800 píxeles CSS. Para cada técnica, espera a que la ilustración
-esté lista y comprueba que las cuatro coordenadas del recuadro coincidan con las
-de la primera ficha con una tolerancia inferior a medio píxel. También comprueba
-los textos, las flechas y los controles, incluido el doble trazado de Kolcho Maki.
+el grado y el botón de inicio permanecen fijos. Chromium abre las 74 fichas con
+cada maestro en una pantalla de 393 × 800 píxeles CSS. Las sesiones de prueba
+empiezan con el maestro ya seleccionado. Para cada técnica, el verificador espera
+a que la ilustración esté lista y comprueba que corresponda al maestro elegido.
+Compara las cuatro coordenadas del recuadro entre fichas y entre maestros con
+una tolerancia inferior a medio píxel. También comprueba los textos, las flechas
+y los controles, incluido el doble trazado de Kolcho Maki.
 Estas pruebas no ejecutan la instalación, el portapapeles ni el teclado en Android.
 
 ## Integración con la interfaz

@@ -310,3 +310,110 @@
   .practice .technique-name,.practice .technique-name.long{height:auto;max-height:none;font-size:clamp(18px,3.2vw,25px)}
   .practice .name-panel{padding:8px 16px 18px}
 }
+
+/* The teacher portraits share the same masked illustrations as the study cards. */
+.teacher-chooser{
+  height:100%;overflow:auto;color:var(--paper);
+  background:radial-gradient(ellipse at 98% 0,#294558 0,transparent 57%),
+             linear-gradient(150deg,#142837,#0d1b28 65%);
+}
+.teacher-inner{
+  width:min(100%,520px);margin:auto;height:100%;min-height:520px;max-height:1000px;
+  padding:clamp(16px,3.8vh,38px) clamp(20px,6.35vw,36px) max(env(safe-area-inset-bottom),clamp(14px,3.5vh,36px));
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:center;
+  gap:clamp(14px,3.6vh,36px);position:relative;isolation:isolate;
+}
+.teacher-top{display:flex;align-items:center;gap:12px}
+.teacher-top .brand{gap:9px;font-size:13px;font-weight:720;letter-spacing:2.5px}
+.teacher-top .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #ffffff18}
+.teacher-top .icon-btn{width:40px;height:40px;margin-left:-10px}
+.teacher-dan{color:#efb89b;margin-left:auto;display:flex;align-items:center;gap:9px;letter-spacing:1.55px;font-size:11px;font-weight:650}
+.teacher-dan:before{content:"";width:13px;height:12px;transform:skewX(-19deg);background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px)}
+.teacher-inner h1{position:relative;font-size:clamp(35px,min(11.9vw,6.3vh),58px);font-weight:650;line-height:1.01;letter-spacing:-.043em}
+.teacher-inner h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.038em;font-size:1.08em;color:#ffb798}
+.teacher-inner h1:after{
+  content:"";position:absolute;z-index:-1;right:-5%;top:48%;transform:translateY(-50%);
+  width:40%;aspect-ratio:1;border-radius:50%;opacity:.42;
+  background:repeating-radial-gradient(circle,transparent 0 7px,#89b9c84a 7px 8px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 4%,black 82%);
+  mask-image:linear-gradient(90deg,transparent 4%,black 82%);
+}
+.teacher-choices{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(12px,2.1vh,21px)}
+.teacher-card{
+  --tint:#bb5329;--sun:#ed925c;--from:#f7d1a5;--to:#fff4e4;
+  position:relative;isolation:isolate;border-radius:22px;display:flex;align-items:center;
+  background:linear-gradient(108deg,var(--from),var(--to) 76%);color:var(--ink);
+  overflow:hidden;text-align:left;width:100%;padding:0;box-shadow:0 7px 24px #08131d2b;
+}
+.teacher-card[data-teacher-id=cat]{--tint:#1d6c62;--sun:#77bcab;--from:#abd6c8;--to:#e8f6ef}
+.teacher-card[aria-pressed=true]{box-shadow:0 0 0 3px #162633,0 0 0 5px #f7af8a,0 12px 25px #070d1840}
+.teacher-card[aria-pressed=true][data-teacher-id=cat]{box-shadow:0 0 0 3px #162633,0 0 0 5px #79d8bb,0 12px 25px #070d1840}
+.teacher-card:focus-visible{outline:2px solid white;outline-offset:7px}
+.teacher-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;color:var(--tint)}
+.teacher-sun{
+  position:absolute;border-radius:50%;background:linear-gradient(var(--sun),transparent 90%);
+  width:41%;aspect-ratio:1;top:17%;left:5%;
+}
+.teacher-sun:after,.teacher-sun:before{content:"";position:absolute;border:1px solid currentColor;inset:-6%;opacity:.25;border-radius:50%}
+.teacher-sun:after{inset:-12%;opacity:.17}
+.teacher-scene>svg{position:absolute;bottom:0;left:0;height:60%;width:100%}
+.teacher-portrait{display:block;position:relative;width:49%;height:100%;pointer-events:none}
+.teacher-portrait .technique-illustration{width:100%;height:100%;overflow:visible;background:transparent}
+.teacher-copy{display:grid;position:relative;align-content:center;line-height:1.1;margin-left:4%;gap:3px}
+.teacher-copy small,.teacher-setting small{color:var(--tint);font-size:clamp(9px,2.7vw,12px);letter-spacing:1.9px;text-transform:uppercase;font-weight:740}
+.teacher-copy strong{font-size:clamp(29px,min(9.8vw,5.6vh),48px);font-weight:710;letter-spacing:-1.55px}
+.teacher-copy>span{font-size:clamp(11px,3.2vw,14px);color:#354447;margin-top:5px;font-weight:480}
+.teacher-check{position:absolute;right:13px;top:13px;display:grid;place-items:center;height:25px;width:25px;border:1.5px solid #1026354d;border-radius:100%;color:transparent}
+.teacher-check .icon{width:16px;height:16px;stroke-width:3}
+.teacher-card[aria-pressed=true] .teacher-check{color:white;background:var(--tint);border-color:transparent}
+.teacher-hint{
+  margin:0 auto clamp(12px,2.4vh,24px);max-width:330px;text-align:center;color:#cbd6db;
+  font-size:clamp(12px,3.4vw,14px);line-height:1.42;min-height:2.84em;display:grid;place-items:center;text-wrap:balance;
+}
+.teacher-confirm{position:relative;min-height:56px;font-size:15px;background:#c94c2e;border-radius:16px}
+.teacher-confirm .icon{position:absolute;right:19px;width:21px;height:21px}
+.teacher-setting{margin:4px 0 16px}
+.teacher-setting>button:first-child{display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;background:#fffefa;border:1px solid var(--line);border-radius:16px;text-align:left}
+.teacher-setting .teacher-portrait{width:46px;height:46px;border-radius:50%;overflow:hidden;background:#efdfcb;flex:none}
+.teacher-setting .teacher-portrait:has([data-teacher-id=cat]){background:#d5eae2}
+.teacher-setting small,.teacher-setting strong{display:block}
+.teacher-setting small{font-size:9px;letter-spacing:1.1px;color:#666c69}
+.teacher-setting strong{font-size:14px}
+.teacher-setting b{margin-left:auto;font-size:12px;color:#a33c23}
+.teacher-setting .icon{height:16px;width:16px;color:#a33c23}
+@media (max-width:355px),(max-height:650px){
+  .teacher-inner{padding:14px 19px;gap:14px}
+  .teacher-choices{gap:14px}
+  .teacher-card{border-radius:17px}
+  .teacher-copy>span{margin-top:3px}
+  .teacher-check{top:9px;right:9px;width:21px;height:21px}
+  .teacher-inner h1{font-size:34px}
+  .teacher-confirm{min-height:48px;font-size:14px;padding:11px 12px}
+  .teacher-confirm .icon{right:13px}
+  .teacher-hint{margin-bottom:10px;font-size:12px}
+}
+@media(max-height:520px) and (orientation:portrait){
+  .teacher-inner{min-height:432px;padding-top:10px;gap:10px}
+  .teacher-inner h1{font-size:26px}
+  .teacher-inner h1 br{display:none}
+  .teacher-inner h1 em:before{content:" "}
+  .teacher-inner h1:after{display:none}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .teacher-inner{width:min(100%,940px);min-height:306px;padding:12px 24px;gap:12px 22px;
+    grid-template-columns:42fr 58fr;grid-template-rows:auto minmax(0,1fr) auto}
+  .teacher-top{grid-column:1;grid-row:1;gap:6px}
+  .teacher-top .brand{font-size:10px;letter-spacing:1.5px}
+  .teacher-top .brand img{height:29px;width:29px}
+  .teacher-dan{font-size:10px;letter-spacing:1px}
+  .teacher-inner h1{grid-column:1;grid-row:2;align-self:center;font-size:clamp(27px,5.5vw,41px)}
+  .teacher-inner h1:after{display:none}
+  .teacher-inner footer{grid-column:1;grid-row:3}
+  .teacher-choices{grid-column:2;grid-row:1/4;gap:14px}
+  .teacher-copy strong{font-size:clamp(25px,4.2vw,34px)}
+  .teacher-copy>span{font-size:11px}
+  .teacher-hint{text-align:left;font-size:11px;margin:0 0 10px}
+  .teacher-confirm{padding:7px 12px;font-size:13px;min-height:44px}
+  .teacher-confirm .icon{display:none}
+}
+@media(orientation:landscape) and (max-width:640px){.teacher-dan{display:none}}
