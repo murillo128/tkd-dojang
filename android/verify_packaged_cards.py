@@ -16,7 +16,8 @@ import threading
 import zipfile
 
 from playwright.sync_api import sync_playwright
-from verify_release import DEFERRED, PROJECT, RELEASE_REPORT, VERSION, VERSION_CODE
+from verify_release import (DEFERRED, EXPECTED_UI_CHANGES, PREVIOUS_VERSION, PROJECT, RELEASE_REPORT,
+                            TEACHER_NAMES, VERSION, VERSION_CODE)
 
 
 # Keep the 1.3.1 regression set, including the two-arrow Kolcho Maki card.
@@ -141,9 +142,11 @@ def main():
     release = json.loads(args.release_report.read_text())
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
-    assert release['illustrationRendererUpdated']
-    assert not release['changedImagesSince1_3_3'] and not release['changedMetadataSince1_3_3']
-    assert release['unchangedIllustrationCount'] == 74 and release['deferredUnchanged'] == [DEFERRED]
+    assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
+    assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
+    assert release['teacherNames'] == TEACHER_NAMES
+    assert not release['changedImagesSince1_4_0'] and not release['changedMetadataSince1_4_0']
+    assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148
     errors = []
@@ -207,13 +210,18 @@ def main():
                 assert layout['listScroll'] > 0 and layout['moved'] > 0, layout
                 assert layout['documentOverflow'] <= 1 and layout['bottom'] <= 481, layout
                 page.set_viewport_size({'width':393, 'height':800})
-                for teacher in ('bear', 'cat'):
+                for teacher, name in TEACHER_NAMES.items():
                     if teacher == 'cat':
                         page.close()
                         page = context.new_page()
                         page.on('pageerror', lambda error: errors.append(str(error)))
                         page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('cat'))")
                         page.goto(url)
+                    page.locator('[data-action="settings"]').click()
+                    assert page.locator('.teacher-setting strong').text_content() == name
+                    badge = page.locator(f'.debug-setting .debug-teacher[data-teacher-id="{teacher}"]')
+                    assert badge.text_content() == name
+                    page.locator('[data-action="close-modal"]').click()
                     boxes, regression, images = verify_deck(page, teacher, by_id, release, args.out)
                     board_boxes[teacher] = boxes
                     cards.extend(regression)
@@ -231,6 +239,7 @@ def main():
         'scope':'Home, timer settings, 148 teacher cards and 28 regression screenshots at 393 × 800.',
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
         'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
+        'verifiedTeacherNames':TEACHER_NAMES,
         'kolchoMakiTwoArrowsToggleVerified':True,
         'imageCount':len(image_results), 'allImagesDecodedInChromium':True, 'images':image_results,
         'practiceBoards':{'viewport':[393,800], 'stableBounds':True, 'boundsByTeacher':board_boxes},

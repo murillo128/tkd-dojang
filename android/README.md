@@ -1,15 +1,16 @@
 # Contenedor Android
 
-Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.4.0` (código 12).
+Aplicación local **Dojang 3 Dan**, paquete `es.sergio.dojang3dan`, versión `1.4.1` (código 13).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
 por la propia actividad. Las imágenes y el progreso guardado permanecen en el dispositivo.
 
-El Maestro Oso y la Maestra Gata muestran las mismas 74 técnicas, con una ilustración
-propia de cada personaje para cada postura. La selección inicial se puede
-cambiar desde Ajustes. El modo de depuración identifica al maestro y mantiene
-separadas las revisiones de ambos personajes.
+El Maestro Gomi y la Maestra Nabi muestran las mismas 74 técnicas, con una ilustración
+propia de cada personaje para cada postura. Puedes cambiar de maestro en Ajustes.
+Los identificadores `bear` y `cat` se conservan para mantener la selección y las
+revisiones independientes al actualizar. Cada informe de depuración incluye
+el nombre y el identificador del maestro.
 
 ## Compilar
 
@@ -29,9 +30,9 @@ y `zipalign`. `dist/apk-verification.json` recoge la firma, el manifiesto y su h
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
 ambos maestros y que los archivos coincidan con los hashes SHA-256 registrados.
-Los datos del oso están en `data/illustration-manifest.json`. La gata utiliza
+Los datos de Gomi están en `data/illustration-manifest.json`. Nabi utiliza
 `web/teacher-cat.js` y las imágenes de `web/images/teachers/cat/`. Cada entrada
-de la gata puede definir sus propias flechas mediante `arrows`. Cuando este
+de Nabi puede definir sus propias flechas mediante `arrows`. Cuando este
 campo se omite, el visor utiliza las flechas de la ficha original.
 
 El repositorio excluye las credenciales de firma. Antes de compilar una
@@ -41,28 +42,31 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.3.3 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.4.0 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.3.3.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.4.0.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.4.0-verification.json`. Exige que se
+La primera comprobación genera `qa/release-1.4.1-verification.json`. Exige que se
 mantengan el identificador de aplicación, el certificado y el código nativo de la
-versión 1.3.3. Compara los bytes y metadatos de las 74 ilustraciones del oso con
-los del APK anterior y comprueba la integración con el portapapeles. El verificador
-decodifica los 148 WebP del APK, comprueba los hashes y contrasta los recursos
-empaquetados con los archivos de `web/`. También verifica la proporción 2:3 de
-las ilustraciones de la gata y detecta si alguna se ha duplicado.
+versión 1.4.0. Compara los bytes de las 148 ilustraciones y de los manifiestos de
+ambos maestros con los del APK anterior y comprueba la integración con el
+portapapeles. En los recursos empaquetados solo deben cambiar `app.js` y
+`debug-review.js`. El verificador decodifica los 148 WebP del APK, comprueba
+los hashes y contrasta los recursos empaquetados con los archivos de `web/`.
+También verifica la proporción 2:3 de las ilustraciones de Nabi y detecta
+si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.4.0/packaged-card-verification.json`
+La segunda comprobación genera `qa/revision-1.4.1/packaged-card-verification.json`
 y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1 con cada maestro.
-Verifica que el temporizador se configura en Ajustes, que conserva su valor al
+Verifica el nombre de cada maestro en Ajustes y en la sección de depuración.
+Comprueba que el temporizador se configura en Ajustes, que conserva su valor al
 recargar y que en una pantalla pequeña se desplaza la lista mientras la cabecera,
 el grado y el botón de inicio permanecen fijos. Chromium abre las 74 fichas con
 cada maestro en una pantalla de 393 × 800 píxeles CSS. Las sesiones de prueba

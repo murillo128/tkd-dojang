@@ -1,6 +1,6 @@
-# Ilustraciones de la Maestra Gata
+# Ilustraciones de la Maestra Nabi
 
-La referencia de personaje es [Ap kubi Sogui](../web/images/teachers/cat/pos-05.webp). Para cada una de las otras 73 técnicas se usó el generador de imágenes integrado de ChatGPT con dos referencias. La primera es la postura del Oso en `web/images/techniques/{id}.webp`. La segunda es la imagen aprobada de la Gata. La plantilla usa el nombre de la técnica, un punto, un espacio y el campo `finalPoseEs` de [illustration-manifest.json](illustration-manifest.json) en lugar de `{pose}`.
+La referencia de personaje es [Ap kubi Sogui](../web/images/teachers/cat/pos-05.webp). Para cada una de las otras 73 técnicas se usó el generador de imágenes integrado de ChatGPT con dos referencias. La primera es la postura de Gomi en `web/images/techniques/{id}.webp`. La segunda es la imagen aprobada de Nabi. La plantilla usa el nombre de la técnica, un punto, un espacio y el campo `finalPoseEs` de [illustration-manifest.json](illustration-manifest.json) en lugar de `{pose}`.
 
 ## Plantilla
 
@@ -14,4 +14,4 @@ Natural athletic feminine build and slightly narrower shoulders of the cat, non-
 
 ## Revisión
 
-Guarda la ilustración en `web/images/teachers/cat/{id}.webp` con proporción 2:3 y comprueba la postura frente a la del Oso, especialmente los apoyos, las muñecas y la orientación de los dedos. Si la silueta cambia, ajusta las flechas de esa técnica en [cat-arrows.json](cat-arrows.json). Para regenerar los hashes y el catálogo ejecuta `python3 tools/build_illustrations.py` desde la raíz. El modo de depuración guarda las correcciones junto con el identificador de maestro y el hash de la imagen revisada.
+Guarda la ilustración en `web/images/teachers/cat/{id}.webp` con proporción 2:3 y comprueba la postura frente a la de Gomi, especialmente los apoyos, las muñecas y la orientación de los dedos. Si la silueta cambia, ajusta las flechas de esa técnica en [cat-arrows.json](cat-arrows.json). Para regenerar los hashes y el catálogo ejecuta `python3 tools/build_illustrations.py` desde la raíz. El modo de depuración guarda las correcciones junto con el identificador de maestro y el hash de la imagen revisada.

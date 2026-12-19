@@ -6,7 +6,7 @@
     create: function (ui) {
       // Older reviews belong to the bear. Keep their key and use a separate
       // record for each new teacher, including drafts and the current card.
-      const teacher = ui.teacher || {id: 'bear', name: 'Maestro Oso'};
+      const teacher = ui.teacher;
       const STORAGE = teacher.id === 'bear' ? 'debugReview' : 'debugReview.' + teacher.id;
       const NOTE_LIMIT = 4000;
       const ordered = ui.data.techniques.slice();

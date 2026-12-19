@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.0'
+VERSION = '1.4.1'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')

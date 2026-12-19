@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = ElementTree.parse(ROOT / 'android/AndroidManifest.xml').getroot().attrib[
     '{http://schemas.android.com/apk/res/android}versionName']
-NAMES = {'bear': 'Maestro Oso', 'cat': 'Maestra Gata'}
+NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 PORTRAIT = 'pos-05'
 IMAGE_DIRS = {'bear': 'images/techniques', 'cat': 'images/teachers/cat'}
 
@@ -42,6 +42,11 @@ def pick(page, teacher):
     assert choices.count() == 2
     page.locator(f'[data-action="pick-teacher"][data-teacher-id="{teacher}"]').click()
     assert 'de prueba' not in page.locator('.teacher-chooser').inner_text().lower()
+    for ident, name in NAMES.items():
+        card = page.locator(f'.teacher-card[data-teacher-id="{ident}"] .teacher-copy')
+        assert [card.locator(t).inner_text().strip().lower() for t in ('small', 'strong')] == name.lower().split()
+    expected = 'Guardar elección' if stored(page, 'teacher') else 'Continuar con ' + NAMES[teacher].split()[1]
+    assert page.locator('.teacher-confirm span').text_content() == expected
     assert choices.evaluate_all("""buttons => buttons.filter(b => b.getAttribute('aria-pressed') === 'true')
         .map(b => b.dataset.teacherId)""") == [teacher]
 
@@ -181,6 +186,7 @@ def check_expanded_review(browser, url, device, errors, digest):
     assert result['reviewId'] == old['reviewId'] and not result['completed']
     assert result['totals'] == dict(total=74, reviewed=1, ok=0, mal=1, pending=73)
     row, = [r for r in result['techniques'] if r['id'] == PORTRAIT]
+    assert result['teacherName'] == row['teacherName'] == NAMES['cat']
     assert row['teacherId'] == 'cat' and row['correction'] == note
     assert row['reviewedInVersion'] == '1.4.0' and row['imageSha256'] == digest
     page.close()

@@ -12,13 +12,13 @@ Aplicación Android para practicar **74 técnicas de taekwondo hasta tercer dan*
 
 ## Practicar
 
-En la versión **1.4.0** elige al **Maestro Oso** o a la **Maestra Gata** al entrar por primera vez. Ambos muestran las 74 técnicas. La elección se guarda en el dispositivo y se cambia desde **Ajustes → Tu elección → Cambiar**. El progreso, los ajustes y la sesión en curso se conservan al cambiar de maestro.
+En la versión **1.4.1** elige al **Maestro Gomi** o a la **Maestra Nabi** al entrar por primera vez. Ambos muestran las 74 técnicas. La elección se guarda en el dispositivo y se cambia desde **Ajustes → Tu elección → Cambiar**. El progreso, los ajustes y la sesión en curso se conservan al cambiar de maestro.
 
 Elige el grado máximo y uno o varios grupos. Cada práctica recorre las técnicas elegidas en orden aleatorio y sin repeticiones. Toca la pantalla para ver la postura o espera cinco segundos. En **Ajustes → Tiempo para pensar** puedes cambiar la espera a un valor entre 1 y 60 segundos o elegir **Al tocar**. Una sesión guardada conserva su duración original.
 
 Usa **La sé** o **Repasar** para valorar cada respuesta. El catálogo permite buscar por nombre, ampliar la ilustración, activar las flechas y consultar el programa. Las ilustraciones generadas son ayudas de estudio. Puedes revisar las 74 fichas en orden desde **Ajustes → Modo depuración**, anotar correcciones y copiar el resultado en JSON.
 
-Las correcciones, los borradores y la posición en la revisión se guardan por separado para cada maestro. Las revisiones anteriores corresponden al Oso. El JSON contiene `teacherId` y `teacherName` tanto en la cabecera como en cada técnica, junto al hash de la ilustración revisada.
+Las correcciones, los borradores y la posición en la revisión se guardan por separado para cada maestro. Gomi conserva el identificador `bear` y Nabi conserva `cat`. Las revisiones previas al selector se mantienen con Gomi. El JSON contiene `teacherId` y `teacherName` tanto en la cabecera como en cada técnica, junto al hash de la ilustración revisada.
 
 Las 148 ilustraciones se muestran sobre un fondo blanco uniforme. En práctica y depuración, el recuadro conserva la misma altura al cambiar de técnica y se adapta al girar el dispositivo. La ilustración completa y sus flechas mantienen las proporciones originales.
 
@@ -38,9 +38,9 @@ El script obtiene las herramientas necesarias durante la primera compilación y 
 
 El código de la interfaz y los recursos que se empaquetan están en `web/`. Puedes probarlos en el navegador con `python3 -m http.server 8000 --bind 127.0.0.1 --directory web` y abrir [localhost:8000](http://localhost:8000/). El contenedor nativo está en `android/src/`.
 
-El catálogo, las descripciones y la correspondencia entre fichas e imágenes se mantienen en `data/`. Las cinco páginas de consulta y las 148 ilustraciones WebP están en `web/images/`. En `techniques/` están las del Oso y en `teachers/cat/` las de la Gata. Cada nombre de archivo corresponde al identificador de una técnica. El catálogo de la Gata en `web/teacher-cat.js` contiene rutas y hashes propios. Ambas colecciones comparten el texto de cada ficha y las flechas, salvo los ajustes de trayectoria de `data/cat-arrows.json` cuando se incluyen. Si cambias una ilustración, una flecha o una descripción, ejecuta `python3 tools/build_illustrations.py` para regenerar el manifiesto y los datos de la interfaz. El PDF original es opcional y solo se usa al regenerar las páginas de consulta con `tools/prepare_content.py` y PyMuPDF.
+El catálogo, las descripciones y la correspondencia entre fichas e imágenes se mantienen en `data/`. Las cinco páginas de consulta y las 148 ilustraciones WebP están en `web/images/`. En `techniques/` están las de Gomi y en `teachers/cat/` las de Nabi. Cada nombre de archivo corresponde al identificador de una técnica. El catálogo de Nabi en `web/teacher-cat.js` contiene rutas y hashes propios. Ambas colecciones comparten el texto de cada ficha y las flechas, salvo los ajustes de trayectoria de `data/cat-arrows.json` cuando se incluyen. Si cambias una ilustración, una flecha o una descripción, ejecuta `python3 tools/build_illustrations.py` para regenerar el manifiesto y los datos de la interfaz. El PDF original es opcional y solo se usa al regenerar las páginas de consulta con `tools/prepare_content.py` y PyMuPDF.
 
-La [guía de ilustraciones de la Gata](data/cat-artwork.md) recoge las referencias y la plantilla para futuras correcciones. El visor genera una máscara local para cada fondo y la aplica dentro del SVG en práctica, depuración, ficha y ampliación. Las flechas se dibujan en una capa independiente. Así se conservan los WebP originales y las referencias de las revisiones que ya están guardadas.
+La [guía de ilustraciones de Nabi](data/cat-artwork.md) recoge las referencias y la plantilla para futuras correcciones. El visor genera una máscara local para cada fondo y la aplica dentro del SVG en práctica, depuración, ficha y ampliación. Las flechas se dibujan en una capa independiente. Así se conservan los WebP originales y las referencias de las revisiones que ya están guardadas.
 
 Para ejecutar las pruebas de la interfaz en Chromium, usa un entorno virtual con Python, Playwright y Pillow.
 
