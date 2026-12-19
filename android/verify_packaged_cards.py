@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the home screen, both sets of 74 teacher cards from the signed APK.
+"""Test teacher choice, home and both sets of 74 teacher cards from the signed APK.
 
 This focused browser check uses an isolated profile and assets extracted from the
 signed package. It does not emulate Android clipboard, keyboard or installation.
@@ -30,6 +30,13 @@ REGRESSION_CARDS = {
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def check_brand(page):
+    mark = page.locator('.brand img')
+    mark.wait_for(state='visible')
+    assert mark.get_attribute('src') == 'brand.svg', 'Header must use the outlined belt'
+    mark.evaluate('image => image.decode()')
 
 
 def verify_deck(page, teacher, by_id, release, output):
@@ -143,11 +150,11 @@ def main():
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
     assert release['applicationLabel'] == APP_NAME and release['launcherIcons']
-    assert release['onlyNativeCodeChangeIsClipboardLabel']
+    assert release['nativeContainerUnchanged']
     assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES
-    assert not release['changedImagesSince1_4_1'] and not release['changedMetadataSince1_4_1']
+    assert not release['changedImagesSince1_4_2'] and not release['changedMetadataSince1_4_2']
     assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148
@@ -179,10 +186,18 @@ def main():
                     device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
                 page = context.new_page()
                 page.on('pageerror', lambda error: errors.append(str(error)))
-                page.add_init_script("localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))")
                 page.goto(url)
                 assert page.title() == APP_NAME, 'Stale web title'
+                check_brand(page)
+                assert page.locator('.teacher-top').inner_text().strip().upper() == APP_NAME.upper()
+                assert not page.locator('.teacher-dan').count(), 'Selector still shows a grade badge'
+                page.screenshot(path=str(args.out / 'selector.png'), animations='disabled')
+                page.locator('[data-action="pick-teacher"][data-teacher-id="bear"]').click()
+                page.locator('[data-action="confirm-teacher"]').click()
                 page.wait_for_selector('.category-card')
+                check_brand(page)
+                grades = page.locator('[data-action="grade"]')
+                assert grades.evaluate_all('buttons => buttons.map(b => b.dataset.grade)') == ['1', '2', '3']
                 assert page.locator('.category-card').count() == 4
                 assert not page.locator('[data-delay-panel], [data-delay-input], [data-action="delay"]').count()
                 assert 'un paso más en el camino' not in page.locator('body').inner_text().lower()
@@ -239,7 +254,8 @@ def main():
             server.shutdown()
             server.server_close()
     report = {'version':VERSION, 'apkSha256':apk_sha256,
-        'scope':'Home, timer settings, 148 teacher cards and 28 regression screenshots at 393 × 800.',
+        'scope':'Teacher selection, home, timer settings, 148 teacher cards and 28 regression screenshots at 393 × 800.',
+        'branding':{'headerIcon':'brand.svg', 'selectorGradeBadge':False, 'gradeChoices':[1, 2, 3]},
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},
         'source':'Assets extracted from final signed APK', 'browserVersion':browser_version,
         'verifiedTeacherNames':TEACHER_NAMES,

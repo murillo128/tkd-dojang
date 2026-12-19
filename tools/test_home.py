@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.2'
+VERSION = '1.4.3'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -78,6 +78,8 @@ def check_sizes(page, saved):
         page.set_viewport_size({'width':w,'height':h})
         page.locator('.category-list').evaluate('el=>el.scrollTop=0')
         b=bounds(page)
+        assert page.locator('.brand small').evaluate(
+            'el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight))'), (w, h)
         assert not b['obscured'], b
         assert b['documentHeight']<=h+1 and b['homeHeight']<=h+1 and b['documentWidth']<=w+1, b
         assert b['scrollWidth']<=b['clientWidth']+1 and b['listHeight']>=53, b

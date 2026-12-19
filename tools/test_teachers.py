@@ -37,6 +37,22 @@ def click(page, name):
     page.locator(f'[data-action="{name}"]').click()
 
 
+def check_brand(page, header):
+    bar = page.locator(header)
+    if header == '.teacher-top':
+        assert not bar.locator('.teacher-dan').count()
+        assert bar.inner_text().strip() == 'DOJANG'
+    logo = bar.locator('.brand img')
+    assert logo.get_attribute('src') == 'brand.svg' and logo.get_attribute('alt') == ''
+    logo.evaluate('img => img.decode()')
+    assert logo.is_visible()
+    assert logo.evaluate('''img => {
+        const box = img.getBoundingClientRect(), style = getComputedStyle(img);
+        return box.width === 44 && Math.abs(box.height - box.width * img.naturalHeight / img.naturalWidth) < 1
+            && style.boxShadow === 'none' && style.borderRadius === '0px';
+    }''')
+
+
 def pick(page, teacher):
     choices = page.locator('.teacher-chooser [data-action="pick-teacher"]')
     assert choices.count() == 2
@@ -63,6 +79,8 @@ def label(page, container, teacher):
 def change(page, target, cancel=False):
     old = stored(page, 'teacher')
     click(page, 'change-teacher')
+    check_brand(page, '.teacher-top')
+    assert page.get_by_role('button', name='Volver a Ajustes').is_visible()
     current = page.locator('.teacher-chooser [data-action="pick-teacher"][aria-pressed="true"]')
     assert current.get_attribute('data-teacher-id') == old
     pick(page, target)
@@ -214,8 +232,12 @@ def run(browser, url, web, out):
     first.on('pageerror', lambda e: errors.append(str(e)))
     first.goto(url)
     first.wait_for_selector('.teacher-chooser')
+    check_brand(first, '.teacher-top')
     pick(first, 'bear')
     choose_first(first, 'bear')
+    check_brand(first, '.topbar')
+    assert first.locator('.grade-control [data-grade="3"]').is_visible()
+    passed('Both mobile headers load the belt mark and only home offers grade selection')
     check_catalog(first, 'bear', ids, out)
     first.close()
     passed('A fresh bear selection opens home and shows bear artwork in all four groups')

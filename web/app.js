@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.4.2';
+  const APP_VERSION = '1.4.3';
   const TEACHERS = [
     {id:'bear', title:'Maestro', short:'Gomi'},
     {id:'cat', title:'Maestra', short:'Nabi'}
@@ -196,8 +196,7 @@
       <div class="teacher-inner">
         <header class="teacher-top">
           ${teacher?'<button class="icon-btn" data-action="cancel-teacher" aria-label="Volver a Ajustes">'+icon('back')+'</button>':''}
-          <div class="brand"><img src="icon.svg" alt=""><span>DOJANG</span></div>
-          <span class="teacher-dan">3.er DAN</span>
+          <div class="brand"><img src="brand.svg" alt=""><span>DOJANG</span></div>
         </header>
         <h1 id="teacher-title">¿Quién será<br><em>tu maestro?</em></h1>
         <section class="teacher-choices" role="group" aria-labelledby="teacher-title">
@@ -249,7 +248,7 @@
             </g>
           </svg>
           <header class="topbar">
-            <div class="brand"><img src="icon.svg" alt=""><div><span>DOJANG</span><small>ESTUDIO · TAEKWONDO</small></div></div>
+            <div class="brand"><img src="brand.svg" alt=""><div><span>DOJANG</span><small>ESTUDIO · TAEKWONDO</small></div></div>
             <div class="top-actions">
               <button class="icon-btn" data-action="about" aria-label="Información del programa">${icon('info')}</button>
               <button class="icon-btn" data-action="settings" aria-label="Ajustes">${icon('settings')}</button>

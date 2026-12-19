@@ -1,20 +1,22 @@
 # Contenedor Android
 
-Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.2` (código 14).
+Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.3` (código 15).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
 por la propia actividad. Las imágenes y el progreso guardado permanecen en el dispositivo.
 
-El nombre visible es **Dojang**. Se mantiene el identificador de instalación de
-la versión 1.4.1 y su firma para poder actualizarla. El icono tiene versiones
-vectoriales para Android 7, adaptativas desde Android 8 y una capa monocroma
-para los iconos temáticos de Android 13 y posteriores.
+El icono presenta un cinturón negro con tres franjas doradas sobre azul grisáceo
+pálido y un *taegeuk* parcial en la esquina inferior derecha. Android 7 usa iconos
+vectoriales, Android 8 y posteriores admiten iconos adaptativos y Android 13 añade
+una capa monocroma para los iconos temáticos.
 
-El diseño en color está en [web/icon.svg](../web/icon.svg). Después de editarlo,
-ejecuta `python3 tools/build_icons.py` desde la raíz para regenerar los vectores.
-Usa `python3 tools/build_icons.py --check` para comprobarlos sin escribir cambios.
-El dibujo monocromo se mantiene por separado en `res/drawable/ic_dojang_mono.xml`.
+Las cabeceras de inicio y del selector de maestros muestran el cinturón con
+contorno blanco sobre fondo transparente. El grado se elige en la pantalla de
+práctica. Tras editar [web/icon.svg](../web/icon.svg), ejecuta
+`python3 tools/build_icons.py` desde la raíz para regenerar los vectores de
+Android y [web/brand.svg](../web/brand.svg). Usa `python3 tools/build_icons.py --check`
+para comprobarlos sin escribir cambios.
 
 El Maestro Gomi y la Maestra Nabi muestran las mismas 74 técnicas, con una ilustración
 propia de cada personaje para cada postura. Puedes cambiar de maestro en Ajustes.
@@ -36,7 +38,7 @@ los SHA-256 fijados en el script. Las siguientes reutilizan esas herramientas.
 Se puede elegir su directorio mediante `TKD_ANDROID_TOOLCHAIN`.
 No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
-y `zipalign`. El archivo se publica como `Dojang-1.4.2.apk`.
+y `zipalign`. El archivo se publica como `Dojang-1.4.3.apk`.
 `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
@@ -53,34 +55,35 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.4.1 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.4.2 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-3-Dan-1.4.1.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-1.4.2.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.4.2-verification.json`. Comprueba
-el nuevo nombre y las distintas variantes del icono. Exige que se mantengan
-el identificador de aplicación y el certificado de la versión 1.4.1. Compara el
-fuente de la actividad y el código DEX desensamblado con los de la versión
-anterior y solo admite el cambio de la etiqueta del portapapeles.
+La primera comprobación genera `qa/release-1.4.3-verification.json`. Verifica
+los recursos del icono y exige que se mantengan el identificador de aplicación,
+el certificado y el código Java de la versión 1.4.2. También compara el archivo
+`classes.dex` byte a byte con el del APK anterior.
 
 Compara los bytes de las 148 ilustraciones y de los manifiestos de ambos
 maestros con los del APK anterior. Entre los recursos web solo deben cambiar
-`app.js`, `debug-review.js`, `index.html` e `icon.svg`.
+`app.js`, `styles.css` e `icon.svg`. El único archivo nuevo es `brand.svg`.
 El verificador decodifica los 148 WebP del APK, comprueba
 los hashes y contrasta los recursos empaquetados con los archivos de `web/`.
 También verifica la proporción 2:3 de las ilustraciones de Nabi y detecta
 si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.4.2/packaged-card-verification.json`
-y capturas del inicio y de las 14 fichas revisadas en la versión 1.3.1 con cada maestro.
-Verifica el nombre de cada maestro en Ajustes y en la sección de depuración.
+La segunda comprobación genera `qa/revision-1.4.3/packaged-card-verification.json`
+y capturas del selector, del inicio y de las 14 fichas revisadas en la versión
+1.3.1 con cada maestro. Verifica que ambas cabeceras carguen `brand.svg`, que
+el selector de maestros no muestre el grado y que sigan disponibles los tres
+grados de práctica. Comprueba los nombres en Ajustes y en la sección de depuración.
 Comprueba que el temporizador se configura en Ajustes, que conserva su valor al
 recargar y que en una pantalla pequeña se desplaza la lista mientras la cabecera,
 el grado y el botón de inicio permanecen fijos. Chromium abre las 74 fichas con

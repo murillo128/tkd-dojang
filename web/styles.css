@@ -15,9 +15,9 @@
 .hero{grid-area:hero;position:relative;overflow:hidden;background:linear-gradient(112deg,var(--ink) 35%,#192e40);color:var(--paper);border-radius:0 0 25px 25px}
 .home .taegeuk{position:absolute;width:clamp(108px,34vw,178px);right:-4%;bottom:0;transform:translateY(31%);color:#e7ad9160;opacity:.42;pointer-events:none}
 .topbar,.hero-content{position:relative}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px calc(var(--gutter) - 9px) 2px;color:var(--white)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px calc(var(--gutter) - 9px) 2px calc(var(--gutter) - 4px);color:var(--white)}
 .brand{display:flex;align-items:center;gap:8px;letter-spacing:2.1px;font-size:12px;font-weight:750}
-.brand img{width:37px;height:37px}
+.brand img{width:44px;height:auto}
 .brand span,.brand small{display:block}
 .brand small{font-size:9px;letter-spacing:1.55px;font-weight:450;color:#c7cfd6}
 .top-actions{display:flex;align-items:center}
@@ -138,7 +138,7 @@
   .hero{border-radius:0 0 20px 0}
   .hero h1{display:block;font-size:clamp(21px,3.7vw,28px)}
   .hero-footer{margin-top:5px;gap:10px;font-size:11px}
-  .brand small{font-size:8px;letter-spacing:.8px}
+  .brand small{font-size:8px;letter-spacing:.1px}
   .hero-content{padding:1px var(--gutter) 10px}
   .grade-panel{padding-top:10px}
   .grade-control button{font-size:12px}
@@ -323,12 +323,9 @@
   display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;align-content:center;
   gap:clamp(14px,3.6vh,36px);position:relative;isolation:isolate;
 }
-.teacher-top{display:flex;align-items:center;gap:12px}
-.teacher-top .brand{gap:9px;font-size:13px;font-weight:720;letter-spacing:2.5px}
-.teacher-top .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #ffffff18}
+.teacher-top{display:flex;align-items:center;gap:12px;min-height:36px}
+.teacher-top .brand{font-size:13px;font-weight:720;letter-spacing:2.5px}
 .teacher-top .icon-btn{width:40px;height:40px;margin-left:-10px}
-.teacher-dan{color:#efb89b;margin-left:auto;display:flex;align-items:center;gap:9px;letter-spacing:1.55px;font-size:11px;font-weight:650}
-.teacher-dan:before{content:"";width:13px;height:12px;transform:skewX(-19deg);background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px)}
 .teacher-inner h1{position:relative;font-size:clamp(35px,min(11.9vw,6.3vh),58px);font-weight:650;line-height:1.01;letter-spacing:-.043em}
 .teacher-inner h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.038em;font-size:1.08em;color:#ffb798}
 .teacher-inner h1:after{
@@ -404,8 +401,6 @@
     grid-template-columns:42fr 58fr;grid-template-rows:auto minmax(0,1fr) auto}
   .teacher-top{grid-column:1;grid-row:1;gap:6px}
   .teacher-top .brand{font-size:10px;letter-spacing:1.5px}
-  .teacher-top .brand img{height:29px;width:29px}
-  .teacher-dan{font-size:10px;letter-spacing:1px}
   .teacher-inner h1{grid-column:1;grid-row:2;align-self:center;font-size:clamp(27px,5.5vw,41px)}
   .teacher-inner h1:after{display:none}
   .teacher-inner footer{grid-column:1;grid-row:3}
@@ -416,4 +411,3 @@
   .teacher-confirm{padding:7px 12px;font-size:13px;min-height:44px}
   .teacher-confirm .icon{display:none}
 }
-@media(orientation:landscape) and (max-width:640px){.teacher-dan{display:none}}

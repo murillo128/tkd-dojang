@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.4.2 package against the frozen 1.4.1 release.
+"""Verify the signed 1.4.3 package against the frozen 1.4.2 release.
 
-Run after building the final 1.4.2 APK.
+Run after building the final 1.4.3 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -18,18 +19,17 @@ from bootstrap_toolchain import ensure_tools
 from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.4.2'
-VERSION_CODE = 14
+VERSION = '1.4.3'
+VERSION_CODE = 15
 APP_NAME = 'Dojang'
-PREVIOUS_VERSION = '1.4.1'
-PREVIOUS_SHA256 = '17c4b37bbc014c777addfb101b0e7235e797dc61418eb73543f42ef64d4a3a97'
+PREVIOUS_VERSION = '1.4.2'
+PREVIOUS_SHA256 = 'e731f13719bfbabd89745193defe70b6b296e005a557e5a02d2c342857bdcbda'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
-PREVIOUS_NATIVE_SOURCE_SHA256 = 'a0daaa7ea3828a0d2073169c01179539c3ea856063b7b261c017173960e6a8d2'
-OLD_CLIPBOARD_LABEL = '"Revisión Dojang 3 Dan"'
+PREVIOUS_NATIVE_SOURCE_SHA256 = '705a74270bfd0aeb23e3f5be0565ddbc0c131349758fa1e7ec26c3ac665cb546'
 CLIPBOARD_LABEL = f'"Revisión {APP_NAME}"'
-EXPECTED_UI_CHANGES = {'app.js', 'debug-review.js', 'index.html', 'icon.svg'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'icon.svg', 'brand.svg'}
 TEACHER_NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 DEFERRED = 'pum-10'
 
@@ -43,6 +43,7 @@ def capture(arguments):
 
 
 def check_launcher_icons(tools, apk, previous, current):
+    subprocess.run([sys.executable, PROJECT / 'tools/build_icons.py', '--check'], check=True)
     icons = set()
     for version, elements in ((21, ('vector', 'path')), (26, ('adaptive-icon', 'background', 'foreground')),
                               (33, ('adaptive-icon', 'background', 'foreground', 'monochrome'))):
@@ -55,21 +56,14 @@ def check_launcher_icons(tools, apk, previous, current):
             if version == 21:
                 assert current.read(name) != previous.read(name), f'Legacy icon unchanged: {name}'
     files = {name for name in current.namelist() if not name.startswith(('assets/', 'META-INF/'))}
-    for layer in ('ic_dobok', 'ic_belt', 'ic_dojang_mono'):
+    for layer in ('ic_taegeuk', 'ic_belt', 'ic_dojang_mono'):
         name = f'res/drawable/{layer}.xml'
         tree = capture([tools / 'aapt', 'dump', 'xmltree', apk, name])
         assert 'E: vector ' in tree and 'E: path ' in tree, name
+        if name in previous.namelist():
+            assert current.read(name) != previous.read(name), f'Launcher artwork unchanged: {name}'
         icons.add(name)
-    # AAPT2 packages each inline VectorDrawable gradient as a separate XML.
-    gradients = set()
-    for icon in icons:
-        folder, filename = icon.rsplit('/', 1)
-        prefix = f'{folder}/${filename[:-4]}__'
-        for path in files:
-            if path.startswith(prefix) and 'E: gradient ' in capture([tools / 'aapt', 'dump', 'xmltree', apk, path]):
-                gradients.add(path)
-    assert gradients, 'Missing launcher gradients'
-    expected = icons | gradients | {'classes.dex', 'resources.arsc', 'AndroidManifest.xml'}
+    expected = icons | {'classes.dex', 'resources.arsc', 'AndroidManifest.xml'}
     assert files == expected, files ^ expected
     return sorted(icons)
 
@@ -85,8 +79,7 @@ def main():
     assert sha256(previous_bytes) == PREVIOUS_SHA256, f'Unexpected {PREVIOUS_VERSION} baseline'
     native_source = (PROJECT / 'android/src/es/sergio/dojang3dan/MainActivity.java').read_bytes()
     assert native_source.count(CLIPBOARD_LABEL.encode()) == 1
-    restored = native_source.replace(CLIPBOARD_LABEL.encode(), OLD_CLIPBOARD_LABEL.encode())
-    assert sha256(restored) == PREVIOUS_NATIVE_SOURCE_SHA256, 'Java changed beyond the clipboard label'
+    assert sha256(native_source) == PREVIOUS_NATIVE_SOURCE_SHA256, 'Native Java source changed'
     tools = ensure_tools() / 'android-15'
     signed = capture(['java', '-jar', tools / 'lib/apksigner.jar', 'verify',
                       '--verbose', '--print-certs', args.apk])
@@ -124,6 +117,7 @@ def main():
         assert len(current.namelist()) == len(set(current.namelist())), 'Duplicate APK entries'
         launcher_icons = check_launcher_icons(tools, args.apk, previous, current)
         native_dex = current.read('classes.dex')
+        assert native_dex == previous.read('classes.dex'), 'Native DEX changed'
         old_js = previous.read('assets/app.js').decode('utf-8')
         current_js = current.read('assets/app.js').decode('utf-8')
         assert "const KEY = 'dojang3.';" in old_js and "const KEY = 'dojang3.';" in current_js
@@ -189,19 +183,17 @@ def main():
             web_hashes[name.removeprefix('assets/')] = sha256(content)
             if name not in old_assets or content != previous.read(name):
                 changed_assets.append(name.removeprefix('assets/'))
-        assert current_assets == old_assets, 'Asset set changed: ' + str(sorted(current_assets ^ old_assets))
+        assert current_assets - old_assets == {'assets/brand.svg'}, 'Unexpected new asset set'
+        assert not old_assets - current_assets, 'Existing assets removed'
         missing = EXPECTED_UI_CHANGES - set(changed_assets)
         extra = set(changed_assets) - EXPECTED_UI_CHANGES
         assert not missing and not extra, f'Missing changes: {sorted(missing)}, unexpected: {sorted(extra)}'
         assert not any(name.endswith('.p12') or 'password.txt' in name for name in current.namelist())
         with tempfile.TemporaryDirectory(prefix='dojang-dex-') as directory:
             dex_path = Path(directory) / 'classes.dex'
-            dex_path.write_bytes(previous.read('classes.dex'))
-            previous_dump = capture([tools / 'dexdump', '-a', '-d', dex_path])
             dex_path.write_bytes(native_dex)
             dex_dump = capture([tools / 'dexdump', '-a', '-d', dex_path])
         assert dex_dump.count(CLIPBOARD_LABEL) == 1
-        assert dex_dump.replace(CLIPBOARD_LABEL, OLD_CLIPBOARD_LABEL) == previous_dump, 'Unexpected DEX changes'
         assert "name          : 'copyReviewJson'" in dex_dump
         assert "type          : '(Ljava/lang/String;)Z'" in dex_dump
         assert dex_dump.count('VISIBILITY_RUNTIME Landroid/webkit/JavascriptInterface;') == 1, 'Unexpected JS-exposed methods'
@@ -220,8 +212,7 @@ def main():
         'previousVersion': PREVIOUS_VERSION, 'previousApkSha256': PREVIOUS_SHA256,
         'certificateSha256': certificate, 'sameCertificate': True,
         'applicationLabel': APP_NAME, 'launcherIcons': launcher_icons,
-        'nativeContainerUnchanged': False, 'nativeSourceSha256': sha256(native_source),
-        'onlyNativeCodeChangeIsClipboardLabel': True,
+        'nativeContainerUnchanged': True, 'nativeSourceSha256': sha256(native_source),
         'nativeDexSha256': sha256(native_dex),
         'storageKeyUnchanged': True, 'localStorageOriginUnchanged': True,
         'illustrationRendererUpdated': 'illustrations.js' in changed_assets,
@@ -231,11 +222,11 @@ def main():
         'imageCount': len(artwork) + len(cat_artwork), 'techniqueCount': len(artwork),
         'teacherImageCounts': {'bear': len(artwork), 'cat': len(cat_artwork)},
         'teacherNames': TEACHER_NAMES,
-        'changedImagesSince1_4_1': sorted(changed_images),
+        'changedImagesSince1_4_2': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) + len(cat_artwork) - len(changed_images),
         'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_4_1': sorted(changed_metadata),
+        'changedMetadataSince1_4_2': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {
