@@ -16,6 +16,8 @@ PROJECT = HERE.parent
 WEB = PROJECT / "web"
 BUILD = HERE / "build"
 DIST = PROJECT / "dist"
+# Preserve the application ID used by APKs installed from GitHub.
+DIRECT_PACKAGE = "es.sergio.dojang3dan"
 
 
 def run(arguments, **kwargs):
@@ -57,6 +59,7 @@ def main():
     run([binaries / "aapt2", "compile", "--dir", HERE / "res", "-o", BUILD / "resources.zip"])
     run([binaries / "aapt2", "link", "-o", BUILD / "base.apk", "-I", sdk,
          "--manifest", HERE / "AndroidManifest.xml", "--java", BUILD / "generated",
+         "--rename-manifest-package", DIRECT_PACKAGE, "--rename-resources-package", DIRECT_PACKAGE,
          "--min-sdk-version", "24", "--target-sdk-version", "36",
          "-A", WEB, BUILD / "resources.zip"])
 
@@ -100,6 +103,8 @@ def main():
     verification = subprocess.check_output([str(x) for x in [*signer, "verify", "--verbose", "--print-certs", apk]], text=True)
     run([binaries / "zipalign", "-c", "-p", "4", apk], stdout=subprocess.DEVNULL)
     badging = subprocess.check_output([str(binaries / "aapt"), "dump", "badging", str(apk)], text=True)
+    if f"package: name='{DIRECT_PACKAGE}'" not in badging or f"launchable-activity: name='{DIRECT_PACKAGE}.MainActivity'" not in badging:
+        raise RuntimeError("Unexpected direct-install package or launcher")
     permissions = subprocess.check_output([str(binaries / "aapt"), "dump", "permissions", str(apk)], text=True)
     if "uses-permission" in permissions:
         raise RuntimeError("Unexpected Android permission: " + permissions)

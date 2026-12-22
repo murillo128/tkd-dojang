@@ -1,6 +1,8 @@
 # Contenedor Android
 
-Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.6` (código 19 para Google Play).
+**Dojang** 1.4.6 (código 19) usa `com.murillo.dojang` en Google Play y
+`es.sergio.dojang3dan` en el APK de instalación directa. Cada edición tiene su propio
+almacenamiento y solo actualiza instalaciones del mismo paquete con firma compatible.
 Compatible desde Android 7.0 (API 24), con SDK de destino 36. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
@@ -62,15 +64,20 @@ Usa el JDK 17 y las credenciales de firma del proyecto. Después de compilar el 
 python3 android/build_bundle.py
 ```
 
-El script comprueba la firma del APK, convierte los recursos con AAPT2 y genera
-`dist/Dojang-1.4.6.aab` con bundletool 1.18.2. La primera ejecución descarga
+El manifiesto declara el identificador de Google Play, `com.murillo.dojang`, y el
+nombre Java completo de la actividad, `es.sergio.dojang3dan.MainActivity`.
+Solo la compilación del APK de instalación directa cambia el identificador mediante AAPT2.
+
+El script comprueba la firma del APK y reutiliza su código DEX y los archivos de la
+interfaz. Enlaza los recursos para Google Play con AAPT2 y genera
+`dist/Dojang-1.4.6-com.murillo.dojang.aab` con bundletool 1.18.2. La primera ejecución descarga
 la herramienta de Google y verifica su SHA-256. El script firma el AAB con
 `jarsigner`, valida el resultado con bundletool y compara el manifiesto, el código
 DEX y todos los recursos de la interfaz con los originales. Las credenciales y los
 archivos generados quedan fuera de Git. La [ficha de la tienda](../google-play/README.md)
 se prepara por separado.
 
-## Verificar la actualización
+## Verificar la actualización del APK de instalación directa
 
 Para comparar el resultado con el APK 1.4.5 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con

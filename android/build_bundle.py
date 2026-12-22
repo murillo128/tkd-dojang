@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the verified Dojang APK as a signed Android App Bundle for Google Play."""
+"""Build the Google Play variant with the verified APK's code and offline assets."""
 import hashlib
 import re
 import shutil
@@ -17,6 +17,7 @@ BUNDLETOOL = "bundletool-all-1.18.2.jar"
 URL = "https://github.com/google/bundletool/releases/download/1.18.2/" + BUNDLETOOL
 SHA256 = "378b5434cd1378bef6b2bc527b8c7f0ff2584b273830335bce54d6d0813c8584"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
+PLAY_PACKAGE = "com.murillo.dojang"
 
 
 def bundletool(tools):
@@ -31,22 +32,31 @@ def bundletool(tools):
     return ["java", "-jar", jar]
 
 
-def make_module(proto, module):
-    # AAPT2's proto APK uses APK paths. bundletool expects a module layout.
+def make_module(apk, proto, module):
+    # Link resources for Play separately. Only the DEX and assets come from
+    # the direct-install APK, which has a different application ID.
     paths = {"AndroidManifest.xml": "manifest/AndroidManifest.xml",
-             "classes.dex": "dex/classes.dex", "resources.pb": "resources.pb"}
+             "resources.pb": "resources.pb"}
     with zipfile.ZipFile(proto) as src, zipfile.ZipFile(module, "w") as dst:
         for name in src.namelist():
-            if name.startswith("META-INF/"):
-                continue  # Discard the APK signature before signing the new bundle.
-            if name not in paths and not name.startswith(("assets/", "res/")):
-                raise ValueError(f"Unexpected APK entry: {name}")
+            if name not in paths and not name.startswith("res/"):
+                raise ValueError(f"Unexpected resource entry: {name}")
             dst.writestr(paths.get(name, name), src.read(name))
+        with zipfile.ZipFile(apk) as direct:
+            dst.writestr("dex/classes.dex", direct.read("classes.dex"))
+            for name in direct.namelist():
+                if name.startswith("assets/"):
+                    dst.writestr(name, direct.read(name))
 
 
 def verify_bundle(tool, bundle, apk, manifest):
     run([*tool, "validate", f"--bundle={bundle}"])
     root = ET.fromstring(subprocess.check_output([*tool, "dump", "manifest", f"--bundle={bundle}"]))
+    if root.attrib["package"] != PLAY_PACKAGE:
+        raise RuntimeError("Bundle has the wrong Google Play application ID")
+    activity = root.find("application/activity")
+    if activity is None or activity.get(ANDROID + "name") != "es.sergio.dojang3dan.MainActivity":
+        raise RuntimeError("Launcher must reference the fully qualified Java activity")
     for field in ("package", ANDROID + "versionCode", ANDROID + "versionName"):
         if root.attrib[field] != manifest.attrib[field]:
             raise RuntimeError(f"Bundle does not match AndroidManifest.xml ({field})")
@@ -62,7 +72,7 @@ def verify_bundle(tool, bundle, apk, manifest):
             data = src.read(name)
             if dst.read("base/" + name) != data or (WEB / name.removeprefix("assets/")).read_bytes() != data:
                 raise RuntimeError(f"Stale or changed asset: {name}")
-    print(f"Verified Android code and all {len(assets)} web assets.")
+    print(f"Verified {PLAY_PACKAGE}, Android code and all {len(assets)} web assets.")
 
 
 def main():
@@ -72,7 +82,7 @@ def main():
     if not all(path.is_file() for path in (apk, key, password)):
         raise SystemExit("Restore the signing credentials and run android/build.py first.")
     manifest = ET.parse(HERE / "AndroidManifest.xml").getroot()
-    output = DIST / f"Dojang-{manifest.attrib[ANDROID + 'versionName']}.aab"
+    output = DIST / f"Dojang-{manifest.attrib[ANDROID + 'versionName']}-{PLAY_PACKAGE}.aab"
     tools = ensure_tools()
     binaries = tools / "android-15"
     store = ["-keystore", key, "-storetype", "PKCS12", "-storepass:file", password]
@@ -89,8 +99,11 @@ def main():
     with TemporaryDirectory(dir=DIST) as work:
         proto, module, unsigned, signed = (Path(work) / name for name in
                                            ("proto.apk", "base.zip", "unsigned.aab", "signed.aab"))
-        run([binaries / "aapt2", "convert", "--output-format", "proto", "-o", proto, apk])
-        make_module(proto, module)
+        resources = Path(work) / "resources.zip"
+        run([binaries / "aapt2", "compile", "--dir", HERE / "res", "-o", resources])
+        run([binaries / "aapt2", "link", "--proto-format", "-o", proto,
+             "-I", tools / "android-36/android.jar", "--manifest", HERE / "AndroidManifest.xml", resources])
+        make_module(apk, proto, module)
         run([*tool, "build-bundle", f"--modules={module}", f"--output={unsigned}"])
         run([*signer, *store, "-signedjar", signed, unsigned, "dojang"])
         run([*signer, "-verify", "-strict", *store, signed, "dojang"])

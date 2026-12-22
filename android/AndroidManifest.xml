@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="es.sergio.dojang3dan"
+    package="com.murillo.dojang"
     android:versionCode="19"
     android:versionName="1.4.6">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true">
         <activity
-            android:name=".MainActivity"
+            android:name="es.sergio.dojang3dan.MainActivity"
             android:exported="true"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|uiMode"
             android:windowSoftInputMode="adjustResize">
