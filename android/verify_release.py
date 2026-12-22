@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.4.5 package against the frozen 1.4.4 release.
+"""Verify the signed 1.4.6 package against the frozen 1.4.5 release.
 
-Run after building the final 1.4.5 APK.
+Run after building the final 1.4.6 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -13,25 +13,29 @@ import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 import zipfile
 
 from bootstrap_toolchain import ensure_tools
 from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.4.5'
-VERSION_CODE = 17
+VERSION = '1.4.6'
+VERSION_CODE = 18
 APP_NAME = 'Dojang'
-PREVIOUS_VERSION = '1.4.4'
-PREVIOUS_SHA256 = 'c26415b8a9ba8f0f6615c10ea71429394b29122f2fe2981bf4b9ca779d7ee7fb'
+PREVIOUS_VERSION = '1.4.5'
+PREVIOUS_SHA256 = 'a68d9dca9f548b93c32262662040180f263e2f0d63bd5a62ce9a697bb331a8e7'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 PREVIOUS_NATIVE_SOURCE_SHA256 = '705a74270bfd0aeb23e3f5be0565ddbc0c131349758fa1e7ec26c3ac665cb546'
 CLIPBOARD_LABEL = f'"Revisión {APP_NAME}"'
-EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'illustrations.js'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'diagrams.js', 'illustration-data.js'}
 TEACHER_NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 DEFERRED = 'pum-10'
+FEDERATION_HOSTS = {'www.worldtaekwondo.org', 'www.fataekwondo.org', 'www.koreataekwondo.co.kr'}
+REVISED_SOURCE_NOTES = {'pos-01', 'ata-06', 'pum-07', 'pum-09', 'pum-15'}
+WT_DEFENSE_PAGES = {'def-01': 61, 'def-03': 62, 'def-02': 63, 'def-07': 64, 'def-05': 65, 'def-06': 66}
 
 
 def sha256(data):
@@ -40,6 +44,48 @@ def sha256(data):
 
 def capture(arguments):
     return subprocess.check_output([str(arg) for arg in arguments], text=True)
+
+
+def check_references(previous, current, old_artwork, artwork):
+    # The fallback diagrams have a separate copy of the old source URLs.
+    # Compare both the actual drawing code and the data around those fields.
+    def diagrams(apk):
+        js = apk.read('assets/diagrams.js').decode('utf-8')
+        prefix, details = js.split('const DETAILS = ', 1)
+        rows, end = json.JSONDecoder().raw_decode(details)
+        return rows, (prefix, details[end:])
+
+    old_rows, old_code = diagrams(previous)
+    rows, code = diagrams(current)
+    assert code == old_code, 'Diagram rendering code changed'
+    assert rows.keys() == old_rows.keys() == artwork.keys()
+    for ident, row in old_rows.items():
+        row.pop('sourceUrl', None)
+        assert row == rows[ident], (ident, 'unexpected diagram change')
+
+    wt_rules = next(url.partition('#')[0] for url in old_artwork['pos-02']['sourceUrls']
+                    if urlsplit(url).netloc == 'www.worldtaekwondo.org')
+    notes, linked = set(), []
+    for ident, row in artwork.items():
+        before = old_artwork[ident]
+        assert row.keys() == before.keys(), (ident, 'unexpected metadata schema')
+        changes = {key for key, value in row.items() if value != before[key]}
+        if 'diagramNote' in changes:
+            notes.add(ident)
+        assert changes <= {'sourceUrl', 'sourceUrls', 'sourceTitle', 'diagramNote'}, (ident, changes)
+        expected = [url for url in before['sourceUrls'] if urlsplit(url).netloc in FEDERATION_HOSTS]
+        if ident in WT_DEFENSE_PAGES:
+            expected.append(f'{wt_rules}#page={WT_DEFENSE_PAGES[ident]}')
+        urls = row['sourceUrls']
+        assert urls == expected, (ident, 'unexpected federation links', urls, expected)
+        assert row['sourceUrl'] == (urls[0] if urls else ''), (ident, 'wrong main reference')
+        assert bool(row['sourceTitle'].strip()) == bool(urls), (ident, 'wrong reference title')
+        assert all(urlsplit(url).scheme == 'https' for url in urls)
+        if urls:
+            linked.append(ident)
+    assert notes == REVISED_SOURCE_NOTES, notes
+    assert len(linked) == 34, linked
+    return sorted(linked)
 
 
 def check_launcher_icons(tools, apk, previous, current):
@@ -132,6 +178,7 @@ def main():
                                       .removeprefix('window.TKD_ILLUSTRATION_DATA = ').strip().removesuffix(';'))
         assert packaged_artwork == artwork, 'Bundled illustration data differs from manifest'
         assert set(old_artwork) == set(artwork), 'Technique IDs changed'
+        federation_cards = check_references(previous, current, old_artwork, artwork)
         bundled = {name for name in current.namelist()
                    if name.startswith('assets/images/techniques/') and name.endswith('.webp')}
         assert bundled == {'assets/' + row['image'] for row in artwork.values()}
@@ -167,7 +214,7 @@ def main():
                 assert image.width * 3 == image.height * 2, f'Wrong aspect ratio for cat/{ident}: {image.size}'
                 cat_dimensions[ident] = list(image.size)
         assert not changed_images, 'Illustrations changed: ' + str(changed_images)
-        assert not changed_metadata, changed_metadata
+        assert set(changed_metadata) == set(artwork), 'Expected to clean sources on all 74 cards'
         assert 'arrows' not in cat_artwork['ata-07'], 'Both teachers must use the corrected trajectory'
         old_assets = {name for name in previous.namelist() if name.startswith('assets/') and not name.endswith('/')}
         current_assets = {name for name in current.namelist() if name.startswith('assets/') and not name.endswith('/')}
@@ -219,11 +266,12 @@ def main():
         'imageCount': len(artwork) + len(cat_artwork), 'techniqueCount': len(artwork),
         'teacherImageCounts': {'bear': len(artwork), 'cat': len(cat_artwork)},
         'teacherNames': TEACHER_NAMES,
-        'changedImagesSince1_4_4': sorted(changed_images),
+        'changedImagesSince1_4_5': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) + len(cat_artwork) - len(changed_images),
-        'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_4_4': sorted(changed_metadata),
+        'deferredIllustrationsUnchanged': [DEFERRED],
+        'federationReferencesOnly': True, 'cardsWithFederationReferences': federation_cards,
+        'changedMetadataSince1_4_5': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {

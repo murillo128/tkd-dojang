@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / 'data/catalog.json').read_text())
@@ -18,6 +19,25 @@ for name in FILES:
     for row in source:
         verified[row['id']] = row
 
+# Only vetted official publications can appear in the technique cards.
+FEDERATIONS = {
+    'www.worldtaekwondo.org': 'World Taekwondo',
+    'www.fataekwondo.org': 'Federación Andaluza de Taekwondo',
+    'www.koreataekwondo.co.kr': 'Korea Taekwondo Association',
+}
+
+
+def source_title(url):
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or parsed.netloc not in FEDERATIONS:
+        raise ValueError(f'Unsupported federation URL: {url}')
+    title = FEDERATIONS[parsed.netloc]
+    page = parsed.fragment.removeprefix('page=')
+    if parsed.fragment.startswith('page=') and page.isdecimal():
+        title += f' · pág. {page}'
+    return title
+
+
 details = {}
 missing = []
 for technique in CATALOG['techniques']:
@@ -28,9 +48,8 @@ for technique in CATALOG['techniques']:
         missing.append(id_)
         continue
     previous = OLD[id_]
-    refs = v.get('referenceUrls', [])
-    refs = [r.get('url', '') if isinstance(r, dict) else r for r in refs]
-    refs = [r for r in refs if isinstance(r, str) and r.startswith('https://')]
+    refs = v['referenceUrls']
+    titles = [source_title(url) for url in refs]
     cues = []
     for key in ['hipsFeet', 'fistsHands', 'contactSurface']:
         value = v.get(key)
@@ -46,6 +65,7 @@ for technique in CATALOG['techniques']:
         motion = {'description': motion, 'paths': []}
     row = dict(previous)
     row.update({
+        'sourceUrl': refs[0] if refs else '',
         'name': technique['name'],
         'image': 'images/techniques/' + id_ + '.webp',
         'imageSha256': hashlib.sha256(asset.read_bytes()).hexdigest(),
@@ -55,16 +75,18 @@ for technique in CATALOG['techniques']:
         'cues': cues,
         'stanceLabel': v.get('stance', ''),
         'camera': v.get('camera', ''),
-        'sourceUrl': refs[0] if refs else previous.get('sourceUrl', ''),
         'sourceUrls': refs,
-        'sourceTitle': 'Referencia de técnica y posición',
+        'sourceTitle': titles[0] if titles else '',
         'diagramNote': ambiguity or '',
         'arrows': motion.get('paths', []),
         'movement': motion.get('description', ''),
     })
     if isinstance(row['standardName'], list):
         row['standardName'] = ' / '.join(row['standardName'])
-    row.update(OVERRIDES.get(id_, {}))
+    overrides = OVERRIDES.get(id_, {})
+    if {'sourceUrl', 'sourceUrls', 'sourceTitle'}.intersection(overrides):
+        raise ValueError(f'Update referenceUrls in the verified file for {id_}, not the art overrides')
+    row.update(overrides)
     details[id_] = row
 
 if missing:

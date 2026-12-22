@@ -418,3 +418,19 @@
   .teacher-confirm{padding:7px 12px;font-size:13px;min-height:44px}
   .teacher-confirm .icon{display:none}
 }
+
+/* Privacy stays readable offline, even before a teacher is selected. */
+.teacher-top .privacy-shortcut{margin:0 -8px 0 auto;color:#e3eaee}
+.privacy-shortcut .icon{width:20px;height:20px}
+.privacy-link{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;text-align:left}
+.privacy-link span{flex:1}
+.privacy-link .icon{width:19px;height:19px;color:#226854}
+.privacy-link .icon:last-child{color:var(--ink-soft)}
+.modal-head [data-action=privacy-back]{margin-left:-9px;margin-right:-11px}
+.modal-head [data-action=privacy-back]+h2{padding-left:0}
+.privacy-policy{padding-bottom:4px}
+.privacy-policy .eyebrow{color:#226854;letter-spacing:2px;font-size:11px}
+.privacy-policy p{color:#34434a;font-size:14px;line-height:1.55}
+.privacy-policy .policy-date{font-size:12px;color:#5d645f;margin-top:3px}
+.privacy-policy h3{font-size:16px;line-height:1.3;margin:23px 0 7px}
+.privacy-policy a{color:#12604d;font-weight:600}

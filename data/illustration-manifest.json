@@ -9,19 +9,16 @@
     ],
     "kind": "stance",
     "stance": "attention",
-    "sourceUrl": "https://studylib.es/doc/5367064/pumses-%E2%80%93-curso-actualizaci%C3%B3n-abril-2013",
+    "sourceUrl": "",
     "name": "Chariot Sogui",
     "image": "images/techniques/pos-01.webp",
     "imageSha256": "04bc68d337fc2b73898839a31056225cd32b4e3e7010db16caf8d3d57d19cb8a",
     "finalPoseEs": "Atención erguida, pies juntos y paralelos, peso simétrico y brazos junto a los muslos.",
     "stanceLabel": "Moa-seogi en el saludo actual de poomsae.",
     "camera": "Frontal ligeramente elevado, sin perspectiva que oculte los pies.",
-    "sourceUrls": [
-      "https://studylib.es/doc/5367064/pumses-%E2%80%93-curso-actualizaci%C3%B3n-abril-2013",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
-    "diagramNote": "Las escuelas tradicionales también usan talones juntos y puntas en V. Se representa la atención en Moa descrita en la actualización federativa de 2013; el programa del usuario no precisa variante.",
+    "sourceUrls": [],
+    "sourceTitle": "",
+    "diagramNote": "Aquí se muestra la atención en Moa, con los pies juntos. También existe la variante con los talones juntos y las puntas en V. El programa no especifica la variante.",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
   },
@@ -43,11 +40,9 @@
     "stanceLabel": "Moa-seogi.",
     "camera": "Frontal ligeramente elevado.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=48",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=48"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 48",
     "diagramNote": "Moa define los pies; la posición de las manos varía con la técnica. Aquí los puños recogidos son una elección didáctica.",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -69,11 +64,9 @@
     "stanceLabel": "Naranhi-seogi.",
     "camera": "Frontal ligeramente elevado; ver la separación y las puntas de ambos pies.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=49",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=49"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 49",
     "diagramNote": "",
     "arrows": [],
     "movement": ""
@@ -96,11 +89,9 @@
     "stanceLabel": "Ap-seogi izquierdo, paso de caminar. ",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=50",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=50"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 50",
     "diagramNote": "",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -123,11 +114,9 @@
     "stanceLabel": "Ap-gubi izquierdo. ",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=52",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=52"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 52",
     "diagramNote": "",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -150,11 +139,9 @@
     "stanceLabel": "Dwit-gubi con pie izquierdo delantero y derecho de apoyo posterior.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=53",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=53"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 53",
     "diagramNote": "",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -177,11 +164,9 @@
     "stanceLabel": "Wen-seogi, base lateral izquierda.",
     "camera": "Tres cuartos frontal alto suficiente para distinguir ambos pies.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=54",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=54"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 54",
     "diagramNote": "",
     "arrows": [
       {
@@ -210,11 +195,9 @@
     "stanceLabel": "Oreun-seogi, base lateral derecha.",
     "camera": "Tres cuartos frontal alto suficiente para distinguir ambos pies.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=55",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=55"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 55",
     "diagramNote": "La ficha WT de Oreun contiene una errata de texto (left heel); el dibujo y la descripción siguiente muestran correctamente que gira el pie derecho.",
     "arrows": [
       {
@@ -243,11 +226,9 @@
     "stanceLabel": "Dwi-kkoa-seogi: izquierda plantada, derecha cruza por detrás.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=58",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=58"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 58",
     "diagramNote": "",
     "arrows": [
       {
@@ -276,11 +257,9 @@
     "stanceLabel": "Beom-seogi izquierdo. ",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=56",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=56"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 56",
     "diagramNote": "",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -303,11 +282,9 @@
     "stanceLabel": "Juchum-seogi.",
     "camera": "Frontal, ligero ángulo elevado para ver pies paralelos.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=51",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=51"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 51",
     "diagramNote": "",
     "arrows": [],
     "movement": "Postura estática: no añadir una trayectoria inventada."
@@ -330,12 +307,9 @@
     "stanceLabel": "Ap-kkoa-seogi: izquierda de apoyo atrás, derecha cruza por delante hasta el lado contrario.",
     "camera": "Vista frontal oblicua de unos 30–35°, con suficiente visión del suelo para distinguir el pie derecho cruzado en primer plano y el apoyo izquierdo detrás.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=57",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html",
-      "https://www.stevenagetaekwondo.co.uk/downloads/kukkiwon-terminology.pdf#page=64"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=57"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 57",
     "diagramNote": "El pie que cruza apoya en metatarso; el pie de apoyo queda plano detrás. Los brazos recogidos a cintura permiten ver la base y no definen la posición.",
     "arrows": [
       {
@@ -356,7 +330,7 @@
     ],
     "kind": "stance",
     "stance": "crane",
-    "sourceUrl": "https://www.masterkeyver.com/seogi.php",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59",
     "name": "Jakdari Sogui",
     "image": "images/techniques/pos-13.webp",
     "imageSha256": "d99a72fd015537eb83c305767f73ac39d0a085d6bf2aaead34077ccee1bb3063",
@@ -364,13 +338,9 @@
     "stanceLabel": "Hakdari-seogi sobre la pierna izquierda.",
     "camera": "Tres cuartos, con la rodilla elevada por delante y el pie recogido visibles; la ropa puede ocultar parte de la flexión del apoyo.",
     "sourceUrls": [
-      "https://www.masterkeyver.com/seogi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 59",
     "diagramNote": "",
     "arrows": [
       {
@@ -390,8 +360,8 @@
       "Borde externo del antebrazo izquierdo"
     ],
     "kind": "low",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=61",
     "name": "Are Maki",
     "image": "images/techniques/def-01.webp",
     "imageSha256": "421d718dc4f5172ac25b6d7429186740f69414eed5282b8e225e93b3d26c8efd",
@@ -399,11 +369,9 @@
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=61"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 61",
     "arrows": [
       {
         "d": "M 45 31 Q 88 30 88 54",
@@ -423,8 +391,8 @@
     ],
     "kind": "in",
     "relation": "same",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=63",
     "name": "Momtong Maki",
     "image": "images/techniques/def-02.webp",
     "imageSha256": "9f7f43301bf944d0b18d8859f28cca452db08f98603876982b75844bc805d177",
@@ -432,11 +400,9 @@
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=63"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 63",
     "arrows": [
       {
         "d": "M 82 34 Q 80 19 57 27",
@@ -455,8 +421,8 @@
       "Borde externo del antebrazo izquierdo"
     ],
     "kind": "high",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=62",
     "name": "Olgul Maki",
     "image": "images/techniques/def-03.webp",
     "imageSha256": "1b190238dec11d324c0d989789b374f4fb611f1f45d055cdc4b2bd8d4a04ab18",
@@ -464,11 +430,9 @@
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=62"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 62",
     "arrows": [
       {
         "d": "M 29 40 Q 17 16 41 6",
@@ -488,20 +452,16 @@
     ],
     "kind": "in",
     "relation": "opposite",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Momtong An Maki",
     "image": "images/techniques/def-04.webp",
     "imageSha256": "45628fad199fa33af50e3088151a35a296ca9fd38c4e396c754d37cb2792daa1",
     "finalPoseEs": "Bloqueo interior con el brazo derecho y la pierna izquierda adelantada. Puño derecho en el eje del tronco, codo debajo y flexionado. Mano izquierda recogida.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 18 34 Q 17 20 45 27",
@@ -521,8 +481,8 @@
     ],
     "kind": "out",
     "hand": "knife",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=65",
     "name": "Jansonnal Momtong Bakat Maki",
     "image": "images/techniques/def-05.webp",
     "imageSha256": "9cc13156c121b700bc33cfd0f91bc9c7ed265c86c22d81abc0e9829497baf90f",
@@ -530,11 +490,9 @@
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=65"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 65",
     "arrows": [
       {
         "d": "M 53 33 Q 58 18 89 22",
@@ -555,8 +513,8 @@
     "kind": "out",
     "hand": "knife",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=66",
     "name": "Sonnal Momtong Maki",
     "image": "images/techniques/def-06.webp",
     "imageSha256": "015095a9ec70696aa7155cb9adda923f998878c215ca5e9f4ade8ac9e80a9406",
@@ -564,12 +522,9 @@
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=66"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 66",
     "arrows": [
       {
         "d": "M 51 31 Q 66 17 89 20",
@@ -593,8 +548,8 @@
       "Borde externo del antebrazo izquierdo"
     ],
     "kind": "out",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=64",
     "name": "Momtong Bakat Maki",
     "image": "images/techniques/def-07.webp",
     "imageSha256": "36aa978d005ba1213810750497558dfc37d83f13c06a4e0b57e5171a60ed6ea3",
@@ -602,13 +557,9 @@
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
-      "https://www.masterkeyver.com/makgi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/M-Bakkatmakki.jpg?timestamp=1407390145841"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=64"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 64",
     "arrows": [
       {
         "d": "M 47 29 Q 59 16 79 19",
@@ -628,23 +579,16 @@
     ],
     "kind": "out",
     "level": "high",
-    "sourceUrl": "https://www.jitae.lv/userfiles/events/78/BASIC_TAEKWONDO_TECHNIQUES_AND_TERMINOLOGY.pdf#page=49",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Olgul Bakat Maki",
     "image": "images/techniques/def-08.webp",
     "imageSha256": "265d4669513fb651e8565a2350030d60d973a71a30717d93440abd643aca63d5",
     "finalPoseEs": "El antebrazo izquierdo abre hacia fuera. El puño termina al lado de la cabeza con el dorso y los nudillos hacia la cara.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://www.jitae.lv/userfiles/events/78/BASIC_TAEKWONDO_TECHNIQUES_AND_TERMINOLOGY.pdf#page=49",
-      "https://www.bluedragontkd.net/learn-taekwondo/makki-blocking/",
-      "https://snapkick.app/techniques/eolgul-bakkat-makgi",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 63 27 Q 60 0 84 4",
@@ -663,20 +607,16 @@
       "Gira los puños hacia dentro sin doblar las muñecas. El contacto se hace con los bordes externos de los antebrazos."
     ],
     "kind": "doublelow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Gechio Are Maki",
     "image": "images/techniques/def-09.webp",
     "imageSha256": "628e8459662580eb5284257f84e36cd0112d10b728d842f768a9c3ed002b4ec6",
     "finalPoseEs": "En Ap Kubi, los brazos se abren hacia abajo y hacia delante con puños cerrados. La rodilla adelantada queda entre ellos.",
     "stanceLabel": "Ap Kubi con el pie izquierdo adelantado.",
     "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 52 37 C 46 42 39 47 34 55",
@@ -702,20 +642,16 @@
     "kind": "in",
     "hand": "palm",
     "relation": "same",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Batagson Momtong Maki",
     "image": "images/techniques/def-10.webp",
     "imageSha256": "9527b8eba2b5368b1d617aab3135bdbb6e9d2a6df1b124050b86958af0066cc1",
     "finalPoseEs": "Talón de la palma izquierda delante del plexo, brazo flexionado y dedos hacia arriba; mismo lado que el pie adelantado. Derecha recogida en puño.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 77 29 Q 75 23 55 27",
@@ -736,20 +672,16 @@
     "kind": "in",
     "hand": "palm",
     "relation": "opposite",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Batagson Momtong An Maki",
     "image": "images/techniques/def-11.webp",
     "imageSha256": "95ee2dacd7098fea290c9eb2fe9d6a0c4b34fd19756ffd2645dff646d8b661fe",
     "finalPoseEs": "Palma derecha hacia dentro frente al plexo, con la pierna izquierda adelantada. El talón de la mano bloquea y el brazo izquierdo se recoge a la cintura.",
     "stanceLabel": "Bom sogui, pie izquierdo delante; ejemplo del 7.º Taegeuk",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 20 31 Q 18 23 47 27",
@@ -770,20 +702,16 @@
     "kind": "low",
     "hand": "knife",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Sonnal Are Maki",
     "image": "images/techniques/def-12.webp",
     "imageSha256": "24f4e0ed869e317654ca1e27322c93b8a78527a2a218a77e8c42fecf5a9b202e",
     "finalPoseEs": "Mano izquierda abierta en bloqueo bajo delante del muslo; mano derecha abierta y horizontal delante del plexo.",
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 47 28 Q 90 28 92 55",
@@ -810,21 +738,16 @@
     "hand": "palm",
     "relation": "opposite",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Goduro Batagson Momtong An Maki",
     "image": "images/techniques/def-13.webp",
     "imageSha256": "781a583c5055ba2a0e9973d1ab9952e162c13c113406789abb542e0099bb0856",
     "finalPoseEs": "Palma derecha en defensa interior media; el puño izquierdo queda inmediatamente bajo el codo derecho como refuerzo, con dorso arriba, palma abajo y muñeca recta. Pierna izquierda adelantada en bom sogui.",
     "stanceLabel": "Bom sogui, pie izquierdo delante; ejemplo del 7.º Taegeuk",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
-      "https://oddertaekwondo.dk/userfiles/downloads/dtaf_officielle_taegeuk_bog.pdf#page=111"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 21 27 Q 20 19 50 23",
@@ -848,23 +771,16 @@
       "Bordes externos de ambos antebrazos"
     ],
     "kind": "doublemid",
-    "sourceUrl": "https://www.masterkeyver.com/makgi.php",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Gechio Momtong Maki",
     "image": "images/techniques/def-14.webp",
     "imageSha256": "aa62c4433c760bf51552612eacfb74085a8a3333f0d0bfeb5388c8fdffd28d3b",
     "finalPoseEs": "Dos antebrazos abiertos al medio, codos flexionados y puños dentro del contorno de hombros. Completar la pronación del antebrazo hasta orientar las palmas oblicuamente hacia abajo; la hilera de nudillos queda transversal y los dedos plegados descienden bajo ella. Mantener la muñeca recta y alineada con el antebrazo. La superficie de bloqueo es la cara externa del antebrazo.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://www.masterkeyver.com/makgi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/M-Hecheomakki.jpg?timestamp=1447921667895",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 50 33 Q 54 27 59 25",
@@ -888,20 +804,16 @@
       "Cara superior de los antebrazos, cerca de las muñecas"
     ],
     "kind": "crosslow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Okgoro Are Maki",
     "image": "images/techniques/def-15.webp",
     "imageSha256": "d5fd2b26ec69f2231d128443ae491b5139857e66f64a0974e2bad36889431bd6",
     "finalPoseEs": "Antebrazos en X delante de la parte baja del abdomen. Puños cerrados, brazos extendidos sin bloqueo articular y cruce próximo a las muñecas.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 30 33 Q 46 42 77 48",
@@ -926,19 +838,16 @@
     ],
     "kind": "sideblock",
     "hand": "knife",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Jan Sonnal Momtong Yop Maki",
     "image": "images/techniques/def-16.webp",
     "imageSha256": "a1c7eb5d9994132d70ce3fc3d53ee45f5a24f235f0d609b39c262a53433274e1",
     "finalPoseEs": "En chuchum sogui, brazo izquierdo hacia el lateral izquierdo del cuerpo con mano de canto a altura media. Mirada hacia esa mano; cadera y tronco permanecen alineados con la base.",
     "stanceLabel": "Chuchum sogui; aplicación lateral",
     "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 54 33 Q 65 19 88 22",
@@ -958,22 +867,16 @@
     ],
     "kind": "out",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Goduro Momtong Maki",
     "image": "images/techniques/def-17.webp",
     "imageSha256": "6d5d25abd2cccf813c1698ed050a05f1f28dede94ecaddf63145a7c13cf1e5ab",
     "finalPoseEs": "Bloqueo medio exterior con puño izquierdo y brazo derecho de apoyo delante del plexo. Los dos puños están cerrados. El antebrazo activo termina pronado, con la fila de nudillos transversal y los dedos plegados hacia abajo, manteniendo recta la muñeca.",
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
-      "https://www.masterkeyver.com/makgi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/M-Geodeureomakki.jpg?timestamp=1406880640196"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 52 32 Q 66 19 81 22",
@@ -998,20 +901,16 @@
     ],
     "kind": "low",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Goduro Are Maki",
     "image": "images/techniques/def-18.webp",
     "imageSha256": "1b667a15f5dcaadcc888187cbba519c42d8a7909edc074fa08e908d21f9dea1a",
     "finalPoseEs": "Bloqueo bajo con el antebrazo izquierdo; puño derecho de apoyo delante del plexo. Ambos puños cerrados.",
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 49 29 Q 89 29 85 55",
@@ -1036,20 +935,16 @@
     ],
     "kind": "low",
     "hand": "knife",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Jansonnal Are Maki",
     "image": "images/techniques/def-19.webp",
     "imageSha256": "09edf89f1c97433f457117e423dfdc709b24c2a572da30807660bf7f20c28887",
     "finalPoseEs": "Mano izquierda de canto en bloqueo bajo delante del muslo adelantado. Mano derecha cerrada y recogida en cintura.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://poomsae-usa.com/wp-content/uploads/2015/01/usat-athlete-ref-guide-2014-12-15.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 47 29 Q 91 29 93 55",
@@ -1069,19 +964,16 @@
     ],
     "kind": "doublemid",
     "inside": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "An Palmok Gechio Momtong Maki",
     "image": "images/techniques/def-20.webp",
     "imageSha256": "efdb3bbd31b4f1854f5f9d9cbc5d15cba732b97463c7d890fcac6eeb2f450633",
     "finalPoseEs": "Ambos antebrazos se abren al medio, con puños a la altura de hombros y palmas hacia el propio cuerpo. La rotación diferencia esta técnica del Gechio Momtong Maki externo.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 50 33 Q 54 27 59 25",
@@ -1106,19 +998,16 @@
     ],
     "kind": "press",
     "hand": "palm",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Batang Son Nulo Maki",
     "image": "images/techniques/def-21.webp",
     "imageSha256": "81d65f0d4e38ed97a6d81c0fa769f364eebe2ac30e228ea0594c11b512e9f3ff",
     "finalPoseEs": "Mano izquierda abierta horizontal, palma hacia abajo, presionando delante del plexo o abdomen alto. El brazo queda flexionado y la mano derecha se recoge a la cintura.",
     "stanceLabel": "Ap kubi izquierdo; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 41 24 Q 34 29 37 39",
@@ -1139,21 +1028,16 @@
     "kind": "in",
     "hand": "knife",
     "ambiguous": true,
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
     "diagramNote": "Se muestra la variante hacia dentro de Kumgang.",
+    "sourceUrl": "",
     "name": "Jan Sonnal Momtong Maki",
     "image": "images/techniques/def-22.webp",
     "imageSha256": "4e33c22fed303a0941208361e98f89ef7de25ee9fb52cb49a74fcd9311d43387",
     "finalPoseEs": "En la variante de Kumgang, la mano izquierda se detiene sobre la vertical de la rodilla delantera. El puño derecho queda en la cintura.",
     "stanceLabel": "Tuit kubi, pie izquierdo delante; ejemplo de aplicación",
     "camera": "Front three-quarter view, about 25 degrees from the athlete's front-right, camera near lower-chest height. Show the complete body and both feet, both hands unobstructed. Do not rotate the athlete toward the camera separately from the stance.",
-    "sourceUrls": [
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
-      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1357&menuLevel=3&menuNo=72"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 88 34 Q 83 26 69 26",
@@ -1173,19 +1057,16 @@
     ],
     "kind": "doublelow",
     "hand": "knife",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Sonnal Gechio Are Maki",
     "image": "images/techniques/def-23.webp",
     "imageSha256": "6aa7fa2070737b5f8b3e7678b5cdc4497438183537f4951d6e9aea1e147fd76d",
     "finalPoseEs": "En Ap Kubi, los brazos se abren hacia abajo y hacia delante con manos abiertas. La rodilla adelantada queda entre ellos.",
     "stanceLabel": "Ap Kubi con el pie izquierdo adelantado.",
     "camera": "Nearly straight frontal full-body view, slight downward view sufficient to see both feet. Keep both hands distinct and all fingers readable.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 52 37 C 46 42 39 47 34 55",
@@ -1210,8 +1091,8 @@
     ],
     "kind": "punch",
     "relation": "same",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
     "name": "Momtong Bande Jirugui",
     "image": "images/techniques/ata-01.webp",
     "imageSha256": "3e2b882cabfe88f36fb7100b6e3c1f1b73acecf3f53fed761e015e76be572fd1",
@@ -1219,10 +1100,9 @@
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 68",
     "arrows": [
       {
         "d": "M 60 46 Q 76 44 87 42.6",
@@ -1247,8 +1127,8 @@
     ],
     "kind": "punch",
     "relation": "opposite",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
     "name": "Momtong Baro Jirugui",
     "image": "images/techniques/ata-02.webp",
     "imageSha256": "a6f13260c1f5b79f969fcb36fdde525e1f2d95643da5a7b56279ba3da00dd670",
@@ -1256,10 +1136,9 @@
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 68",
     "arrows": [
       {
         "d": "M 29 48 Q 39 44 48 41",
@@ -1280,8 +1159,8 @@
     "kind": "punch",
     "level": "high",
     "relation": "same",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69",
     "name": "Olgul Bande Jirugui",
     "image": "images/techniques/ata-03.webp",
     "imageSha256": "21d9afbfe50df2fc1c59f5fac98ec2c9d96139859f31822484556562d5a8c538",
@@ -1289,10 +1168,9 @@
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 69",
     "arrows": [
       {
         "d": "M 60 43 Q 76 32 89 26",
@@ -1311,20 +1189,16 @@
       "Dos nudillos principales, sucesivamente."
     ],
     "kind": "doublepunch",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Una postura final aislada no expresa dos tiempos. Se ilustra izquierda-derecha y se conservan flechas numeradas; la secuencia puede invertirse.",
+    "sourceUrl": "",
     "name": "Momtong Dubong Jirugui",
     "image": "images/techniques/ata-04.webp",
     "imageSha256": "e7209409edfb3972b2163315af131033e02c12b907a44bf38be0422b8461b891",
     "finalPoseEs": "Dos puñetazos medios consecutivos. La imagen fija muestra el final del segundo, con el primero explicado por flechas numeradas.",
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://www.gimnasiolee.com/taekwondo_html/pumse3_tkd.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=32"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 77 47 Q 72 42 65 40",
@@ -1348,19 +1222,16 @@
       "Dedos juntos, pulgar recogido y palma hacia arriba. El puño izquierdo vuelve a la cintura."
     ],
     "kind": "knifestrike",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Sonnal An Chigui",
     "image": "images/techniques/ata-05.webp",
     "imageSha256": "b2273e8cee9b34681f07dcd4dbd058cf50b29df1e4f94945ab25c5f6f44e6608",
     "finalPoseEs": "La mano derecha golpea con el canto del meñique. El codo queda algo adelantado y por debajo de la mano.",
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 20 31 Q 47 34 74 25",
@@ -1380,19 +1251,16 @@
     ],
     "kind": "spear",
     "hand": "spear",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-    "diagramNote": "El nombre no exige apoyo; se muestra la variante Geodeureo-sewo-jjireugi usada en Taegeuk Sa Jang, documentada por Kukkiwon.",
+    "diagramNote": "El nombre no exige apoyo. Se muestra la variante Geodeureo-sewo-jjireugi de Taegeuk Sa Jang.",
+    "sourceUrl": "",
     "name": "Pioson Kut Seuo Chirugui",
     "image": "images/techniques/ata-06.webp",
     "imageSha256": "44907cd036dfa6cf786e79f127250587ec845fe328264e105c137f849afdbad3",
     "finalPoseEs": "Punta de dedos al plexo con la mano vertical y mano contraria horizontal debajo del codo, en la variante reforzada de poomsae.",
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal a unos 45° desde el lado del brazo activo; muestra dedos, muñeca y palma auxiliar.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 61 40 L 92 38",
@@ -1411,8 +1279,8 @@
       "Dorso de los nudillos de índice y corazón."
     ],
     "kind": "backfist",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73",
     "name": "Dung Chumok Ap Chigui",
     "image": "images/techniques/ata-07.webp",
     "imageSha256": "db35a1d35264541cab38fe8a2142462a41729461e14c851bc1cf7d492d21b630",
@@ -1420,11 +1288,9 @@
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 73",
     "arrows": [
       {
         "d": "M 34 34.5 Q 40 26 59 21",
@@ -1443,8 +1309,8 @@
       "La palma derecha queda vertical, con los dedos juntos hacia arriba."
     ],
     "kind": "elbowround",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75",
     "name": "Palkup Dollyo Chigui",
     "image": "images/techniques/ata-08.webp",
     "imageSha256": "02988bd9c2cca3c9002e16a33ba8a53888fa636198df7a30b3a6e8c2e89b10f6",
@@ -1452,12 +1318,9 @@
     "stanceLabel": "Ap kubi izquierdo: codo activo y pierna adelantada del mismo lado.",
     "camera": "Tres cuartos frontal; codo izquierdo activo y pierna izquierda adelantada visibles al lado derecho de la imagen. Mirada hacia el objetivo del codo.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=25",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://image.aausports.org/dnn/tw/2025/SportPoomsae/25AAUTKD-RulesRegulations.pdf#page=10"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 75",
     "arrows": [
       {
         "d": "M 84 34 C 95 27 94 18 80 20",
@@ -1476,20 +1339,16 @@
       "Base del puño, lado del meñique."
     ],
     "kind": "hammer",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "La altura del golpe depende de la aplicación; se elige la referencia de poomsae al nivel alto y no un martillo hacia el suelo.",
+    "sourceUrl": "",
     "name": "Me Chumok Neryo Yop Chigui",
     "image": "images/techniques/ata-09.webp",
     "imageSha256": "2a873f29de88e660a4b88485be8965bd65976229f811a04595dfbba6fb6f9ed8",
     "finalPoseEs": "Martillo descendente hacia el lateral, al nivel alto propio del Taegeuk Oh Jang.",
     "stanceLabel": "Wen-seogi, como ejemplo de Taegeuk Oh Jang.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://www.gimnasiolee.com/taekwondo_html/pumse5_tkd.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 67 12 Q 91 8 93 23",
@@ -1508,8 +1367,8 @@
       "Nudillos índice/corazón de ambos puños."
     ],
     "kind": "doubleup",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71",
     "diagramNote": "El programa no exige postura. Se elige Ap-gubi para mostrar brazos y pies con claridad; en Taegeuk Chil Jang aparece asociado a una base cruzada.",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71",
     "name": "Du Checho Jirugui",
     "image": "images/techniques/ata-10.webp",
     "imageSha256": "bbf01febe8a7490d9891c7a302891d093ea56019c080a24c785146a1dd41dd4b",
@@ -1517,11 +1376,9 @@
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 71",
     "arrows": [
       {
         "d": "M 28 51 Q 23 42 31 37",
@@ -1544,8 +1401,8 @@
     ],
     "kind": "backfist",
     "out": true,
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74",
     "name": "Dung Chumok Bakat Chigui",
     "image": "images/techniques/ata-11.webp",
     "imageSha256": "1720e0795ad6333ddf5882e769fea2debb140dd1ed923283fbcc7999f42b85bb",
@@ -1553,11 +1410,9 @@
     "stanceLabel": "Dwit-gubi como ejemplo WT.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 74",
     "arrows": [
       {
         "d": "M 63 14 Q 83 5 94 13",
@@ -1576,8 +1431,8 @@
       "Nudillos principales."
     ],
     "kind": "sidepunch",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70",
     "name": "Yop Jirugui",
     "image": "images/techniques/ata-12.webp",
     "imageSha256": "30c0d8a53af316333a1643c79b5e489ff8c44378e277e2ebce0655ae355b2c95",
@@ -1585,11 +1440,9 @@
     "stanceLabel": "Juchum-seogi, ejemplo expresamente indicado por WT.",
     "camera": "Frontal levemente en tres cuartos; encuadre amplio para no cortar brazo lateral.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=36",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 70",
     "arrows": [
       {
         "d": "M 67 24 L 96 24",
@@ -1609,20 +1462,16 @@
     ],
     "kind": "knifestrike",
     "neck": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Mok nombra el blanco (cuello), no el lado. Aquí se sigue la distinción pedagógica española: Mok con mismo pie/mano, An con mano contraria. La denominación por sí sola no establece esa regla universal.",
+    "sourceUrl": "",
     "name": "Sonnal Mok Chigui",
     "image": "images/techniques/ata-13.webp",
     "imageSha256": "786fa511484c1c2b6a7a2aac9a5da3661252cb48394309a5016abba8d2cc780b",
     "finalPoseEs": "Canto de mano al cuello con mano del mismo lado del pie delantero, según la distinción española del programa.",
     "stanceLabel": "Ap-gubi izquierdo como ejemplo técnico.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://www.club-harondo.com/Programas_examen/CINTURON%20ROJO.pdf",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 96 12 Q 97 5 86 13",
@@ -1642,19 +1491,16 @@
     ],
     "kind": "knifestrike",
     "out": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "",
+    "sourceUrl": "",
     "name": "Sonnal Bakat Chigui",
     "image": "images/techniques/ata-14.webp",
     "imageSha256": "89c02c8b63f765a97e244600aac24b682fcbd0d9474a0bab457de00c1dcb4901",
     "finalPoseEs": "Canto de mano hacia fuera al nivel del cuello, palma abajo y brazo sin bloquear el codo.",
     "stanceLabel": "Dwit-gubi como ejemplo estable.",
     "camera": "Tres cuartos frontal, sólo unos 20–30° fuera del eje de la técnica; cuerpo completo y ambos pies visibles.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 65 12 Q 85 5 96 16",
@@ -1673,8 +1519,8 @@
       "Codo lateral."
     ],
     "kind": "elbowside",
-    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76",
     "diagramNote": "",
+    "sourceUrl": "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76",
     "name": "Palkup Yop Chigui",
     "image": "images/techniques/ata-15.webp",
     "imageSha256": "1e616d5b42977260dfc4f986cc5472b67f5abdc9f8e4e7a48a73982fe8501a1e",
@@ -1682,11 +1528,9 @@
     "stanceLabel": "Juchum-seogi, ejemplo WT y Koryo.",
     "camera": "Frontal tres cuartos para ver contacto de palma con puño y codo lateral.",
     "sourceUrls": [
-      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+      "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "World Taekwondo · pág. 76",
     "arrows": [
       {
         "d": "M 67 22 L 91 22",
@@ -1705,7 +1549,7 @@
       "No hay impacto."
     ],
     "kind": "ready",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=35",
     "name": "Kibon Chumbi",
     "image": "images/techniques/pum-01.webp",
     "imageSha256": "d38f7a1aa4654020761bcba3003108dada258104a1244292b044f3e066b89749",
@@ -1713,11 +1557,9 @@
     "stanceLabel": "Naranji Sogui, anchura aproximada de hombros.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=35"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 35",
     "diagramNote": "",
     "arrows": [
       {
@@ -1740,19 +1582,15 @@
       "Canto del meñique de la mano atacante; canto/antebrazo exterior en la defensa alta."
     ],
     "kind": "swallow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26",
+    "sourceUrl": "",
     "name": "Chebipum Mok Chigui",
     "image": "images/techniques/pum-02.webp",
     "imageSha256": "fcd6766842a996f0e1e04cc9b3ff89df85c146d5e73720f79be4e8175d638aa1",
     "finalPoseEs": "Bloqueo abierto sobre la frente y golpe de canto contrario al cuello, simultáneos.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=276",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -1777,22 +1615,15 @@
       "Punta del codo izquierdo contra la palma derecha abierta, a altura media."
     ],
     "kind": "elbowtarget",
-    "sourceUrl": "https://go.snapkick.app/techniques/palgup-pyojeok-chigi",
+    "sourceUrl": "",
     "name": "Momtong Piochok Palkup Chigui",
     "image": "images/techniques/pum-03.webp",
     "imageSha256": "63495bb34a52c0805c5e9de17b71988f899c997671a49d9e85dfa7c5d0707d43",
     "finalPoseEs": "El codo izquierdo golpea la palma derecha a altura media. El puño izquierdo se dirige hacia el codo derecho y los antebrazos quedan casi paralelos, uno por delante del otro.",
     "stanceLabel": "Ap Kubi derecho: pie derecho delante con rodilla flexionada; pie izquierdo detrás completamente apoyado.",
     "camera": "Vista frontal ligeramente oblicua y elevada, con separación visible entre los planos de ambos antebrazos.",
-    "sourceUrls": [
-      "https://go.snapkick.app/techniques/palgup-pyojeok-chigi",
-      "https://go.snapkick.app/assets/techniques/palgup-pyojeok-chigi.mp4",
-      "https://www.masterkeyver.com/chigi.php",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=268",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "La ficha muestra la ejecución con el codo izquierdo y el pie derecho adelantado; también puede practicarse al lado contrario.",
     "arrows": [
       {
@@ -1817,19 +1648,15 @@
       "Canto exterior de la mano derecha."
     ],
     "kind": "twist",
-    "sourceUrl": "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=143",
+    "sourceUrl": "",
     "name": "Bituro Jansonnal Olgul Bakat Maki",
     "image": "images/techniques/pum-04.webp",
     "imageSha256": "bdb0443c1cae60b7c26cce990520cafe62e8e64ef1997b5bd10c4a75db41f463",
     "finalPoseEs": "Defensa alta exterior con la mano contraria a la pierna adelantada; torsión moderada.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=143",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=45"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -1852,7 +1679,7 @@
       "No hay impacto."
     ],
     "kind": "covered",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
     "name": "Bo Chumok Chumbi",
     "image": "images/techniques/pum-05.webp",
     "imageSha256": "440de3f7d451115bea8726186d3fe781dfc5e36d2888b18df92721111f922427",
@@ -1860,11 +1687,9 @@
     "stanceLabel": "Moa Sogui: pies juntos y paralelos.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
     "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 30",
     "diagramNote": "",
     "arrows": [
       {
@@ -1883,20 +1708,15 @@
       "Antebrazo exterior en la defensa baja; interior en la media."
     ],
     "kind": "scissor",
-    "sourceUrl": "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=183",
+    "sourceUrl": "",
     "name": "Gawi Maki",
     "image": "images/techniques/pum-06.webp",
     "imageSha256": "cea8f41ef34c5257a3791680d53fca05688f8e94cba5d55da05cef30e25ca381",
     "finalPoseEs": "Tijera: defensa baja del lado adelantado y defensa media interior con el brazo contrario.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=183",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=47",
-      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1354&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord="
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -1919,20 +1739,16 @@
       "Rodilla de la pierna elevada."
     ],
     "kind": "knee",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+    "sourceUrl": "",
     "name": "Dangkio Ollyo Murup Chigui",
     "image": "images/techniques/pum-07.webp",
     "imageSha256": "e32314a84cede235f59b2fa925964d5c00df039dde9704dd4c68efae8036bf14",
     "finalPoseEs": "Rodilla elevada con la pierna plegada, mientras ambas manos completan la tracción descendente.",
     "stanceLabel": "Apoyo sobre pierna izquierda; rodilla derecha elevada.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=334",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
-    "diagramNote": "La imagen congela el instante de rodillazo y tracción; no ilustra el apoyo posterior en Tuit Koa. El nivel exacto de las manos varía entre representaciones docentes. Comprobar contra la ejecución de la escuela.",
+    "sourceUrls": [],
+    "sourceTitle": "",
+    "diagramNote": "La imagen muestra el rodillazo y la tracción antes del apoyo en Tuit Koa. La altura de las manos puede variar.",
     "arrows": [
       {
         "d": "M 17 74 Q 12 55 27 44",
@@ -1958,19 +1774,15 @@
       "Planta/borde interior del pie derecho contra la palma izquierda."
     ],
     "kind": "kicktarget",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=19",
+    "sourceUrl": "",
     "name": "Piochok Chagui",
     "image": "images/techniques/pum-08.webp",
     "imageSha256": "cc3bdb0aabad8cc8f78e86372836f57c38355e1d6acb8ed88c7e1120a4c82683",
     "finalPoseEs": "Patada interior alcanza la palma contraria, que permanece como diana.",
     "stanceLabel": "Apoyo sobre pierna izquierda; pierna derecha elevada hacia la palma izquierda.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=19",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=336"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "Se muestra contacto de la patada, no la posterior caída en Chuchum. La altura es ilustrativa, sin forzar hiperflexibilidad.",
     "arrows": [
       {
@@ -1993,20 +1805,16 @@
       "Antebrazo exterior abajo e interior en el lateral alto."
     ],
     "kind": "halfmountain",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=51",
+    "sourceUrl": "",
     "name": "Oe Santul Maki",
     "image": "images/techniques/pum-09.webp",
     "imageSha256": "94fcd1fa5905ed6b1642333ef1d182cb3bf76c386fd4ae60c4d7d3e1987d8272",
     "finalPoseEs": "Ap Kubi diagonal derecho: rodilla derecha flexionada y pie izquierdo retrasado. Brazo derecho abierto lateralmente con codo flexionado y antebrazo alto; brazo izquierdo en bloqueo bajo al lado del muslo izquierdo. Mirada hacia el bloqueo bajo; pelvis y tronco conservan la diagonal natural de la base.",
     "stanceLabel": "Ap Kubi diagonal derecho, con mirada hacia el bloqueo bajo del lado izquierdo",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=51",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=178"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
-    "diagramNote": "Se representa la variante de base diagonal documentada fotográficamente en Técnica y Pumse (2003), con flexión derecha y brazo bajo al lado izquierdo. Algunas descripciones pedagógicas presentan el bloqueo bajo junto al muslo adelantado; la base debe enseñarse junto al contexto concreto del poomsae.",
+    "sourceUrls": [],
+    "sourceTitle": "",
+    "diagramNote": "En esta variante de base diagonal se flexiona la pierna derecha y se baja el brazo izquierdo. En otras variantes, el bloqueo bajo queda junto al muslo adelantado. La base depende del poomsae.",
     "arrows": [
       {
         "d": "M 35 33 Q 11 33 14 15",
@@ -2036,12 +1844,9 @@
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
     "sourceUrls": [
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=246",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 37",
     "diagramNote": "Ap Kubi corresponde a Taegeuk 8. En Taebaek se ejecuta conservando Tuit Kubi; no afirmar que Ap Kubi sea la única posición.",
     "arrows": [
       {
@@ -2068,7 +1873,7 @@
       "No hay impacto."
     ],
     "kind": "logready",
-    "sourceUrl": "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=50",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=36",
     "name": "Tong Milgui Chumbi",
     "image": "images/techniques/pum-11.webp",
     "imageSha256": "553b30278f151bb8a789097fd574773c9b76ab6c4be36f8454bf0e000140f3e9",
@@ -2076,12 +1881,9 @@
     "stanceLabel": "Naranji Sogui, pies paralelos.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
     "sourceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=50",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=40",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=36"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 36",
     "diagramNote": "",
     "arrows": [
       {
@@ -2104,19 +1906,15 @@
       "Puño derecho recogido en la cadera con la palma hacia arriba."
     ],
     "kind": "arc",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=69",
+    "sourceUrl": "",
     "name": "Akumson Kalchebi",
     "image": "images/techniques/pum-12.webp",
     "imageSha256": "daa33e1002749c03e9324691495bc2a57c1bb0e1f08eaeda9309f84bcc649d68",
     "finalPoseEs": "La mano izquierda avanza en línea con el cuello. El pulgar se separa de los otros cuatro dedos para formar el arco.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=69",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=352"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -2141,19 +1939,15 @@
       "La mano izquierda hace contacto en la abertura entre el pulgar y el índice, sin cerrar el agarre."
     ],
     "kind": "kneelock",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+    "sourceUrl": "",
     "name": "Murup Koki",
     "image": "images/techniques/pum-13.webp",
     "imageSha256": "74eb2079fea6528d7ec0dab7021ff15a8511b8bf822d6dab87767c74512a8e55",
     "finalPoseEs": "La mano derecha se dirige hacia delante y abajo. La izquierda queda abierta junto al codo derecho, con el pulgar por dentro y los demás dedos al otro lado.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=354",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=44"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "La ficha debe enseñar la silueta individual de Koryo. La aplicación real depende de agarre y distancia; no dibujar un codo apoyado en la mano como si fuera un bloqueo reforzado.",
     "arrows": [
       {
@@ -2178,19 +1972,15 @@
       "Nudillos frontales sobre la palma diana."
     ],
     "kind": "targetpunch",
-    "sourceUrl": "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=242",
+    "sourceUrl": "",
     "name": "Piochok Jirugui",
     "image": "images/techniques/pum-14.webp",
     "imageSha256": "292d6f05fe3ac503288370e645b224c8ceee17e17ae66810f7e5165dc41694a4",
     "finalPoseEs": "Puño alcanza la palma contraria a altura media, hacia un lateral.",
     "stanceLabel": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=242",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -2215,20 +2005,16 @@
       "Preparación, sin impacto final."
     ],
     "kind": "smallhinge",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
+    "sourceUrl": "",
     "name": "Chagun Dol Chogui",
     "image": "images/techniques/pum-15.webp",
     "imageSha256": "5b3cda43b5c3bd53908d4ac97ba2560f86a47a91de2560038380c683781269c5",
     "finalPoseEs": "Bisagra pequeña: dos puños en un costado, superior vertical e inferior con palma arriba.",
     "stanceLabel": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=166",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
-    "diagramNote": "Kukkiwon distingue el dorso del puño superior hacia delante en la bisagra pequeña y hacia arriba en la grande. La lámina de Gimnasio Lee muestra otra orientación; se prioriza Kukkiwon y la fotografía de Ángel/Yolanda. No traducir Doljjeogwi como piedra.",
+    "sourceUrls": [],
+    "sourceTitle": "",
+    "diagramNote": "El dorso del puño superior mira hacia delante en la bisagra pequeña y hacia arriba en la grande. Doljjeogwi significa bisagra.",
     "arrows": [
       {
         "d": "M 55 38 Q 43 35 33 38",
@@ -2252,19 +2038,15 @@
       "Puntas de dedos de la mano atacante."
     ],
     "kind": "spearLowPull",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
+    "sourceUrl": "",
     "name": "Dangkio Are Pionson Kut Checho Chirugui",
     "image": "images/techniques/pum-16.webp",
     "imageSha256": "95af8a2936298d7d35d07fc19ef36195c6decd2bc730e24064b2ede19f070061",
     "finalPoseEs": "Dedos de la mano derecha dirigidos abajo al frente, palma arriba; mano contraria en tracción.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=355",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -2289,7 +2071,7 @@
       "Mantén los dedos de la mano derecha juntos, apuntando al suelo."
     ],
     "kind": "hammertarget",
-    "sourceUrl": "https://go.snapkick.app/techniques/mejumeok-pyojeok-chigi",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
     "name": "Me Chumok Are Piochok Chigui",
     "image": "images/techniques/pum-17.webp",
     "imageSha256": "05aa3e8cd91ee90733094a19c4c0a49988e3ce9363c53c94914e6c92f26d0218",
@@ -2297,15 +2079,10 @@
     "stanceLabel": "Moa Sogui, pies juntos y paralelos.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
     "sourceUrls": [
-      "https://go.snapkick.app/techniques/mejumeok-pyojeok-chigi",
-      "https://www.taekwondo.dk/files/Dokumenter/Statisk/Pensum/Over_Sort/P1.doc",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=358",
-      "https://www.koreataekwondo.co.kr/ebook/2025/p_2025.pdf",
-      "https://www.ibiblio.org/cws/ctc/instructional.shtml"
+      "https://www.koreataekwondo.co.kr/ebook/2025/p_2025.pdf"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 30",
     "diagramNote": "La imagen muestra el contacto final; las dos flechas representan los arcos descendentes. El blanco es la base de la palma y la superficie que golpea es el canto del meñique.",
     "arrows": [
       {
@@ -2330,19 +2107,15 @@
       "Recoge el puño izquierdo en la cintura con la palma hacia arriba."
     ],
     "kind": "palmup",
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=17",
+    "sourceUrl": "",
     "name": "Batagson Tok Chigui",
     "image": "images/techniques/pum-18.webp",
     "imageSha256": "932be80637ccae3c84fb579c26a5243cb75f8312f4c8667b7edd8f72fe4667a9",
     "finalPoseEs": "El talón de la palma se proyecta hacia el mentón. El giro del antebrazo deja los dedos en diagonal y algo hacia atrás.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=361"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "No confundir con Chebipum Tok Chigui, que añade un bloqueo alto simultáneo. Aquí el brazo contrario se recoge.",
     "arrows": [
       {
@@ -2367,7 +2140,7 @@
       "Antebrazos exteriores: arriba y abajo."
     ],
     "kind": "diamond",
-    "sourceUrl": "https://www.masterkeyver.com/seogi.php",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
     "name": "Kumgang Maki",
     "image": "images/techniques/pum-19.webp",
     "imageSha256": "b7595ac0b6e7e5d86cf6f57164b3fa6c34503574a59edff968453b721efd77a0",
@@ -2375,14 +2148,9 @@
     "stanceLabel": "Jakdari/Hakdari Sogui; apoyo izquierdo y pierna derecha recogida.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
     "sourceUrls": [
-      "https://www.masterkeyver.com/seogi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=363"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 37",
     "diagramNote": "Se elige la versión del poomsae Keumgang en Hakdari. El nombre genérico también admite otras bases; no afirmar que siempre exige apoyo sobre una pierna.",
     "arrows": [
       {
@@ -2412,19 +2180,15 @@
       "Preparación/bisagra; no dibujar un puñetazo recto completamente extendido."
     ],
     "kind": "bighinge",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
+    "sourceUrl": "",
     "name": "Kun Dol Chogui",
     "image": "images/techniques/pum-20.webp",
     "imageSha256": "26ba6d422550077f3bd51cbd79c2ec9534478c6b96d27e334e40ae1553c995b4",
     "finalPoseEs": "Bisagra grande: puño superior horizontal ante el torso y otro recogido en el mismo costado.",
     "stanceLabel": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=168",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -2447,19 +2211,15 @@
       "La cabeza gira hacia la derecha del practicante."
     ],
     "kind": "mountain",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=52",
+    "sourceUrl": "",
     "name": "Santul Maki",
     "image": "images/techniques/pum-21.webp",
     "imageSha256": "664e8795101845845b9e0af6ba53489175faef0bd53005e6fd0dbbb7e561dd9a",
     "finalPoseEs": "Los brazos forman una U. Los nudillos apuntan hacia los lados y las palmas de los puños quedan enfrentadas.",
     "stanceLabel": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
     "camera": "Frontal con leve tres cuartos; cámara a altura del abdomen, sin contrapicado ni gran angular.",
-    "sourceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=52",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=172",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "diagramNote": "",
     "arrows": [
       {
@@ -2485,21 +2245,16 @@
     ],
     "kind": "hook",
     "ambiguous": true,
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
     "diagramNote": "La flecha circular indica el giro de la muñeca. La segunda marca la recogida del puño.",
+    "sourceUrl": "",
     "name": "Kolcho Maki",
     "image": "images/techniques/pum-22.webp",
     "imageSha256": "866cddbc9547234c0c5ea8a3e89be9396f5c15659bbc873c0e8a8acefe053fa8",
     "finalPoseEs": "La imagen muestra el inicio del agarre. Después del giro de muñeca, la mano se cierra y tira hacia la cadera del mismo lado.",
     "stanceLabel": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
-    "sourceUrls": [
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=371",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.youtube.com/watch?v=Q4dYdFRbE4U"
-    ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceUrls": [],
+    "sourceTitle": "",
     "arrows": [
       {
         "d": "M 35.5 42.1 A 7.3 4.87 0 1 1 40.2 39.2",
@@ -2523,7 +2278,7 @@
       "Antebrazo exterior arriba; antebrazo interior en la defensa media."
     ],
     "kind": "diamondmid",
-    "sourceUrl": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord=",
+    "sourceUrl": "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28",
     "name": "An Palmok Kumgang Momtong Maki",
     "image": "images/techniques/pum-23.webp",
     "imageSha256": "8ed54bbe032da57dc43938268dc531b92262b742e8da008759bb67b40c6c00d5",
@@ -2531,12 +2286,9 @@
     "stanceLabel": "Tuit Kubi: pie izquierdo delante, derecho atrás a aproximadamente 90 grados, mayor carga atrás.",
     "camera": "Tres cuartos desde el lado abierto del pecho; ambos pies completos y base visible.",
     "sourceUrls": [
-      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord=",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=372"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28"
     ],
-    "sourceTitle": "Referencia de técnica y posición",
+    "sourceTitle": "Federación Andaluza de Taekwondo · pág. 28",
     "diagramNote": "",
     "arrows": [
       {

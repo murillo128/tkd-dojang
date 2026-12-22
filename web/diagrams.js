@@ -10,8 +10,7 @@
       "Talones juntos; puntas en V"
     ],
     "kind": "stance",
-    "stance": "attention",
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf"
+    "stance": "attention"
   },
   "pos-02": {
     "standardName": "Moa-seogi",
@@ -20,8 +19,7 @@
       "Base cerrada"
     ],
     "kind": "stance",
-    "stance": "closed",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "closed"
   },
   "pos-03": {
     "standardName": "Narani-seogi",
@@ -30,8 +28,7 @@
       "Anchura cómoda"
     ],
     "kind": "stance",
-    "stance": "parallel",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "parallel"
   },
   "pos-04": {
     "standardName": "Ap-seogi",
@@ -40,8 +37,7 @@
       "Tronco erguido"
     ],
     "kind": "stance",
-    "stance": "walk",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "walk"
   },
   "pos-05": {
     "standardName": "Ap-gubi",
@@ -50,8 +46,7 @@
       "Apoyo adelantado"
     ],
     "kind": "stance",
-    "stance": "front",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "front"
   },
   "pos-06": {
     "standardName": "Dwit-gubi",
@@ -60,8 +55,7 @@
       "Rodillas flexionadas"
     ],
     "kind": "stance",
-    "stance": "back",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "back"
   },
   "pos-07": {
     "standardName": "Wen-seogi",
@@ -70,8 +64,7 @@
       "Pie izquierdo girado"
     ],
     "kind": "stance",
-    "stance": "left",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "left"
   },
   "pos-08": {
     "standardName": "Oreun-seogi",
@@ -80,8 +73,7 @@
       "Pie derecho girado"
     ],
     "kind": "stance",
-    "stance": "right",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "right"
   },
   "pos-09": {
     "standardName": "Dwi-kkoa-seogi",
@@ -90,8 +82,7 @@
       "Rodillas flexionadas"
     ],
     "kind": "stance",
-    "stance": "crossBack",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "crossBack"
   },
   "pos-10": {
     "standardName": "Beom-seogi",
@@ -100,8 +91,7 @@
       "Talón delantero elevado"
     ],
     "kind": "stance",
-    "stance": "tiger",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "tiger"
   },
   "pos-11": {
     "standardName": "Juchum-seogi",
@@ -110,8 +100,7 @@
       "Pies paralelos"
     ],
     "kind": "stance",
-    "stance": "horse",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "horse"
   },
   "pos-12": {
     "standardName": "Ap-kkoa-seogi",
@@ -120,8 +109,7 @@
       "Rodillas flexionadas"
     ],
     "kind": "stance",
-    "stance": "crossFront",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "crossFront"
   },
   "pos-13": {
     "standardName": "Hakdari-seogi",
@@ -130,8 +118,7 @@
       "Pie junto a rodilla"
     ],
     "kind": "stance",
-    "stance": "crane",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+    "stance": "crane"
   },
   "def-01": {
     "standardName": "Arae-makgi",
@@ -140,7 +127,6 @@
       "Zona baja"
     ],
     "kind": "low",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-02": {
@@ -151,7 +137,6 @@
     ],
     "kind": "in",
     "relation": "same",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-03": {
@@ -161,7 +146,6 @@
       "Zona alta"
     ],
     "kind": "high",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-04": {
@@ -172,7 +156,6 @@
     ],
     "kind": "in",
     "relation": "opposite",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-05": {
@@ -183,7 +166,6 @@
     ],
     "kind": "out",
     "hand": "knife",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-06": {
@@ -195,7 +177,6 @@
     "kind": "out",
     "hand": "knife",
     "support": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-07": {
@@ -205,7 +186,6 @@
       "Puño cerrado"
     ],
     "kind": "out",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-08": {
@@ -216,7 +196,6 @@
     ],
     "kind": "out",
     "level": "high",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-09": {
@@ -226,7 +205,6 @@
       "Zona baja"
     ],
     "kind": "doublelow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-10": {
@@ -238,7 +216,6 @@
     "kind": "in",
     "hand": "palm",
     "relation": "same",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-11": {
@@ -250,7 +227,6 @@
     "kind": "in",
     "hand": "palm",
     "relation": "opposite",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-12": {
@@ -262,7 +238,6 @@
     "kind": "low",
     "hand": "knife",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-13": {
@@ -275,7 +250,6 @@
     "hand": "palm",
     "relation": "opposite",
     "support": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-14": {
@@ -285,7 +259,6 @@
       "Superficie exterior"
     ],
     "kind": "doublemid",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-15": {
@@ -295,7 +268,6 @@
       "Forma de X"
     ],
     "kind": "crosslow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-16": {
@@ -306,7 +278,6 @@
     ],
     "kind": "sideblock",
     "hand": "knife",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-17": {
@@ -317,7 +288,6 @@
     ],
     "kind": "out",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-18": {
@@ -328,7 +298,6 @@
     ],
     "kind": "low",
     "support": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-19": {
@@ -339,7 +308,6 @@
     ],
     "kind": "low",
     "hand": "knife",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-20": {
@@ -350,7 +318,6 @@
     ],
     "kind": "doublemid",
     "inside": true,
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-21": {
@@ -361,7 +328,6 @@
     ],
     "kind": "press",
     "hand": "palm",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "def-22": {
@@ -373,7 +339,6 @@
     "kind": "in",
     "hand": "knife",
     "ambiguous": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_maki.html",
     "diagramNote": "El PDF no indica dirección. El esquema muestra una mano a media altura sin fijar trayectoria; confirma la ejecución usada en tu escuela."
   },
   "def-23": {
@@ -384,7 +349,6 @@
     ],
     "kind": "doublelow",
     "hand": "knife",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-01": {
@@ -395,7 +359,6 @@
     ],
     "kind": "punch",
     "relation": "same",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-02": {
@@ -406,7 +369,6 @@
     ],
     "kind": "punch",
     "relation": "opposite",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-03": {
@@ -418,7 +380,6 @@
     "kind": "punch",
     "level": "high",
     "relation": "same",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-04": {
@@ -428,7 +389,6 @@
       "Alternar brazos"
     ],
     "kind": "doublepunch",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-05": {
@@ -438,7 +398,6 @@
       "Arco hacia dentro"
     ],
     "kind": "knifestrike",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-06": {
@@ -449,7 +408,6 @@
     ],
     "kind": "spear",
     "hand": "spear",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-07": {
@@ -459,7 +417,6 @@
       "Recorrido ascendente"
     ],
     "kind": "backfist",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-08": {
@@ -469,7 +426,6 @@
       "Brazo flexionado"
     ],
     "kind": "elbowround",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-09": {
@@ -479,7 +435,6 @@
       "Golpea la base del puño"
     ],
     "kind": "hammer",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-10": {
@@ -489,7 +444,6 @@
       "Ambos brazos"
     ],
     "kind": "doubleup",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-11": {
@@ -500,7 +454,6 @@
     ],
     "kind": "backfist",
     "out": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-12": {
@@ -510,7 +463,6 @@
       "Mirada al golpe"
     ],
     "kind": "sidepunch",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-13": {
@@ -521,7 +473,6 @@
     ],
     "kind": "knifestrike",
     "neck": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-14": {
@@ -532,7 +483,6 @@
     ],
     "kind": "knifestrike",
     "out": true,
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "ata-15": {
@@ -542,7 +492,6 @@
       "Puño cerca del pecho"
     ],
     "kind": "elbowside",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
     "diagramNote": "Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada."
   },
   "pum-01": {
@@ -551,8 +500,7 @@
     "cues": [
       "Pies paralelos"
     ],
-    "kind": "ready",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "ready"
   },
   "pum-02": {
     "standardName": "Jebipum-mok-chigi",
@@ -560,8 +508,7 @@
     "cues": [
       "Forma de golondrina"
     ],
-    "kind": "swallow",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "swallow"
   },
   "pum-03": {
     "standardName": "Momtong-pyojeok-palkkup-chigi",
@@ -569,8 +516,7 @@
     "cues": [
       "Objetivo a media altura"
     ],
-    "kind": "elbowtarget",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "elbowtarget"
   },
   "pum-04": {
     "standardName": "Biteureo-han-sonnal-eolgul-bakkat-makgi",
@@ -578,8 +524,7 @@
     "cues": [
       "Una mano abierta"
     ],
-    "kind": "twist",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "twist"
   },
   "pum-05": {
     "standardName": "Bojumeok-junbi",
@@ -587,8 +532,7 @@
     "cues": [
       "Puño envuelto"
     ],
-    "kind": "covered",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "covered"
   },
   "pum-06": {
     "standardName": "Gawi-makgi",
@@ -596,8 +540,7 @@
     "cues": [
       "Forma de tijera"
     ],
-    "kind": "scissor",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "scissor"
   },
   "pum-07": {
     "standardName": "Dangyeo-ollyeo-mureup-chigi",
@@ -605,8 +548,7 @@
     "cues": [
       "Tirar y subir"
     ],
-    "kind": "knee",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "knee"
   },
   "pum-08": {
     "standardName": "Pyojeok-chagi",
@@ -614,8 +556,7 @@
     "cues": [
       "Trayectoria interior"
     ],
-    "kind": "kicktarget",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "kicktarget"
   },
   "pum-09": {
     "standardName": "Oe-santeul-makgi",
@@ -623,8 +564,7 @@
     "cues": [
       "Media montaña"
     ],
-    "kind": "halfmountain",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "halfmountain"
   },
   "pum-10": {
     "standardName": "Dangyeo-teok-jireugi",
@@ -632,8 +572,7 @@
     "cues": [
       "Altura del mentón"
     ],
-    "kind": "uppercutpull",
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf"
+    "kind": "uppercutpull"
   },
   "pum-11": {
     "standardName": "Tongmilgi-junbi",
@@ -641,8 +580,7 @@
     "cues": [
       "Movimiento controlado"
     ],
-    "kind": "logready",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "logready"
   },
   "pum-12": {
     "standardName": "Ageumson-kaljaebi",
@@ -650,8 +588,7 @@
     "cues": [
       "Arco entre índice y pulgar"
     ],
-    "kind": "arc",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "arc"
   },
   "pum-13": {
     "standardName": "Mureup-kkeokgi",
@@ -659,8 +596,7 @@
     "cues": [
       "Manos en oposición"
     ],
-    "kind": "kneelock",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "kneelock"
   },
   "pum-14": {
     "standardName": "Pyojeok-jireugi",
@@ -668,8 +604,7 @@
     "cues": [
       "Objetivo lateral"
     ],
-    "kind": "targetpunch",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "targetpunch"
   },
   "pum-15": {
     "standardName": "Jageun-doljjeogwi",
@@ -677,8 +612,7 @@
     "cues": [
       "Nudillos superiores al frente"
     ],
-    "kind": "smallhinge",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "smallhinge"
   },
   "pum-16": {
     "standardName": "Dangyeo-arae-pyeonsonkkeut-jeocheo-jjireugi",
@@ -686,8 +620,7 @@
     "cues": [
       "Palma atacante arriba"
     ],
-    "kind": "spearLowPull",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "spearLowPull"
   },
   "pum-17": {
     "standardName": "Me-jumeok-arae-pyojeok-chigi",
@@ -695,8 +628,7 @@
     "cues": [
       "Objetivo bajo"
     ],
-    "kind": "hammertarget",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "hammertarget"
   },
   "pum-18": {
     "standardName": "Batangson-teok-chigi",
@@ -704,8 +636,7 @@
     "cues": [
       "Trayectoria ascendente"
     ],
-    "kind": "palmup",
-    "sourceUrl": "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+    "kind": "palmup"
   },
   "pum-19": {
     "standardName": "Geumgang-makgi",
@@ -713,8 +644,7 @@
     "cues": [
       "Brazos simultáneos"
     ],
-    "kind": "diamond",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "diamond"
   },
   "pum-20": {
     "standardName": "Keun-doljjeogwi",
@@ -722,8 +652,7 @@
     "cues": [
       "Nudillos superiores arriba"
     ],
-    "kind": "bighinge",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "bighinge"
   },
   "pum-21": {
     "standardName": "Santeul-makgi",
@@ -731,8 +660,7 @@
     "cues": [
       "Forma de montaña"
     ],
-    "kind": "mountain",
-    "sourceUrl": "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf"
+    "kind": "mountain"
   },
   "pum-22": {
     "standardName": "Kolcho Maki",
@@ -742,7 +670,6 @@
     ],
     "kind": "hook",
     "ambiguous": true,
-    "sourceUrl": "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf",
     "diagramNote": "Se conserva «Kolcho» del PDF. Desvío de preparación, sin impacto final."
   },
   "pum-23": {
@@ -751,8 +678,7 @@
     "cues": [
       "Antebrazo interior al medio"
     ],
-    "kind": "diamondmid",
-    "sourceUrl": "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord="
+    "kind": "diamondmid"
   }
 };
   const C = {ink:'#101c28', muted:'#9ba6a4', accent:'#cf5133', green:'#377b60', paper:'#f5f2eb', pale:'#e8e5de'};

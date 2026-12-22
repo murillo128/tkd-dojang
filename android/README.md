@@ -1,6 +1,6 @@
 # Contenedor Android
 
-Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.5` (código 17).
+Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.6` (código 18).
 Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
@@ -38,7 +38,7 @@ los SHA-256 fijados en el script. Las siguientes reutilizan esas herramientas.
 Se puede elegir su directorio mediante `TKD_ANDROID_TOOLCHAIN`.
 No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
-y `zipalign`. El archivo se publica como `Dojang-1.4.5.apk`.
+y `zipalign`. El archivo se publica como `Dojang-1.4.6.apk`.
 `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
@@ -55,31 +55,33 @@ contraseña en privado.
 
 ## Verificar la actualización
 
-Para comparar el resultado con el APK 1.4.4 se necesitan Python y Pillow. La segunda
+Para comparar el resultado con el APK 1.4.5 se necesitan Python y Pillow. La segunda
 comprobación utiliza Playwright y Chromium para abrir los recursos del APK firmado con
 un perfil de navegador aislado. Puedes indicar la ruta del ejecutable de Chromium
 mediante `TKD_TEST_BROWSER`. Ejecuta ambas comprobaciones en este orden, sustituyendo
 `/ruta` por el directorio que contiene la versión anterior.
 
 ```bash
-python3 android/verify_release.py --previous-apk /ruta/Dojang-1.4.4.apk
+python3 android/verify_release.py --previous-apk /ruta/Dojang-1.4.5.apk
 python3 android/verify_packaged_cards.py
 ```
 
-La primera comprobación genera `qa/release-1.4.5-verification.json`. Verifica
+La primera comprobación genera `qa/release-1.4.6-verification.json`. Verifica
 los recursos del icono y exige que se mantengan el identificador de aplicación,
-el certificado y el código Java de la versión 1.4.4. También compara el archivo
+el certificado y el código Java de la versión 1.4.5. También compara el archivo
 `classes.dex` byte a byte con el del APK anterior.
 
 Compara los bytes de las 148 ilustraciones con los del APK anterior y comprueba
-que el catálogo, las descripciones y las flechas se mantengan intactos.
-Los únicos recursos web que cambian son `app.js`, `styles.css` e `illustrations.js`.
+que se conserven el temario, las instrucciones de ejecución y las flechas.
+El verificador valida las referencias federativas de 34 fichas y la retirada
+de enlaces no federativos, incluidos los de los esquemas alternativos.
+Solo cambian `app.js`, `styles.css`, `diagrams.js` e `illustration-data.js` dentro de `web/`.
 El verificador decodifica los 148 WebP del APK, comprueba
 los hashes y contrasta los recursos empaquetados con los archivos de `web/`.
 También verifica la proporción 2:3 de las ilustraciones de Nabi y detecta
 si alguna se ha duplicado.
 
-La segunda comprobación genera `qa/revision-1.4.5/packaged-card-verification.json`
+La segunda comprobación genera `qa/revision-1.4.6/packaged-card-verification.json`
 y capturas del selector, del inicio y de 15 fichas con cada maestro. Comprueba
 los dos retratos antes de tocar las tarjetas, tanto al empezar como al abrir
 el selector desde Ajustes con Gomi o Nabi. Verifica que ambas cabeceras carguen `brand.svg`, que
@@ -98,6 +100,10 @@ el doble trazado de Kolcho Maki.
 La prueba `python3 tools/test_visibility.py` examina los píxeles de la figura antes
 de tocarla en catálogo, revisión, ampliación y práctica. Simula la pérdida de avisos de
 carga, errores al preparar el fondo y una decodificación que nunca se resuelve.
+
+La prueba `python3 tools/test_privacy.py` compara la política que muestra la aplicación
+con [PRIVACIDAD.md](../PRIVACIDAD.md), comprueba su lectura sin red desde los tres
+puntos de acceso y verifica que volver conserve el contexto y los datos guardados.
 
 Estas pruebas no ejecutan la instalación, el portapapeles ni el teclado en Android.
 

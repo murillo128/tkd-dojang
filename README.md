@@ -24,6 +24,12 @@ Las correcciones, los borradores y la posición en la revisión se guardan por s
 
 Las 148 ilustraciones se muestran sobre un fondo blanco uniforme. En práctica y depuración, el recuadro conserva la misma altura al cambiar de técnica y se adapta al girar el dispositivo. La ilustración completa y sus flechas mantienen las proporciones originales.
 
+## Privacidad y referencias
+
+La [Política de privacidad de Dojang](PRIVACIDAD.md) también se puede leer sin conexión. Está disponible desde el candado de la primera pantalla, desde **Ajustes → Política de privacidad** y desde la información del programa. La aplicación guarda el progreso y las revisiones en el dispositivo. Al completar una revisión o pulsar «Copiar JSON», intenta copiar el informe al portapapeles de Android. No lee el portapapeles ni envía el informe.
+
+Las fichas conservan el acceso local al programa de examen. Los enlaces técnicos externos se limitan a publicaciones en dominios federativos verificados y se abren en el navegador cuando los pulsas. Las fichas sin una referencia federativa concreta omiten el enlace externo.
+
 ## Compilar
 
 En Linux x86-64, con Python 3.10 o posterior y JDK 17, ejecuta desde la raíz del proyecto
@@ -55,6 +61,8 @@ python3 tools/test_home.py
 python3 tools/test_app.py
 python3 tools/test_debug_review.py
 python3 tools/test_teachers.py
+python3 tools/test_privacy.py
+python3 tools/test_visibility.py
 python3 tools/test_frames.py --teacher bear
 python3 tools/test_frames.py --teacher cat
 ```

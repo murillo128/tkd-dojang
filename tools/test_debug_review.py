@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 from test_frames import assert_pose
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.5'
+VERSION = '1.4.6'
 PREVIOUS_VERSION = '1.3.3'
 BEAR = {'teacherId': 'bear', 'teacherName': 'Maestro Gomi'}
 BEAR_INIT = "localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))"

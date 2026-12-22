@@ -32,6 +32,25 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def check_offline_privacy(page):
+    settings = page.locator('.modal [data-action="privacy"]')
+    assert settings.is_visible()
+    before = page.evaluate('() => ({...localStorage})')
+    page.context.set_offline(True)
+    try:
+        settings.click()
+        assert page.locator('#modal-title').inner_text() == 'Política de privacidad'
+        body = page.locator('.modal-body').inner_text().casefold()
+        for term in ('dojang', 'portapapeles', 'contacto'):
+            assert term in body, f'Missing privacy information: {term}'
+        assert page.locator('.modal [data-action="privacy-back"]').is_visible()
+    finally:
+        page.context.set_offline(False)
+    page.locator('.modal [data-action="privacy-back"]').click()
+    assert settings.is_visible() and page.locator('[data-delay-input]').is_visible()
+    assert page.evaluate('() => ({...localStorage})') == before, 'Privacy changed user data'
+
+
 def check_brand(page):
     mark = page.locator('.brand img')
     mark.wait_for(state='visible')
@@ -180,11 +199,13 @@ def main():
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
     assert release['applicationLabel'] == APP_NAME and release['launcherIcons']
     assert release['nativeContainerUnchanged']
-    assert release['previousVersion'] == PREVIOUS_VERSION and release['illustrationRendererUpdated']
+    assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES
-    assert not release['changedImagesSince1_4_4'] and not release['changedMetadataSince1_4_4']
-    assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
+    assert not release['changedImagesSince1_4_5']
+    assert release['changedMetadataSince1_4_5'] == sorted(ordered)
+    assert release['federationReferencesOnly']
+    assert release['unchangedIllustrationCount'] == 148 and release['deferredIllustrationsUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148
     errors = []
@@ -239,6 +260,8 @@ def main():
                 page.reload()
                 page.locator('[data-action="settings"]').click()
                 assert page.locator('[data-delay-input]').input_value() == '8'
+                check_offline_privacy(page)
+                assert page.locator('[data-delay-input]').input_value() == '8'
                 page.locator('[data-action="close-modal"]').click()
                 page.set_viewport_size({'width':320, 'height':480})
                 layout = page.evaluate('''() => {
@@ -289,7 +312,8 @@ def main():
             server.shutdown()
             server.server_close()
     report = {'version':VERSION, 'apkSha256':apk_sha256,
-        'scope':'Teacher selection, home, timer settings, 148 teacher cards and 30 regression screenshots at 393 × 800.',
+        'scope':'Teacher selection, home, offline privacy, timer settings, 148 teacher cards and 30 regression screenshots at 393 × 800.',
+        'privacyAvailableOffline':True, 'federationReferencesOnly':True,
         'bothPortraitsBeforeSelection':True, 'blueBackfistArrowVerified':True,
         'branding':{'headerIcon':'brand.svg', 'selectorGradeBadge':False, 'gradeChoices':[1, 2, 3]},
         'home':{'settingsTimerOnly':True, 'timerPersistsAfterReload':True, 'compactLayout320x480':layout},

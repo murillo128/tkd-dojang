@@ -176,9 +176,17 @@ def review_all(page, teacher, note, digests, out):
 def check_catalog(page, teacher, ids, out):
     click(page, 'catalog')
     assert page.locator('.reference-row').evaluate_all('rows => rows.map(r => r.dataset.id)') == ids
-    for ident in ('pos-01', PORTRAIT, 'def-08', 'ata-05', 'pum-23'):
+    sources = page.evaluate('''() => Object.fromEntries(Object.entries(TKD_ILLUSTRATION_DATA)
+        .map(([id, row]) => [id, [row.sourceUrl, row.sourceTitle]]))''')
+    for ident in ids:
         page.locator(f'.reference-row[data-id="{ident}"]').click()
         illustration(page, '.detail-diagram', ident, teacher)
+        url, title = sources[ident]
+        links = page.locator('.modal-body a')
+        assert links.count() == int(bool(url)), (teacher, ident, 'unexpected reference count')
+        if url:
+            assert links.get_attribute('href') == url and links.text_content() == title, (teacher, ident)
+        assert page.locator('.modal [data-action="source"]').is_visible(), (teacher, ident, 'missing local page')
         if ident == PORTRAIT and teacher == 'cat':
             page.screenshot(animations='disabled', path=str(out / 'teachers-02-detail.png'))
         click(page, 'close-modal')
@@ -256,7 +264,7 @@ def run(browser, url, web, out):
     passed('Both mobile headers load the belt mark and only home offers grade selection')
     check_catalog(first, 'bear', ids, out)
     first.close()
-    passed('A fresh bear selection opens home and shows bear artwork in all four groups')
+    passed('All 74 bear cards show matching artwork, local pages and available federation links')
 
     # An upgrading student has a saved session, but no teacher preference.
     study = {
@@ -283,7 +291,7 @@ def run(browser, url, web, out):
     page.screenshot(animations='disabled', path=str(out / 'teachers-01-selector.png'))
     choose_first(page, 'cat')
     check_catalog(page, 'cat', ids, out)
-    passed('A first cat selection opens home and shows cat artwork in all four groups')
+    passed('All 74 cat cards show matching artwork, local pages and available federation links')
 
     click(page, 'settings')
     label(page, '.debug-setting', 'cat')

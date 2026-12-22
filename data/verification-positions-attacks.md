@@ -2,30 +2,27 @@
 
 Revisión: 9 de diciembre de 2026. Se conservan las 13 posiciones y 15 ataques del PDF del usuario, sus nombres y grados. Las descripciones y los prompts de `verified-positions-attacks.json` son especificaciones originales para producir y revisar ilustraciones, no reproducciones de láminas oficiales. En ataques se elige una base natural a modo de ejemplo; el programa permite que el tribunal pida otra. Las flechas se incorporan después como vectores: sus coordenadas iniciales deben ajustarse a las manos, pies y articulaciones realmente generados.
 
-## Fuentes principales
+## Fuentes federativas
 
-- [World Taekwondo, Poomsae Competition Rules and Interpretation, 2014, anexo Scoring Guidelines](https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf): documento oficial descargado y leído; el anexo aporta dibujos de ejecución correcta y errores. Se consultaron las bases y los ataques que tienen ficha. La numeración `#page=` del JSON corresponde a páginas físicas del PDF.
-- [Kukkiwon, Taekwondo Technical Terminology, 2012](https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf): documento del instituto de investigación de Kukkiwon alojado por una escuela. Sirve para nombres, superficies, direcciones y distinción entre técnica y postura.
-- [Federación de Euskadi, Comisión Técnica, actualización de pumse de abril de 2013](https://studylib.es/doc/5367064/pumses-%E2%80%93-curso-actualizaci%C3%B3n-abril-2013): reproducción del documento federativo, con autores identificados; contrastada especialmente para atención y coherencia de cadera.
-- [Gimnasio Lee: posiciones](https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html), [ataques](https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html), [Taegeuk Sam Chang](https://www.gimnasiolee.com/taekwondo_html/pumse3_tkd.html) y [Taegeuk Oh Chang](https://www.gimnasiolee.com/taekwondo_html/pumse5_tkd.html): enseñanza publicada por la propia escuela, útil para la nomenclatura española del programa.
-- [Club Harondo, ficha de cinturón rojo](https://www.club-harondo.com/Programas_examen/CINTURON%20ROJO.pdf): permite contrastar la distinción española entre Sonnal Mok y Sonnal An, así como la variante tradicional de Chariot con pies en V.
-- [World Taekwondo, Recognized Poomsae Handbook, julio de 2026](https://www.taekwondobond.nl/wp-content/uploads/World-Taekwondo-Recognized-Poomsae-Handbook-version-1.0-July-2026.pdf): fuente reciente alojada por la federación neerlandesa; confirma que dedos, pulgar, apoyos y mirada forman parte de la precisión técnica, sin sustituir el detalle de posturas del anexo ilustrado.
+El anexo ilustrado de [World Taekwondo, Poomsae Competition Rules and Interpretation](https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=46) incluye dibujos de ejecución y errores frecuentes para las posiciones de las páginas 48 a 59 y los ataques de las páginas 68 a 76. Los números de página de los enlaces corresponden al PDF completo.
+
+El [manual de poomsae de World Taekwondo](https://www.taekwondobond.nl/wp-content/uploads/World-Taekwondo-Recognized-Poomsae-Handbook-version-1.0-July-2026.pdf), alojado por la federación neerlandesa, trata la posición de los dedos, el pulgar, los apoyos y la mirada.
 
 ## Decisiones que afectan a las imágenes
 
 **Coherencia anatómica.** Una base natural puede tener cadera parcialmente abierta; no se fuerza siempre el torso a mirar directamente al espectador. La cámara se coloca casi de frente o en tres cuartos suaves para que se vean las articulaciones. Las rodillas siguen los pies; se comprueba que la pelvis esté equilibrada sobre los apoyos. Izquierda y derecha son siempre las del personaje.
 
-**Atención y bases aisladas.** Chariot presenta variantes: el documento vasco usa pies unidos, y Harondo conserva V. La imagen propuesta usa pies unidos, indicando la variante tradicional en la ficha. Moa describe la base y no impone una posición de manos. Para evitar confundir una postura de pies con un movimiento PUM, los brazos se mantienen recogidos en cintura o neutrales.
+**Atención y bases aisladas.** Chariot admite variantes con los pies juntos o con las puntas en V. La imagen propuesta usa pies unidos, indicando la variante tradicional en la ficha. Moa describe la base y no impone una posición de manos. Para evitar confundir una postura de pies con un movimiento PUM, los brazos se mantienen recogidos en cintura o neutrales.
 
 **Variantes de manos.** Se conserva la distinción española de Sonnal An (mano contraria al pie) y Sonnal Mok (mismo lado), pero se documenta que los nombres coreanos indican dirección y blanco, respectivamente. Pionson Kut Seuo se ilustra con el apoyo inferior de la variante de Taegeuk Sa Jang.
 
-**Ataques de codo.** La ficha WT de Palkup Dollyo muestra el puño del brazo activo recogido hacia el pecho y el otro a cintura; la escuela Lee explica una variante reforzada. Se prioriza la lámina WT para no confundirlo con Piochok Palkup, donde el codo encuentra una palma objetivo. Palkup Yop sí lleva una palma reforzando los nudillos del puño del brazo activo.
+**Ataques de codo.** En la variante reforzada de Palkup Dollyo la palma se apoya en los nudillos del puño del brazo activo. En Piochok Palkup, en cambio, el codo encuentra una palma objetivo. Palkup Yop lleva una palma reforzando los nudillos del puño del brazo activo.
 
 **Secuencia y postura final.** Momtong Dubong son dos golpes consecutivos; una sola imagen representa sólo el final del segundo. Se añaden flechas numeradas y se evita dibujar ambos brazos extendidos simultáneamente. Los diagramas de trayectoria no deben convertirse en brazos extra.
 
 ## Límites de la verificación
 
-Las fuentes fijan la técnica, pero una generación visual puede incumplir el prompt. Antes de integrar cada recurso hay que revisar manos, orientación de muñecas, codos, dedos, apoyo de pies, rodillas y pelvis. Los campos `confidence` y `ambiguity` documentan las interpretaciones elegidas; no equivalen a una certificación de la imagen ni a una validación de Emilio Azofra.
+Las fuentes fijan la técnica, pero una generación visual puede incumplir el prompt. Antes de integrar cada recurso hay que revisar manos, orientación de muñecas, codos, dedos, apoyo de pies, rodillas y pelvis. Los campos `confidence` y `ambiguity` documentan las interpretaciones elegidas; no equivalen a una certificación de la imagen.
 
 
 ## Revisión de ilustraciones terminada — 9 de diciembre de 2026

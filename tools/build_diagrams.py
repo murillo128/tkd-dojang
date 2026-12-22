@@ -2,8 +2,6 @@ import json
 from pathlib import Path
 base=Path(__file__).parent.parent/'data'
 cat=json.loads((base/'catalog.json').read_text())
-book='https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf'
-urls={k:f'https://www.gimnasiolee.com/taekwondo_html/tecnicas_{v}.html' for k,v in [('pos','sogui'),('def','maki'),('ata','gongkiok'),('pum','pum')]}
 # Concise original mnemonic labels, not excerpts. Each pose is specified separately.
 rows={
 'pos-01':('Charyeot-seogi','Atención; brazos junto al cuerpo.','Talones juntos; puntas en V','stance',{'stance':'attention'}),
@@ -85,20 +83,13 @@ assert set(rows)=={t['id'] for t in cat['techniques']}
 details={}
 for t in cat['techniques']:
  std,desc,cue,kind,opts=rows[t['id']]
- d={'standardName':std,'description':desc,'cues':[cue],'kind':kind,**opts,'sourceUrl':urls[t['id'].split('-')[0]]}
- if t['id'] in ['def-09','def-12','def-14','def-15','def-17','def-18','def-20','def-23','pum-02','pum-05','pum-06','pum-08','pum-09','pum-11','pum-15','pum-19','pum-20','pum-21','pum-23']:
-  d['sourceUrl']=book
- if t['id']=='pum-23':d['sourceUrl']='https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord='
- if t['id'] in ['pos-01','pum-10']:d['sourceUrl']='https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf'
+ d={'standardName':std,'description':desc,'cues':[cue],'kind':kind,**opts}
  if t['id']=='def-22':d['diagramNote']='El PDF no indica dirección. El esquema muestra una mano a media altura sin fijar trayectoria; confirma la ejecución usada en tu escuela.'
- if t['id']=='pum-22':d['diagramNote']='Se conserva «Kolcho» del PDF. Desvío de preparación, sin impacto final.';d['standardName']='Kolcho Maki';d['sourceUrl']='https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf'
+ if t['id']=='pum-22':d['diagramNote']='Se conserva «Kolcho» del PDF. Desvío de preparación, sin impacto final.';d['standardName']='Kolcho Maki'
  if t['category'] in ['defensas','ataques']:d.setdefault('diagramNote','Posición de piernas ilustrativa: el tribunal puede pedir una Sogui determinada.')
  details[t['id']]=d
 (base/'technique-details.json').write_text(json.dumps(details,ensure_ascii=False,indent=2))
 print('Created',len(details),'details')
-for src in set(d['sourceUrl'] for d in details.values()):
- words=sum(len((d['description']+' '+' '.join(d['cues'])).split()) for d in details.values() if d['sourceUrl']==src)
- print(src,words)
 
 project=base.parent
 template=project/'tools'/'diagrams-template.js'

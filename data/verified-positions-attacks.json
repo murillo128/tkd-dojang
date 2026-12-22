@@ -15,10 +15,7 @@
       "id": "pos-01",
       "name": "Chariot Sogui",
       "alias": "Charyeot-seogi",
-      "referenceUrls": [
-        "https://studylib.es/doc/5367064/pumses-%E2%80%93-curso-actualizaci%C3%B3n-abril-2013",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
-      ],
+      "referenceUrls": [],
       "confidence": "medium",
       "finalPoseEs": "Atención erguida, pies juntos y paralelos, peso simétrico y brazos junto a los muslos.",
       "stance": "Moa-seogi en el saludo actual de poomsae.",
@@ -32,16 +29,14 @@
         "paths": [],
         "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
       },
-      "ambiguity": "Las escuelas tradicionales también usan talones juntos y puntas en V. Se representa la atención en Moa descrita en la actualización federativa de 2013; el programa del usuario no precisa variante."
+      "ambiguity": "Aquí se muestra la atención en Moa, con los pies juntos. También existe la variante con los talones juntos y las puntas en V. El programa no especifica la variante."
     },
     {
       "id": "pos-02",
       "name": "Moa Sogui",
       "alias": "Moa-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=48",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=48"
       ],
       "confidence": "high",
       "finalPoseEs": "Base cerrada: bordes internos de ambos pies juntos, piernas estiradas y cuerpo vertical.",
@@ -63,9 +58,7 @@
       "name": "Naranji Sogui",
       "alias": "Naranhi-seogi / Narani-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=49",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=49"
       ],
       "confidence": "high",
       "finalPoseEs": "Pies paralelos separados por un largo de pie entre sus bordes internos; piernas rectas y peso 50/50.",
@@ -87,9 +80,7 @@
       "name": "Ap Sogui",
       "alias": "Ap-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=50",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=50"
       ],
       "confidence": "high",
       "finalPoseEs": "Paso corto natural; pie izquierdo delante, piernas casi rectas, peso equilibrado, pie posterior ligeramente abierto.",
@@ -111,9 +102,7 @@
       "name": "Ap kubi Sogui",
       "alias": "Ap-gubi / Ap-kubi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=52",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=61",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=52"
       ],
       "confidence": "high",
       "finalPoseEs": "Base larga, rodilla anterior flexionada y pierna posterior estirada; ambos talones apoyados, peso predominantemente delante.",
@@ -135,9 +124,7 @@
       "name": "Tuit Kubi Sogui",
       "alias": "Dwit-gubi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=53",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=53"
       ],
       "confidence": "high",
       "finalPoseEs": "Base en L, ambas rodillas flexionadas, mayor parte del peso en la pierna posterior.",
@@ -159,9 +146,7 @@
       "name": "Uen Sogui",
       "alias": "Wen-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=54",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=54"
       ],
       "confidence": "high",
       "finalPoseEs": "Desde la base paralela, abrir sólo el pie izquierdo 90° hacia la izquierda; piernas rectas y apoyo simétrico.",
@@ -189,9 +174,7 @@
       "name": "Orun Sogui",
       "alias": "Oreun-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=55",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=65",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=55"
       ],
       "confidence": "high",
       "finalPoseEs": "Desde la base paralela, abrir sólo el pie derecho 90° hacia la derecha; piernas rectas y apoyo simétrico.",
@@ -219,9 +202,7 @@
       "name": "Tuit Koa Sogui",
       "alias": "Dwi-kkoa-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=58",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=58"
       ],
       "confidence": "high",
       "finalPoseEs": "Pierna que cruza por detrás apoyada en metatarso; pierna delantera soporta el peso, ambas rodillas flexionadas.",
@@ -249,9 +230,7 @@
       "name": "Bom Sogui",
       "alias": "Beom-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=56",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=62",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=56"
       ],
       "confidence": "high",
       "finalPoseEs": "Tigre: base corta, piernas flexionadas, peso casi todo atrás y sólo metatarso delantero apoyado.",
@@ -273,9 +252,7 @@
       "name": "Chuchum Sogui",
       "alias": "Juchum-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=51",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=51"
       ],
       "confidence": "high",
       "finalPoseEs": "Jinete: pies paralelos, base amplia y rodillas flexionadas; tronco erguido y peso igual.",
@@ -297,10 +274,7 @@
       "name": "Ap Koa Sogui",
       "alias": "Ap-kkoa-seogi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=57",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=64",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html",
-        "https://www.stevenagetaekwondo.co.uk/downloads/kukkiwon-terminology.pdf#page=64"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=57"
       ],
       "confidence": "high",
       "finalPoseEs": "Pie derecho cruzado por delante y al otro lado del izquierdo, apoyado en metatarso con talón elevado; pie izquierdo plano detrás, rodillas flexionadas y cuerpo equilibrado.",
@@ -331,11 +305,7 @@
       "name": "Jakdari Sogui",
       "alias": "Hakdari-seogi",
       "referenceUrls": [
-        "https://www.masterkeyver.com/seogi.php",
-        "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=63",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_sogui.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=59"
       ],
       "confidence": "high",
       "finalPoseEs": "Equilibrio sobre la pierna izquierda flexionada y completamente apoyada. La rodilla derecha se eleva al frente; el borde interno del pie recogido queda junto al interior de la rodilla izquierda, con los dedos orientados hacia delante y abajo. Mantener la pelvis nivelada y el tronco erguido.",
@@ -358,15 +328,14 @@
       },
       "ambiguity": "",
       "shortDescriptionEs": "Rodilla elevada al frente y pie recogido junto al interior de la rodilla de apoyo.",
-      "verificationComment": "Representación ajustada a la referencia de competición aportada por el usuario y a la fotografía de Hakdari atribuida a Kukkiwon; no se atribuye el cambio a una fecha de reglamento no documentada."
+      "verificationComment": "Representación ajustada a la referencia de competición aportada por el usuario. No se atribuye el cambio a una fecha de reglamento sin documentar."
     },
     {
       "id": "ata-01",
       "name": "Momtong Bande Jirugui",
       "alias": "Momtong-bandae-jireugi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68"
       ],
       "confidence": "high",
       "finalPoseEs": "Puñetazo al plexo con la mano del mismo lado que el pie adelantado.",
@@ -399,8 +368,7 @@
       "name": "Momtong Baro Jirugui",
       "alias": "Momtong-baro-jireugi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=68"
       ],
       "confidence": "high",
       "finalPoseEs": "Puñetazo al plexo con la mano contraria al pie adelantado.",
@@ -428,8 +396,7 @@
       "name": "Olgul Bande Jirugui",
       "alias": "Eolgul-bandae-jireugi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=69"
       ],
       "confidence": "high",
       "finalPoseEs": "Puñetazo alto del mismo lado que el pie adelantado, a la altura de la base de la nariz.",
@@ -456,11 +423,7 @@
       "id": "ata-04",
       "name": "Momtong Dubong Jirugui",
       "alias": "Momtong-dubeon-jireugi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://www.gimnasiolee.com/taekwondo_html/pumse3_tkd.html",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=32"
-      ],
+      "referenceUrls": [],
       "confidence": "high",
       "finalPoseEs": "Dos puñetazos medios consecutivos. La imagen fija muestra el final del segundo, con el primero explicado por flechas numeradas.",
       "stance": "Ap-gubi izquierdo como ejemplo técnico.",
@@ -491,10 +454,7 @@
       "id": "ata-05",
       "name": "Sonnal An Chigui",
       "alias": "Sonnal-an-chigi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
-      ],
+      "referenceUrls": [],
       "confidence": "high",
       "finalPoseEs": "Canto de mano hacia dentro a altura del cuello, mano contraria al pie adelantado en la nomenclatura española del programa.",
       "stance": "Ap-gubi izquierdo como ejemplo técnico.",
@@ -514,16 +474,13 @@
         ],
         "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
       },
-      "ambiguity": "An indica dirección hacia dentro; la asociación con mano contraria al pie se adopta de la nomenclatura española de esta escuela, no es parte universal del nombre."
+      "ambiguity": "An indica dirección hacia dentro. Usar la mano contraria al pie adelantado es una convención de esta ficha."
     },
     {
       "id": "ata-06",
       "name": "Pioson Kut Seuo Chirugui",
       "alias": "Pyeonsonkkeut-sewo-jjireugi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
-      ],
+      "referenceUrls": [],
       "confidence": "high",
       "finalPoseEs": "Punta de dedos al plexo con la mano vertical y mano contraria horizontal debajo del codo, en la variante reforzada de poomsae.",
       "stance": "Ap-gubi izquierdo como ejemplo técnico.",
@@ -543,16 +500,14 @@
         ],
         "coordinateNote": "Coordenadas normalizadas 0–100 en ancho y alto, ajustadas a la ilustración final. Se dibujan como capa SVG separada; no cubren la superficie principal de manos o pies."
       },
-      "ambiguity": "El nombre no exige apoyo; se muestra la variante Geodeureo-sewo-jjireugi usada en Taegeuk Sa Jang, documentada por Kukkiwon."
+      "ambiguity": "El nombre no exige apoyo. Se muestra la variante Geodeureo-sewo-jjireugi de Taegeuk Sa Jang."
     },
     {
       "id": "ata-07",
       "name": "Dung Chumok Ap Chigui",
       "alias": "Deung-jumeok-ap-chigi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=73"
       ],
       "confidence": "high",
       "finalPoseEs": "Dorso del puño al frente a la altura de la base de la nariz, manteniendo el codo flexionado aproximadamente 100°.",
@@ -580,10 +535,7 @@
       "name": "Palkup Dollyo Chigui",
       "alias": "Palkkup-dollyeo-chigi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=25",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://image.aausports.org/dnn/tw/2025/SportPoomsae/25AAUTKD-RulesRegulations.pdf#page=10"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=75"
       ],
       "confidence": "medium",
       "finalPoseEs": "Con el pie izquierdo adelantado, golpe circular del codo izquierdo hacia delante. Antebrazo plegado ante el pecho, puño izquierdo palma abajo y muñeca recta; puño derecho recogido en la cintura.",
@@ -610,11 +562,7 @@
       "id": "ata-09",
       "name": "Me Chumok Neryo Yop Chigui",
       "alias": "Me-jumeok-naeryeo-yeop-chigi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://www.gimnasiolee.com/taekwondo_html/pumse5_tkd.html",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26"
-      ],
+      "referenceUrls": [],
       "confidence": "medium",
       "finalPoseEs": "Martillo descendente hacia el lateral, al nivel alto propio del Taegeuk Oh Jang.",
       "stance": "Wen-seogi, como ejemplo de Taegeuk Oh Jang.",
@@ -641,9 +589,7 @@
       "name": "Du Checho Jirugui",
       "alias": "Du-jeocheo-jireugi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=71"
       ],
       "confidence": "high",
       "finalPoseEs": "Dos puños simultáneos hacia las costillas flotantes, palmas arriba y codos todavía flexionados.",
@@ -676,9 +622,7 @@
       "name": "Dung Chumok Bakat Chigui",
       "alias": "Deung-jumeok-bakkat-chigi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=74"
       ],
       "confidence": "high",
       "finalPoseEs": "Dorso del puño en arco hacia fuera a altura de la sien; el otro puño se recoge.",
@@ -706,9 +650,7 @@
       "name": "Yop Jirugui",
       "alias": "Yeop-jireugi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=36",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=70"
       ],
       "confidence": "high",
       "finalPoseEs": "Puñetazo recto al lateral desde jinete; mirada en la dirección del golpe y otro puño recogido.",
@@ -735,11 +677,7 @@
       "id": "ata-13",
       "name": "Sonnal Mok Chigui",
       "alias": "Sonnal-mok-chigi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://www.club-harondo.com/Programas_examen/CINTURON%20ROJO.pdf",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=23"
-      ],
+      "referenceUrls": [],
       "confidence": "medium",
       "finalPoseEs": "Canto de mano al cuello con mano del mismo lado del pie delantero, según la distinción española del programa.",
       "stance": "Ap-gubi izquierdo como ejemplo técnico.",
@@ -765,10 +703,7 @@
       "id": "ata-14",
       "name": "Sonnal Bakat Chigui",
       "alias": "Sonnal-bakkat-chigi",
-      "referenceUrls": [
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24"
-      ],
+      "referenceUrls": [],
       "confidence": "high",
       "finalPoseEs": "Canto de mano hacia fuera al nivel del cuello, palma abajo y brazo sin bloquear el codo.",
       "stance": "Dwit-gubi como ejemplo estable.",
@@ -795,9 +730,7 @@
       "name": "Palkup Yop Chigui",
       "alias": "Palkkup-yeop-chigi",
       "referenceUrls": [
-        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76",
-        "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28",
-        "https://www.gimnasiolee.com/taekwondo_html/tecnicas_gongkiok.html"
+        "https://www.worldtaekwondo.org/wp-content/uploads/2016/10/WTF-Poomsae-Competition-Rules-Interpretation-March-19-2014.pdf#page=76"
       ],
       "confidence": "high",
       "finalPoseEs": "Codo lateral desde jinete, puño plegado al pecho y palma contraria reforzándolo.",

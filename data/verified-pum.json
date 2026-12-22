@@ -4,8 +4,6 @@
     "name": "Kibon Chumbi",
     "alias": "Gibon-junbi",
     "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=35"
     ],
     "confidence": "high",
@@ -30,18 +28,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-02",
     "name": "Chebipum Mok Chigui",
     "alias": "Jebipum-sonnal-an-chigi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=26",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=276",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Bloqueo abierto sobre la frente y golpe de canto contrario al cuello, simultáneos.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -64,24 +57,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      276,
-      277
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-03",
     "name": "Momtong Piochok Palkup Chigui",
     "alias": "Momtong-pyojeok-palgup-chigi",
-    "referenceUrls": [
-      "https://go.snapkick.app/techniques/palgup-pyojeok-chigi",
-      "https://go.snapkick.app/assets/techniques/palgup-pyojeok-chigi.mp4",
-      "https://www.masterkeyver.com/chigi.php",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=268",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "El codo izquierdo golpea la palma derecha a altura media. El puño izquierdo se dirige hacia el codo derecho y los antebrazos quedan casi paralelos, uno por delante del otro.",
     "stance": "Ap Kubi derecho: pie derecho delante con rodilla flexionada; pie izquierdo detrás completamente apoyado.",
@@ -107,23 +89,15 @@
       ]
     },
     "ambiguity": "La ficha muestra la ejecución con el codo izquierdo y el pie derecho adelantado; también puede practicarse al lado contrario.",
-    "visualReferencePages": [
-      268,
-      269
-    ],
     "illustrationStatus": "Illustration visually reviewed for 1.2.2 against the explicit user correction: fist toward opposite elbow, forearms almost parallel, connected anatomy and elbow-to-palm contact. Independent second review completed.",
     "shortDescriptionEs": "Antebrazos casi paralelos: codo a la palma y puño hacia el codo contrario.",
-    "verificationComment": "La instrucción anterior de llevar el puño al pecho se retiró tras la corrección explícita del usuario. La imagen definitiva dirige el puño del brazo activo hacia el codo contrario y mantiene los antebrazos casi paralelos en planos próximos. Se tomó la ejecución izquierda de las referencias originales de Snapkick para evitar mezclar lados. No se afirma certificación técnica de instructor."
+    "verificationComment": "La instrucción anterior de llevar el puño al pecho se retiró tras la corrección explícita del usuario. La imagen definitiva dirige el puño del brazo activo hacia el codo contrario y mantiene los antebrazos casi paralelos en planos próximos. Se ilustra la ejecución con el codo izquierdo. No se afirma certificación técnica de instructor."
   },
   {
     "id": "pum-04",
     "name": "Bituro Jansonnal Olgul Bakat Maki",
     "alias": "Sonnal-eolgul-biteureo-makgi",
-    "referenceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=143",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=45"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Defensa alta exterior con la mano contraria a la pierna adelantada; torsión moderada.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -146,10 +120,6 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      143,
-      144
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
@@ -157,9 +127,7 @@
     "name": "Bo Chumok Chumbi",
     "alias": "Bojumeok-junbi",
     "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=38",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30"
     ],
     "confidence": "high",
     "finalPoseEs": "Preparación con mano izquierda envolviendo el puño derecho, delante de la boca.",
@@ -179,19 +147,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-06",
     "name": "Gawi Maki",
     "alias": "Gawi-makgi",
-    "referenceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=183",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=47",
-      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1354&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord="
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Tijera: defensa baja del lado adelantado y defensa media interior con el brazo contrario.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -214,21 +176,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      183,
-      184
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-07",
     "name": "Dangkio Ollyo Murup Chigui",
     "alias": "Dangyeo-ollyeo-mureup-chigi",
-    "referenceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=334",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=28"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "Rodilla elevada con la pierna plegada, mientras ambas manos completan la tracción descendente.",
     "stance": "Apoyo sobre pierna izquierda; rodilla derecha elevada.",
@@ -254,19 +208,14 @@
         }
       ]
     },
-    "ambiguity": "La imagen congela el instante de rodillazo y tracción; no ilustra el apoyo posterior en Tuit Koa. El nivel exacto de las manos varía entre representaciones docentes. Comprobar contra la ejecución de la escuela.",
-    "visualReferencePages": [],
+    "ambiguity": "La imagen muestra el rodillazo y la tracción antes del apoyo en Tuit Koa. La altura de las manos puede variar.",
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-08",
     "name": "Piochok Chagui",
     "alias": "Pyojeok-chagi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=19",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=336"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "Patada interior alcanza la palma contraria, que permanece como diana.",
     "stance": "Apoyo sobre pierna izquierda; pierna derecha elevada hacia la palma izquierda.",
@@ -289,18 +238,13 @@
       ]
     },
     "ambiguity": "Se muestra contacto de la patada, no la posterior caída en Chuchum. La altura es ilustrativa, sin forzar hiperflexibilidad.",
-    "visualReferencePages": [],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-09",
     "name": "Oe Santul Maki",
     "alias": "Oe-santeul-makgi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=51",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=178"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "Ap Kubi diagonal derecho: rodilla derecha flexionada y pie izquierdo retrasado. Brazo derecho abierto lateralmente con codo flexionado y antebrazo alto; brazo izquierdo en bloqueo bajo al lado del muslo izquierdo. Mirada hacia el bloqueo bajo; pelvis y tronco conservan la diagonal natural de la base.",
     "stance": "Ap Kubi diagonal derecho, con mirada hacia el bloqueo bajo del lado izquierdo",
@@ -322,11 +266,7 @@
         }
       ]
     },
-    "ambiguity": "Se representa la variante de base diagonal documentada fotográficamente en Técnica y Pumse (2003), con flexión derecha y brazo bajo al lado izquierdo. Algunas descripciones pedagógicas presentan el bloqueo bajo junto al muslo adelantado; la base debe enseñarse junto al contexto concreto del poomsae.",
-    "visualReferencePages": [
-      178,
-      179
-    ],
+    "ambiguity": "En esta variante de base diagonal se flexiona la pierna derecha y se baja el brazo izquierdo. En otras variantes, el bloqueo bajo queda junto al muslo adelantado. La base depende del poomsae.",
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
@@ -334,10 +274,7 @@
     "name": "Dangkio Tok Jirugui",
     "alias": "Dangyeo-teok-jireugi",
     "referenceUrls": [
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=246",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37"
     ],
     "confidence": "high",
     "finalPoseEs": "Puño derecho asciende al mentón; la mano izquierda tira y queda junto al hombro contrario.",
@@ -365,12 +302,6 @@
       ]
     },
     "ambiguity": "Ap Kubi corresponde a Taegeuk 8. En Taebaek se ejecuta conservando Tuit Kubi; no afirmar que Ap Kubi sea la única posición.",
-    "visualReferencePages": [
-      246,
-      247,
-      340,
-      372
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
@@ -378,9 +309,6 @@
     "name": "Tong Milgui Chumbi",
     "alias": "Tongmilgi-junbi",
     "referenceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=50",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=40",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=36"
     ],
     "confidence": "high",
@@ -405,20 +333,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      50
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-12",
     "name": "Akumson Kalchebi",
     "alias": "Ageumson-ap-chigi / Kaljaebi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=69",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=352"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Mano en arco proyectada a altura de cuello; mano contraria recogida.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -441,20 +362,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      352
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-13",
     "name": "Murup Koki",
     "alias": "Mureup-kkeokgi / Nulleo-kkeokgi",
-    "referenceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=354",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=44"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "Acción de palanca baja: mano delantera en arco y otra palma recogida hacia arriba bajo el codo.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -477,21 +391,13 @@
       ]
     },
     "ambiguity": "La ficha debe enseñar la silueta individual de Koryo. La aplicación real depende de agarre y distancia; no dibujar un codo apoyado en la mano como si fuera un bloqueo reforzado.",
-    "visualReferencePages": [
-      353,
-      354
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-14",
     "name": "Piochok Jirugui",
     "alias": "Pyojeok-jireugi",
-    "referenceUrls": [
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=242",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=35"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Puño alcanza la palma contraria a altura media, hacia un lateral.",
     "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
@@ -514,22 +420,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      242,
-      243,
-      355
-    ],
     "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
   },
   {
     "id": "pum-15",
     "name": "Chagun Dol Chogui",
     "alias": "Jageun-doljjeogwi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=166",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
+    "referenceUrls": [],
     "confidence": "medium-high",
     "finalPoseEs": "Bisagra pequeña: dos puños en un costado, superior vertical e inferior con palma arriba.",
     "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
@@ -551,22 +448,14 @@
         }
       ]
     },
-    "ambiguity": "Kukkiwon distingue el dorso del puño superior hacia delante en la bisagra pequeña y hacia arriba en la grande. La lámina de Gimnasio Lee muestra otra orientación; se prioriza Kukkiwon y la fotografía de Ángel/Yolanda. No traducir Doljjeogwi como piedra.",
-    "visualReferencePages": [
-      166,
-      167
-    ],
+    "ambiguity": "El dorso del puño superior mira hacia delante en la bisagra pequeña y hacia arriba en la grande. Doljjeogwi significa bisagra.",
     "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
   },
   {
     "id": "pum-16",
     "name": "Dangkio Are Pionson Kut Checho Chirugui",
     "alias": "Dangyeo-arae-pyeonsonkkeut-jeocheo-jjireugi",
-    "referenceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=355",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=37"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Dedos de la mano derecha dirigidos abajo al frente, palma arriba; mano contraria en tracción.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -589,10 +478,6 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      355,
-      357
-    ],
     "illustrationStatus": "pose specification verified; generated illustration not yet reviewed"
   },
   {
@@ -600,13 +485,8 @@
     "name": "Me Chumok Are Piochok Chigui",
     "alias": "Mejumeok-arae-pyojeok-chigi",
     "referenceUrls": [
-      "https://go.snapkick.app/techniques/mejumeok-pyojeok-chigi",
-      "https://www.taekwondo.dk/files/Dokumenter/Statisk/Pensum/Over_Sort/P1.doc",
       "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=30",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=358",
-      "https://www.koreataekwondo.co.kr/ebook/2025/p_2025.pdf",
-      "https://www.ibiblio.org/cws/ctc/instructional.shtml"
+      "https://www.koreataekwondo.co.kr/ebook/2025/p_2025.pdf"
     ],
     "confidence": "medium-high",
     "finalPoseEs": "El canto del meñique del puño izquierdo golpea la base de la palma derecha, con ambas manos ante el bajo abdomen.",
@@ -633,20 +513,15 @@
       ]
     },
     "ambiguity": "La imagen muestra el contacto final; las dos flechas representan los arcos descendentes. El blanco es la base de la palma y la superficie que golpea es el canto del meñique.",
-    "visualReferencePages": [],
     "illustrationStatus": "Illustration visually reviewed for 1.2.1, including independent second review of ulnar-edge contact, free front knuckles and natural wrists.",
-    "verificationComment": "Revisada a partir de la demostración original de Eva Sandersen (Snapkick, Koryo26) y la fotografía frontal de Koryo26 en el documento oficial DTaF. La fotografía DTaF es de baja resolución; no se atribuye un ángulo de giro numérico exacto. El dorso frontal describe la presentación del puño en esta imagen, no una conversión a Dung Chumok.",
+    "verificationComment": "No se atribuye un ángulo de giro numérico exacto. El dorso frontal describe la presentación del puño en esta imagen, sin convertirlo en Dung Chumok.",
     "shortDescriptionEs": "Canto del meñique del puño izquierdo contra la base de la palma derecha."
   },
   {
     "id": "pum-18",
     "name": "Batagson Tok Chigui",
     "alias": "Batangson-teok-chigi",
-    "referenceUrls": [
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=24",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=361"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Base de la palma proyectada al mentón, con dedos recogidos hacia atrás y mano contraria en cintura.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -669,7 +544,6 @@
       ]
     },
     "ambiguity": "No confundir con Chebipum Tok Chigui, que añade un bloqueo alto simultáneo. Aquí el brazo contrario se recoge.",
-    "visualReferencePages": [],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
@@ -677,12 +551,7 @@
     "name": "Kumgang Maki",
     "alias": "Geumgang-makgi",
     "referenceUrls": [
-      "https://www.masterkeyver.com/seogi.php",
-      "https://www.masterkeyver.com/resources/Kukkiwon/S-Hakdariseogi.png?timestamp=1484297276692",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=363"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=37"
     ],
     "confidence": "medium-high",
     "finalPoseEs": "En Jakdari sobre la pierna izquierda flexionada, elevar la rodilla derecha al frente y recoger el pie junto al interior de la rodilla de apoyo. El antebrazo izquierdo protege sobre la frente y el derecho bloquea abajo al lateral.",
@@ -713,7 +582,6 @@
       ]
     },
     "ambiguity": "Se elige la versión del poomsae Keumgang en Hakdari. El nombre genérico también admite otras bases; no afirmar que siempre exige apoyo sobre una pierna.",
-    "visualReferencePages": [],
     "illustrationStatus": "Revisada para 1.2.0: nueva base de Jakdari contrastada con fotografía; brazos conservados y flechas ajustadas.",
     "shortDescriptionEs": "En Jakdari con la rodilla elevada al frente, un antebrazo protege arriba y el otro bloquea abajo."
   },
@@ -721,11 +589,7 @@
     "id": "pum-20",
     "name": "Kun Dol Chogui",
     "alias": "Keun-doljjeogwi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=66",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=168",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Bisagra grande: puño superior horizontal ante el torso y otro recogido en el mismo costado.",
     "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
@@ -748,21 +612,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      168,
-      169
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-21",
     "name": "Santul Maki",
     "alias": "Santeul-makgi",
-    "referenceUrls": [
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=52",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=172",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html"
-    ],
+    "referenceUrls": [],
     "confidence": "high",
     "finalPoseEs": "Dos brazos en U a ambos lados de la cabeza, con codos a altura de hombros. Se distinguen las rotaciones: palma derecha hacia atrás y palma izquierda hacia delante en este ejemplo con mirada a la derecha.",
     "stance": "Chuchum Sogui: pies paralelos separados, ambas rodillas flexionadas, peso centrado.",
@@ -785,22 +641,13 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      172,
-      173
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   },
   {
     "id": "pum-22",
     "name": "Kolcho Maki",
     "alias": "Kolcho Maki (denominación española del programa)",
-    "referenceUrls": [
-      "https://www.kiap.es/webkiap/taekwondo/documentos/nomenclatura_detallada.pdf#page=18",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=371",
-      "https://www.gimnasiolee.com/taekwondo_html/tecnicas_pum.html",
-      "https://www.youtube.com/watch?v=Q4dYdFRbE4U"
-    ],
+    "referenceUrls": [],
     "confidence": "medium",
     "finalPoseEs": "Instante representativo de desvío circular con mano abierta antes de la tracción y el contraataque.",
     "stance": "Ap Kubi, pie izquierdo adelantado, rodilla delantera flexionada y pie posterior completamente apoyado.",
@@ -818,11 +665,7 @@
         }
       ]
     },
-    "ambiguity": "Es una transición fluida y no tiene una parada de impacto final. Se conserva Kolcho del PDF sin atribuir una equivalencia moderna inequívoca. La ilustración debe rotularse como instante representativo, con enlace a referencia; confirmar detalle de mano con la escuela.",
-    "visualReferencePages": [
-      371,
-      372
-    ],
+    "ambiguity": "Es una transición fluida y carece de parada de impacto final. Se conserva Kolcho del PDF sin atribuir una equivalencia moderna inequívoca.",
     "illustrationStatus": "Ilustración revisada como instante de técnica fluida; anatomía, apoyos y manos inspeccionados; flecha ajustada."
   },
   {
@@ -830,10 +673,7 @@
     "name": "An Palmok Kumgang Momtong Maki",
     "alias": "Anpalmok-geumgang-momtong-makgi",
     "referenceUrls": [
-      "https://www.kukkiwon.or.kr/eng/board/read?boardManagementNo=55&boardNo=1358&menuLevel=3&menuNo=72&page=1&searchCategory=&searchType=&searchWord=",
-      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28",
-      "https://wientaekwondo.com/wp-content/uploads/2022/07/Technical_Terminology_ENG.pdf#page=49",
-      "https://www.angelyyolanda.com/images/TRABAJOS/TECNICA%20Y%20PUMSE%202003.pdf#page=372"
+      "https://www.fataekwondo.org/fataekwondoo.org/wp-content/uploads/2026/02/REGLAMENTO-POOMSAE.pdf#page=28"
     ],
     "confidence": "high",
     "finalPoseEs": "Bloqueo alto con brazo posterior y bloqueo exterior medio de antebrazo interior con brazo adelantado.",
@@ -857,9 +697,6 @@
       ]
     },
     "ambiguity": null,
-    "visualReferencePages": [
-      372
-    ],
     "illustrationStatus": "Ilustración revisada: anatomía, apoyos y manos inspeccionados; flechas ajustadas."
   }
 ]

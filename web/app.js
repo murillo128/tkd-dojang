@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.4.5';
+  const APP_VERSION = '1.4.6';
   const TEACHERS = [
     {id:'bear', title:'Maestro', short:'Gomi'},
     {id:'cat', title:'Maestra', short:'Nabi'}
@@ -33,6 +33,7 @@
     ataques:'M4 13h8l3-4 6 1-3 5-5 1-5 5M8 3l2 3M17 2l-1 3M22 4l-2 2M4 17l-2 3',
     pum:'M13 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0M11 8l2 6M11 9 5 7M11 9l6-3M13 14l-6 7M13 14l7 3M17 17l3 4',
     trophy:'M8 3h8v8a4 4 0 0 1-8 0V3M8 5H3v4a4 4 0 0 0 5 4M16 5h5v4a4 4 0 0 1-5 4M12 15v6M7 21h10',
+    lock:'M6 10h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1M8 10V7a4 4 0 0 1 8 0v3M12 14v3',
     copy:'M9 8h11v13H9V8M15 8V3H4v13h5'
   };
   function icon(name, cls = '') { return '<svg class="icon '+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(paths[name] || paths.spark)+'"/></svg>'; }
@@ -54,6 +55,7 @@
   let timer = null, revealTimer = null, deadline = 0;
   let manualPause = false, backgroundPause = false;
   let modalKind = null, lastModalFocus = null, detailId = null, sourceReturnId = null;
+  let privacyReturn = null;
   let catalogFilter = 'all', searchQuery = '', homeListOffset = 0;
   let completed = null, toastTimer = null;
   let debugReview = null;
@@ -211,6 +213,7 @@
         <header class="teacher-top">
           ${teacher?'<button class="icon-btn" data-action="cancel-teacher" aria-label="Volver a Ajustes">'+icon('back')+'</button>':''}
           <div class="brand"><img src="brand.svg" alt=""><span>DOJANG</span></div>
+          ${teacher ? '' : '<button class="icon-btn privacy-shortcut" data-action="privacy" aria-label="Política de privacidad">'+icon('lock')+'</button>'}
         </header>
         <h1 id="teacher-title">¿Quién será<br><em>tu maestro?</em></h1>
         <section class="teacher-choices" role="group" aria-labelledby="teacher-title">
@@ -430,16 +433,60 @@
     modalRoot.querySelector('[data-action="close-modal"]').focus();
   }
   function closeModal() {
+    privacyReturn=null;
     modalRoot.innerHTML='';modalKind=null;app.removeAttribute('aria-hidden');app.inert=false;
     if(lastModalFocus&&lastModalFocus.isConnected)lastModalFocus.focus();
     if(screen==='practice')armTimer();
   }
+  function privacyButton() {
+    return '<button class="privacy-link" data-action="privacy">' + icon('lock') +
+      '<span>Política de privacidad</span>' + icon('chevron') + '</button>';
+  }
+  function showPrivacy() {
+    const parent = modalKind;
+    const scrollTop = modalRoot.querySelector('.modal-body')?.scrollTop || 0;
+    privacyReturn = parent ? {parent, scrollTop} : null;
+    openModal('privacy', 'Política de privacidad', `
+      <article class="privacy-policy">
+        <div class="eyebrow">Dojang</div>
+        <p class="policy-date">Actualizada el 22 de diciembre de 2026</p>
+        <p>Dojang funciona sin conexión y sin cuenta. La aplicación no envía datos personales, identificadores del dispositivo ni información de uso al desarrollador o a terceros. No incluye publicidad ni servicios de análisis.</p>
+        <h3>Qué se guarda en tu dispositivo</h3>
+        <p>Para que puedas retomar el estudio, Dojang guarda el maestro, el grado, los grupos elegidos, el temporizador, las flechas, tus valoraciones y la sesión en curso. El modo de revisión guarda por separado para cada maestro tus notas, borradores, fechas y la última ficha que revisaste.</p>
+        <p>Estos datos se guardan en el almacenamiento privado de la aplicación. Dojang no solicita permisos de Android ni sincroniza tu progreso con servidores.</p>
+        <h3>Revisiones y portapapeles</h3>
+        <p>Al completar una revisión o pulsar «Copiar JSON», Dojang intenta copiar al portapapeles del sistema un informe con el identificador de la revisión, el maestro, las técnicas, las fechas, las valoraciones y tus comentarios. Dojang no lee el portapapeles.</p>
+        <p>Evita escribir datos personales en las notas. Si pegas el informe en otra aplicación, esa aplicación podrá acceder a su contenido.</p>
+        <h3>Conservación y borrado</h3>
+        <p>Los datos permanecen en el dispositivo hasta que los sustituyas o los borres. En Ajustes, «Borrar el progreso de estudio» elimina las valoraciones de práctica y la sesión guardada. Conserva los ajustes y las revisiones.</p>
+        <p>Para eliminar también tus preferencias y notas, borra los datos de Dojang desde los ajustes de aplicaciones de Android o desinstala la aplicación. Las copias del portapapeles y los informes que hayas compartido se gestionan por separado.</p>
+        <h3>Enlaces y contacto</h3>
+        <p>Si decides abrir una referencia federativa o el enlace de contacto, se abrirá el navegador. El sitio visitado podrá recibir tu dirección IP y datos del navegador según su propia política de privacidad. Dojang no adjunta tu progreso ni tus notas.</p>
+        <p>Para consultas sobre privacidad, contacta con Sergio García Murillo, desarrollador de Dojang, en <a href="https://github.com/murillo128/tkd-dojang/issues" rel="noopener noreferrer">GitHub Issues de Dojang</a>. Las consultas son públicas. No incluyas datos personales ni informes de revisión.</p>
+      </article>`);
+    if (parent) {
+      const label = parent === 'settings' ? 'Volver a Ajustes' : 'Volver a la información';
+      modalRoot.querySelector('.modal-head').insertAdjacentHTML('afterbegin',
+        '<button class="icon-btn" data-action="privacy-back" aria-label="' + label + '">' + icon('back') + '</button>');
+      modalRoot.querySelector('[data-action="privacy-back"]').focus();
+    }
+  }
+  function backFromPrivacy() {
+    if (!privacyReturn) return closeModal();
+    const {parent, scrollTop} = privacyReturn;
+    privacyReturn = null;
+    if (parent === 'settings') openSettings();
+    else showAbout();
+    modalRoot.querySelector('[data-action="privacy"]').focus({preventScroll:true});
+    modalRoot.querySelector('.modal-body').scrollTop = scrollTop;
+  }
   function openSettings() {
-    openModal('settings','A tu ritmo',teacherSetting()+delayControls('settings')+(debugReview?debugReview.settingsHtml():'')+'<div class="setting"><label>Tu progreso</label><p>Se guarda en este dispositivo, sin cuentas ni conexión. «Repasar» marca una ficha como pendiente; «La sé» la quita de pendientes.</p><button class="danger-btn" data-action="confirm-reset">Borrar el progreso de estudio</button></div><p class="saved-note">El tiempo se guarda automáticamente. El valor inicial es de 5 segundos.</p>');
+    openModal('settings','A tu ritmo',teacherSetting()+delayControls('settings')+
+      (debugReview?debugReview.settingsHtml():'')+privacyButton()+'<div class="setting"><label>Tu progreso</label><p>Se guarda en este dispositivo, sin cuentas ni conexión. «Repasar» marca una ficha como pendiente; «La sé» la quita de pendientes.</p><button class="danger-btn" data-action="confirm-reset">Borrar el progreso de estudio</button></div><p class="saved-note">El tiempo se guarda automáticamente. El valor inicial es de 5 segundos.</p>');
     showPortraits(modalRoot);
   }
   function showAbout() {
-    openModal('about','Sobre este programa','<div class="eyebrow">Dojang · versión '+APP_VERSION+'</div><h3>Tu documento, organizado para estudiar</h3><p>74 técnicas de las cinco páginas de tu PDF: 13 posiciones, 23 defensas, 15 ataques y 23 movimientos PUM. Se incluyen de forma acumulada los grados primero, segundo y tercero. Las grafías conservan el nombre del documento.</p><p>Estas páginas no contienen un apartado independiente de patadas ni secuencias completas de pumsae. Por ejemplo, Piochok Chagui permanece dentro de PUM.</p><h3>Sobre las ilustraciones</h3><p>El PDF original contiene las listas, pero no dibujos. El Maestro Gomi y la Maestra Nabi muestran las 74 técnicas. Puedes cambiar de maestro en Ajustes sin perder tu progreso. Cada maestro tiene su propia revisión en el modo depuración. Las imágenes representan la posición final y las flechas señalan recorridos y giros. Puedes ocultarlas y ampliar la postura para observar manos y pies.</p><p>En ataques y defensas se muestra una postura de apoyo de ejemplo. Las variantes y las referencias se explican en cada ficha. Son ilustraciones de estudio generadas con IA y revisadas visualmente, no láminas oficiales ni una evaluación técnica de tu maestro.</p><h3>Cómo practicar</h3><p>Elige uno o varios grupos. Cada sesión baraja todas las técnicas elegidas sin repetirlas. El nombre aparece abajo y la imagen se revela al tocar la pantalla o al terminar la cuenta. Marca «La sé» o «Repasar» para avanzar. Al salir, la sesión queda guardada.</p><h3>Indicaciones que aparecen en tu PDF</h3>'+DATA.examNotes.map(n=>'<p><strong>'+escape(n.categories.map(c=>byCategory[c].name).join(', '))+'.</strong> '+escape(n.text)+'</p>').join('')+'<h3>Documento aportado</h3>'+[1,2,3,4,5].map(n=>'<button class="source-link" data-action="source" data-page="'+n+'">'+icon('book')+'Página '+(n+9)+' del documento (hoja '+n+' del PDF)</button>').join('')+'<p class="saved-note">Aplicación privada de estudio. Sin registro, publicidad ni conexión a Internet.</p>');
+    openModal('about','Sobre este programa','<div class="eyebrow">Dojang · versión '+APP_VERSION+'</div><h3>Tu documento, organizado para estudiar</h3><p>74 técnicas de las cinco páginas de tu PDF: 13 posiciones, 23 defensas, 15 ataques y 23 movimientos PUM. Se incluyen de forma acumulada los grados primero, segundo y tercero. Las grafías conservan el nombre del documento.</p><p>Estas páginas no contienen un apartado independiente de patadas ni secuencias completas de pumsae. Por ejemplo, Piochok Chagui permanece dentro de PUM.</p><h3>Sobre las ilustraciones</h3><p>El PDF original contiene las listas, pero no dibujos. El Maestro Gomi y la Maestra Nabi muestran las 74 técnicas. Puedes cambiar de maestro en Ajustes sin perder tu progreso. Cada maestro tiene su propia revisión en el modo depuración. Las imágenes representan la posición final y las flechas señalan recorridos y giros. Puedes ocultarlas y ampliar la postura para observar manos y pies.</p><p>En ataques y defensas se muestra una postura de apoyo de ejemplo. Las fichas incluyen indicaciones de ejecución y, cuando están disponibles, referencias de federaciones de taekwondo. Son ilustraciones de estudio generadas con IA y revisadas visualmente, no láminas oficiales ni una evaluación técnica de tu maestro.</p><h3>Cómo practicar</h3><p>Elige uno o varios grupos. Cada sesión baraja todas las técnicas elegidas sin repetirlas. El nombre aparece abajo y la imagen se revela al tocar la pantalla o al terminar la cuenta. Marca «La sé» o «Repasar» para avanzar. Al salir, la sesión queda guardada.</p><h3>Indicaciones que aparecen en tu PDF</h3>'+DATA.examNotes.map(n=>'<p><strong>'+escape(n.categories.map(c=>byCategory[c].name).join(', '))+'.</strong> '+escape(n.text)+'</p>').join('')+'<h3>Documento aportado</h3>'+[1,2,3,4,5].map(n=>'<button class="source-link" data-action="source" data-page="'+n+'">'+icon('book')+'Página '+(n+9)+' del documento (hoja '+n+' del PDF)</button>').join('')+'<p class="saved-note">Puedes estudiar sin registro, sin publicidad y sin conexión.</p>'+privacyButton());
   }
   function showDetail(id) {
     const t=byId[id];if(!t)return;detailId=id;const d=details(t);
@@ -476,6 +523,8 @@
       case 'catalog':catalogFilter='all';searchQuery='';renderCatalog();break;
       case 'catalog-filter':catalogFilter=el.dataset.filter;document.querySelectorAll('[data-action="catalog-filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===catalogFilter)));renderCatalogRows();break;
       case 'settings':openSettings();break;
+      case 'privacy':showPrivacy();break;
+      case 'privacy-back':backFromPrivacy();break;
       case 'delay':setDelay(Number(el.dataset.delay));break;
       case 'about':showAbout();break;
       case 'detail':showDetail(el.dataset.id);break;
@@ -513,6 +562,7 @@
   window.addEventListener('tkd:pause',suspend);window.addEventListener('tkd:resume',resume);
   window.addEventListener('pagehide',()=>{debugReview?.suspend();stopTimer(true);saveSession();});
   window.TKDNativeBack=function(){
+    if(modalKind==='privacy'){backFromPrivacy();return true;}
     if(screen==='teacher'){if(!teacher)return false;finishTeacherChoice(false);return true;}
     if(modalKind){if(modalKind==='source'&&sourceReturnId){showDetail(sourceReturnId);sourceReturnId=null;}else closeModal();return true;}
     if(debugReview?.handleBack())return true;
