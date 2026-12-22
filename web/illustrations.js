@@ -10,8 +10,8 @@
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Match the backdrop to the full frame without cropping or stretching the pose.
-  // Compute a low-resolution SVG alpha mask. The WebP keeps its original resolution,
-  // and the motion paths stay outside the mask in the very same SVG coordinates.
+  // Compute a low-resolution alpha mask. Keep the original WebP and the
+  // vector arrows separate so a failed mask cannot hide the technique.
   const masks = new Map();
   function figureMask(image) {
     const w = 512, h = 768, n = w * h;
@@ -108,68 +108,54 @@
     }
   }
 
-  // Local blob URLs keep generated masks inside the WebView, offline. Reuse
-  // recent masks for zoom, details and going back in the review.
-  async function makeUrl(src) {
-    const source = new Image();
-    source.src = src;
-    await source.decode();
-    const canvas = figureMask(source);
-    const blob = await new Promise((resolve,reject) => {
-      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Mask unavailable')), 'image/png');
-    });
-    return URL.createObjectURL(blob);
-  }
-
-  function maskUrl(src) {
+  // Keep only small masks, never full-size canvases from previous cards.
+  // Three entries cover the current pose, the previous pose and a preload.
+  function maskFor(image) {
+    const src = image.getAttribute('src');
     if (masks.has(src)) return masks.get(src);
-    if (masks.size >= 12) {
-      const oldest = masks.keys().next().value;
-      masks.get(oldest).then(url => URL.revokeObjectURL(url), () => {});
-      masks.delete(oldest);
-    }
-    const pending = makeUrl(src);
-    masks.set(src,pending);
-    pending.catch(() => { if (masks.get(src) === pending) masks.delete(src); });
-    return pending;
+    const mask = figureMask(image);
+    if (masks.size >= 3) masks.delete(masks.keys().next().value);
+    masks.set(src, mask);
+    return mask;
   }
 
-  // Prepare during the question to avoid a visible delay when revealing the answer.
   function preload(t, teacherId) {
     const d = getDetails(t,teacherId);
-    if (d) maskUrl(d.image);
+    if (!d || masks.has(d.image)) return;
+    const image = new Image();
+    image.src = d.image;
+    if (image.decode) image.decode().then(() => maskFor(image)).catch(() => {});
   }
 
-  async function prepareFigure(id,src) {
-    // All four screens insert the SVG in the same turn that calls render().
+  async function prepareFigure(id) {
+    // All four screens insert the frame in the same turn that calls render().
     await Promise.resolve();
     const svg = document.getElementById(id);
     if (!svg) return;
+    const frame = svg.parentElement;
+    const image = frame.querySelector('.pose-original');
     try {
-      const url = await maskUrl(src);
-      if (!svg.isConnected) return;
-      const image = svg.querySelector(':scope > image');
-      const mask = document.createElementNS(svg.namespaceURI, 'mask');
-      mask.id = id + '-mask';
-      mask.style.maskType = 'alpha';
-      mask.setAttribute('maskUnits', 'userSpaceOnUse');
-      mask.setAttribute('x', '0');
-      mask.setAttribute('y', '0');
-      mask.setAttribute('width', '100');
-      mask.setAttribute('height', '150');
-      const layer = document.createElementNS(svg.namespaceURI,'image');
-      layer.setAttribute('width','100');
-      layer.setAttribute('height','150');
-      mask.appendChild(layer);
-      svg.querySelector('defs').appendChild(mask);
-      layer.onload = () => {
-        image.setAttribute('mask', 'url(#' + mask.id + ')');
-        svg.dataset.ready = 'true';
-      };
-      layer.onerror = () => { svg.dataset.ready = 'original'; };
-      layer.setAttribute('href',url);
+      // The HTML image paints independently, even if decode or mask processing
+      // stalls. Only attach the finished white-background layer, below the SVG.
+      await image.decode();
+      if (!frame.isConnected) return;
+      const mask = maskFor(image);
+      const canvas = document.createElement('canvas');
+      canvas.className = 'pose-composite';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(mask, 0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      frame.insertBefore(canvas, svg);
+      svg.dataset.ready = 'true';
     } catch (_) {
-      // If the browser prohibits pixel access, keep the full original visible.
+      // No DOM mutation is required for the unmasked image to remain visible.
       svg.dataset.ready = 'original';
     }
   }
@@ -187,7 +173,7 @@
     const d = getDetails(t, teacherId);
     if (!d) return '';
     const id = 'pose-' + esc(t.id || t) + '-' + (++serial);
-    prepareFigure(id,d.image);
+    prepareFigure(id);
     const paths = (d.arrows || []).filter(p => p && typeof p.d === 'string');
     const arrows = paths.map(p => {
       const kind = Object.prototype.hasOwnProperty.call(arrowColors, p.kind) ? p.kind : 'action';
@@ -200,11 +186,11 @@
       const x = Number(start[1]), y = Number(start[2]) * 1.5;
       return '<g transform="translate(' + x + ' ' + y + ')" aria-label="' + esc(p.label) + '"><circle r="3.2" fill="#fffdf8" stroke="#c8482c" stroke-width="0.55"/><text x="0" y="0.15" text-anchor="middle" dominant-baseline="central" fill="#a93b25" font-family="sans-serif" font-size="4.2" font-weight="700">' + step[1] + '</text></g>';
     }).join('');
-    return '<svg class="technique-illustration" id="' + id + '" viewBox="0 0 100 150" data-teacher-id="' + teacherId + '" role="img" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-description" data-technique="' + esc(t.id || t) + '" xmlns="http://www.w3.org/2000/svg">' +
+    return '<div class="pose-frame"><img class="pose-original" alt="" src="' + esc(d.image) + '" draggable="false">' +
+      '<svg class="technique-illustration" id="' + id + '" viewBox="0 0 100 150" data-teacher-id="' + teacherId + '" role="img" aria-labelledby="' + id + '-title" aria-describedby="' + id + '-description" data-technique="' + esc(t.id || t) + '" xmlns="http://www.w3.org/2000/svg">' +
       '<title id="' + id + '-title">Posición final · ' + esc(t.name || d.name) + '</title><desc id="' + id + '-description">' + esc(d.finalPoseEs || d.description) + '</desc>' +
       '<defs>' + Object.entries(arrowColors).map(([kind,color]) => '<marker id="' + id + '-' + kind + '" markerWidth="4" markerHeight="4" refX="3.4" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0L4 2L0 4L1 2Z" fill="' + color + '"/></marker>').join('') + '</defs>' +
-      '<image href="' + esc(d.image) + '" x="0" y="0" width="100" height="150" preserveAspectRatio="xMidYMid meet"/>' +
-      '<g class="motion-arrows"' + (options.showArrows === false ? ' style="display:none"' : '') + '><g transform="scale(1 1.5)">' + arrows + '</g>' + steps + '</g></svg>';
+      '<g class="motion-arrows"' + (options.showArrows === false ? ' style="display:none"' : '') + '><g transform="scale(1 1.5)">' + arrows + '</g>' + steps + '</g></svg></div>';
   }
   global.TKD_ILLUSTRATIONS = {getDetails, render, preload, makePortrait, hasPose, data: DATA};
 })(window);

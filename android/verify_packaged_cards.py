@@ -76,17 +76,21 @@ def verify_deck(page, teacher, by_id, release, output):
         assert svg.get_attribute('data-technique') == ident
         assert svg.get_attribute('data-teacher-id') == teacher, (teacher, ident, 'wrong teacher')
         assert page.locator('.technique-name').inner_text() == by_id[ident]['name']
-        assert svg.locator(':scope > image').count() == 1, 'Legacy fallback used for ' + ident
+        original = page.locator('.diagram-board .pose-original')
+        composite = page.locator('.diagram-board .pose-composite')
+        assert original.is_visible() and composite.is_visible(), (teacher, ident, 'missing illustration')
         checks = page.evaluate('''async ([id, teacher]) => {
           const base = window.TKD_ILLUSTRATION_DATA[id];
           const d = teacher === 'cat' ? {...base, ...window.TKD_CAT_ILLUSTRATIONS[id]} : base;
-          const image = new Image();
-          image.src = d.image;
+          const image = document.querySelector('.diagram-board .pose-original');
+          const composite = document.querySelector('.diagram-board .pose-composite');
           await image.decode();
           const svg=document.querySelector('.diagram-board .technique-illustration');
           const paths=[...svg.querySelectorAll('.motion-arrows > g > path')].map(e=>e.getAttribute('d'));
           const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right};};
-          return {image:svg.querySelector(':scope > image').getAttribute('href'), imageSha256:d.imageSha256,
+          return {image:image.getAttribute('src'), imageSha256:d.imageSha256,
+            originalBox:box('.diagram-board .pose-original'), compositeBox:box('.diagram-board .pose-composite'),
+            compositeDimensions:[composite.width,composite.height],
             expectedPaths:(d.arrows||[]).map(p=>p.d), paths,
             arrowsVisible:getComputedStyle(svg.querySelector('.motion-arrows')).display!=='none',
             caption:document.querySelector('.answer-caption').textContent,
@@ -103,6 +107,8 @@ def verify_deck(page, teacher, by_id, release, output):
         assert checks['caption'] == checks['expectedCaption'], ident + ': caption differs'
         assert checks['imageSha256'] == hashes[ident] == release['webAssetSha256'][checks['image']]
         assert checks['dimensions'] == dimensions[ident], (teacher, ident, 'wrong image dimensions')
+        assert checks['compositeDimensions'] == dimensions[ident], (teacher, ident, 'wrong canvas dimensions')
+        assert checks['originalBox'] == checks['compositeBox'] == checks['imageBox'], (teacher, ident, 'layer alignment')
         image_results.append({'id':ident, 'teacherId':teacher, 'loaded':True, 'image':checks['image'],
                               'width':checks['dimensions'][0], 'height':checks['dimensions'][1]})
         assert checks['captionBox']['bottom'] <= checks['panelBox']['top'] + 2, ident + ': caption overlaps name'
@@ -133,8 +139,8 @@ def verify_deck(page, teacher, by_id, release, output):
                 toggle.click()
                 assert toggle.get_attribute('aria-pressed') == pressed
                 assert motion.evaluate("el => getComputedStyle(el).display !== 'none'") == (pressed == 'true')
-                assert svg.locator(':scope > image').get_attribute('href') == checks['image']
-                assert svg.locator(':scope > image').is_visible()
+                assert original.get_attribute('src') == checks['image']
+                assert original.is_visible() and composite.is_visible()
             assert svg.locator('.motion-arrows > g > path').count() == count
         if ident in REGRESSION_CARDS:
             screenshot = output / f'{teacher}-{ident}-con-flechas.png'
@@ -177,7 +183,7 @@ def main():
     assert release['previousVersion'] == PREVIOUS_VERSION and release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES
-    assert not release['changedImagesSince1_4_3'] and release['changedMetadataSince1_4_3'] == ['ata-07']
+    assert not release['changedImagesSince1_4_4'] and not release['changedMetadataSince1_4_4']
     assert release['unchangedIllustrationCount'] == 148 and release['deferredUnchanged'] == [DEFERRED]
     assert release['teacherImageCounts'] == {'bear': 74, 'cat': 74}
     assert release['techniqueCount'] == 74 and release['imageCount'] == 148

@@ -27,6 +27,21 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+def assert_pose(page, container, ident=None, teacher='bear'):
+    """Verify the original WebP and its white-background layer for the same pose."""
+    frame = page.locator(f'{container} .pose-frame')
+    svg = frame.locator(':scope > svg.technique-illustration[data-ready="true"]')
+    svg.wait_for(state='visible', timeout=5000)
+    if ident is None:
+        ident = svg.get_attribute('data-technique')
+    assert svg.get_attribute('data-technique') == ident
+    assert svg.get_attribute('data-teacher-id') == teacher, (teacher, ident)
+    image = frame.locator(':scope > img.pose-original')
+    assert image.is_visible(), (teacher, ident)
+    assert image.get_attribute('src') == f'{IMAGE_DIRS[teacher]}/{ident}.webp', (teacher, ident)
+    assert frame.locator(':scope > canvas.pose-composite').is_visible(), (teacher, ident)
+
+
 def inspect_pixels(page, rect):
     """Sample both sides of each original image boundary, plus the outer frame."""
     screen = Image.open(io.BytesIO(page.screenshot(animations='disabled'))).convert('RGB')
@@ -42,7 +57,7 @@ def inspect_pixels(page, rect):
             samples.add((int(left+i*width/100), int(dy)))
     errors = [(point, screen.getpixel(point)) for point in samples if screen.getpixel(point) != WHITE]
     # The teacher and uniform must be painted. The label and arrows alone
-    # cannot meet both thresholds if an SVG image or a mask failed to load.
+    # cannot meet both thresholds if the artwork failed to load.
     pixels = [screen.getpixel((i, j)) for i in range(int(left)+5, int(left+width)-5, 3)
               for j in range(int(top)+22, int(top+height)-5, 3)]
     dark = sum(max(rgb) < 160 for rgb in pixels) / len(pixels)
@@ -53,7 +68,9 @@ def inspect_pixels(page, rect):
 
 MEASURE = """debug => {
   const box = document.querySelector(debug ? '.debug-board': '.diagram-board');
-  const svg = box.querySelector('svg');
+  const pose = box.querySelector('.pose-frame');
+  const svg = pose.querySelector('svg.technique-illustration');
+  const composite = pose.querySelector('canvas.pose-composite');
   const title = document.querySelector(debug ? '.debug-technique-name':'.technique-name');
   const caption = document.querySelector(debug ? '.debug-caption':'.answer-caption');
   const controls = document.querySelector(debug ? '.debug-actions':'.practice-actions');
@@ -62,7 +79,8 @@ MEASURE = """debug => {
   const a = range.getBoundingClientRect(), b = title.getBoundingClientRect();
   const r = box.getBoundingClientRect();
   return {id:svg.dataset.technique, teacher:svg.dataset.teacherId,
-          src:svg.querySelector(':scope > image').getAttribute('href'),
+          src:pose.querySelector('img.pose-original').getAttribute('src'),
+          compositeVisible:!!(composite?.offsetWidth && composite.offsetHeight),
           frame:[r.x,r.y,r.width,r.height],
           background:getComputedStyle(box).backgroundColor,
           captionOverflow:caption.scrollHeight-caption.clientHeight,
@@ -115,6 +133,7 @@ def run(browser, url, output, teacher='bear'):
                 result = page.evaluate(MEASURE, debug)
                 assert result['id'] == ident and result['teacher'] == teacher, (mode, key, ident, result)
                 assert result['src'] == f'{IMAGE_DIRS[teacher]}/{ident}.webp', (mode, key, ident, result)
+                assert result['compositeVisible'], (mode, key, ident, result)
                 frame = frames.setdefault(key, result['frame'])
                 if (frame != result['frame'] or frame[3] < 90 or
                         result['background'] != 'rgb(255, 255, 255)' or

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Verify the signed 1.4.4 package against the frozen 1.4.3 release.
+"""Verify the signed 1.4.5 package against the frozen 1.4.4 release.
 
-Run after building the final 1.4.4 APK.
+Run after building the final 1.4.5 APK.
 This inspects packaged code/resources; it does not emulate Android clipboard or IME.
 """
 import argparse
@@ -19,17 +19,17 @@ from bootstrap_toolchain import ensure_tools
 from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
-VERSION = '1.4.4'
-VERSION_CODE = 16
+VERSION = '1.4.5'
+VERSION_CODE = 17
 APP_NAME = 'Dojang'
-PREVIOUS_VERSION = '1.4.3'
-PREVIOUS_SHA256 = '06676151e684b82c2d6dcd87bca227545f257f8bce65ec7fcffdc49669778b3d'
+PREVIOUS_VERSION = '1.4.4'
+PREVIOUS_SHA256 = 'c26415b8a9ba8f0f6615c10ea71429394b29122f2fe2981bf4b9ca779d7ee7fb'
 RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 PREVIOUS_NATIVE_SOURCE_SHA256 = '705a74270bfd0aeb23e3f5be0565ddbc0c131349758fa1e7ec26c3ac665cb546'
 CLIPBOARD_LABEL = f'"Revisión {APP_NAME}"'
-EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'illustrations.js', 'illustration-data.js'}
+EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'illustrations.js'}
 TEACHER_NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 DEFERRED = 'pum-10'
 
@@ -167,10 +167,7 @@ def main():
                 assert image.width * 3 == image.height * 2, f'Wrong aspect ratio for cat/{ident}: {image.size}'
                 cat_dimensions[ident] = list(image.size)
         assert not changed_images, 'Illustrations changed: ' + str(changed_images)
-        assert changed_metadata == ['ata-07'], changed_metadata
-        expected = dict(old_artwork['ata-07'])
-        expected.update({key: artwork['ata-07'][key] for key in ('arrows', 'movement')})
-        assert artwork['ata-07'] == expected, 'Only the backfist trajectory may change'
+        assert not changed_metadata, changed_metadata
         assert 'arrows' not in cat_artwork['ata-07'], 'Both teachers must use the corrected trajectory'
         old_assets = {name for name in previous.namelist() if name.startswith('assets/') and not name.endswith('/')}
         current_assets = {name for name in current.namelist() if name.startswith('assets/') and not name.endswith('/')}
@@ -222,11 +219,11 @@ def main():
         'imageCount': len(artwork) + len(cat_artwork), 'techniqueCount': len(artwork),
         'teacherImageCounts': {'bear': len(artwork), 'cat': len(cat_artwork)},
         'teacherNames': TEACHER_NAMES,
-        'changedImagesSince1_4_3': sorted(changed_images),
+        'changedImagesSince1_4_4': sorted(changed_images),
         'changedIllustrationCount': len(changed_images),
         'unchangedIllustrationCount': len(artwork) + len(cat_artwork) - len(changed_images),
         'deferredUnchanged': [DEFERRED],
-        'changedMetadataSince1_4_3': sorted(changed_metadata),
+        'changedMetadataSince1_4_4': sorted(changed_metadata),
         'allImageHashesMatchManifestAndApk': True, 'allPackagedImagesDecodedWithPillow': True,
         'allWebAssetsMatchPackagedBytes': True,
         'nativeInspection': {

@@ -10,9 +10,10 @@ import threading
 import time
 
 from playwright.sync_api import sync_playwright
+from test_frames import assert_pose
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.4'
+VERSION = '1.4.5'
 parser = argparse.ArgumentParser()
 parser.add_argument('--browser', default=os.environ.get('TKD_TEST_BROWSER'))
 parser.add_argument('--web-root', type=Path, default=ROOT / 'web')
@@ -97,7 +98,7 @@ with sync_playwright() as p:
         if page.locator('.question-face').count():
             page.locator('.name-panel').click()
         assert page.locator('.diagram-board svg').count() == 1, name
-        assert page.locator('.diagram-board svg > image').count() == 1, name
+        assert_pose(page, '.diagram-board')
         assert page.locator('.answer-caption').inner_text().strip(), name
         board_heights[name] = page.locator('.diagram-board').evaluate('el => el.offsetHeight')
         if idx==0:
@@ -175,7 +176,7 @@ with sync_playwright() as p:
     page.locator('[data-action="close-modal"]').click()
     page.locator('#search').fill('Kumgang Maki')
     page.locator('.reference-row').first.click()
-    page.wait_for_selector('.detail-diagram svg[data-ready="true"]')
+    assert_pose(page, '.detail-diagram', 'pum-19')
     page.screenshot(animations="disabled", path=str(out/'04-ficha.png'))
     passed('Searchable catalog with diagrams and source details')
 
@@ -190,8 +191,7 @@ with sync_playwright() as p:
     page.locator('[data-action="toggle-arrows"]').click()
     assert arrows.evaluate("el => getComputedStyle(el).display") != 'none'
     page.locator('[data-action="zoom-illustration"]').click()
-    page.wait_for_selector('.illustration-zoom svg[data-ready="true"]')
-    assert page.locator('.illustration-zoom svg > image').count() == 1
+    assert_pose(page, '.illustration-zoom', 'pum-19')
     page.locator('[data-action="zoom-source"]').click()
     assert page.locator('.illustration-zoom').evaluate('(e)=>e.scrollWidth>e.clientWidth')
     page.locator('[data-action="close-modal"]').click()
@@ -214,7 +214,7 @@ with sync_playwright() as p:
     page.locator('[data-known="true"]').click()
     assert 'Dangkio Are Pionson' in page.locator('.technique-name').inner_text()
     page.locator('.name-panel').click()
-    page.wait_for_selector('.diagram-board svg[data-ready="true"]')
+    assert_pose(page, '.diagram-board', 'pum-16')
     page.screenshot(animations="disabled", path=str(out/'06-nombre-largo.png'))
     assert page.locator('.practice-actions').bounding_box()['y']+page.locator('.practice-actions').bounding_box()['height']<=569
     passed('Longest technique names remain visible on small screens')
@@ -294,6 +294,7 @@ with sync_playwright() as p:
     timing.wait_for_selector('.diagram-board svg', timeout=2000)
     custom_elapsed = time.monotonic() - started
     assert 1.8 < custom_elapsed < 3.5, custom_elapsed
+    assert_pose(timing, '.diagram-board')
     passed('A non-preset duration actually reveals the illustration after two seconds', round(custom_elapsed,2))
 
     timing.locator('[data-action="exit"]').click()

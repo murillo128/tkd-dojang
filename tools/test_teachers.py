@@ -13,13 +13,13 @@ from xml.etree import ElementTree
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from test_frames import IMAGE_DIRS, assert_pose
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = ElementTree.parse(ROOT / 'android/AndroidManifest.xml').getroot().attrib[
     '{http://schemas.android.com/apk/res/android}versionName']
 NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
 PORTRAIT = 'pos-05'
-IMAGE_DIRS = {'bear': 'images/techniques', 'cat': 'images/teachers/cat'}
 
 
 def artwork(teacher, ident):
@@ -116,19 +116,13 @@ def change(page, target, cancel=False):
 
 
 def illustration(page, container, ident, teacher):
-    selector = f'{container} svg.technique-illustration[data-technique="{ident}"]'
-    svg = page.locator(selector)
     try:
-        page.wait_for_function("s => document.querySelector(s)?.dataset.ready === 'true'", arg=selector)
+        assert_pose(page, container, ident, teacher)
     except Exception as exc:
         state = page.evaluate('''() => [...document.querySelectorAll('svg.technique-illustration')]
             .map(s => [s.dataset.technique, s.dataset.teacherId, s.dataset.ready,
-                       s.querySelector(':scope > image')?.getAttribute('href')])''')
+                       s.parentElement.querySelector('img.pose-original')?.getAttribute('src')])''')
         raise AssertionError((teacher, ident, state, page.locator('body').inner_text()[:250])) from exc
-    assert svg.is_visible()
-    assert svg.get_attribute('data-technique') == ident
-    assert svg.get_attribute('data-teacher-id') == teacher, (teacher, ident)
-    assert svg.locator(':scope > image').get_attribute('href') == artwork(teacher, ident), (teacher, ident)
 
 
 def save_correction(page, text):

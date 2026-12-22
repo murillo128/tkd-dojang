@@ -6,7 +6,7 @@
   const app = document.getElementById('app');
   const modalRoot = document.getElementById('modal-root');
   const KEY = 'dojang3.';
-  const APP_VERSION = '1.4.4';
+  const APP_VERSION = '1.4.5';
   const TEACHERS = [
     {id:'bear', title:'Maestro', short:'Gomi'},
     {id:'cat', title:'Maestra', short:'Nabi'}

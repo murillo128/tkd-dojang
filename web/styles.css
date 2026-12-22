@@ -253,7 +253,7 @@
 .detail-diagram .technique-illustration{height:420px;max-width:100%;width:100%}
 .illustration-zoom{background:#f5f2eb}
 .illustration-zoom svg{width:100%;height:auto;max-width:none;display:block}
-.illustration-zoom.zoomed svg{width:1000px;height:1500px;max-width:none}
+.illustration-zoom.zoomed .pose-frame{width:1000px;height:1500px;max-width:none}
 @media(max-height:700px){.diagram-board:has(.technique-illustration){min-height:140px}.artwork-controls{margin-top:2px}.artwork-controls button{min-height:27px;font-size:9px}.answer-caption{margin-top:3px}}
 @media(orientation:landscape) and (max-height:550px){.diagram-board:has(.technique-illustration){min-height:110px}.answer-caption{display:none}.artwork-controls{margin-top:2px}}
 
@@ -263,8 +263,10 @@
 .practice .diagram-board,.debug-review .debug-board,.modal .detail-diagram,.modal .illustration-zoom{
   background:var(--pose-white);border:0;padding:0;
 }
-.technique-illustration{display:block;background:var(--pose-white)}
-.technique-illustration:not([data-ready]){opacity:0}
+.pose-frame{position:relative;width:100%;height:100%;min-width:0;min-height:0;background:var(--pose-white)}
+.pose-original,.pose-composite{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pose-frame .technique-illustration{position:relative;display:block;width:100%;height:100%;pointer-events:none}
+.illustration-zoom .pose-frame,.illustration-zoom .technique-illustration{height:auto}
 .diagram-tag{background:transparent;color:#727a7c}
 .modal .detail-diagram{height:clamp(230px,52vh,420px);min-height:0;max-height:none}
 .modal .detail-diagram .technique-illustration{height:100%;width:100%}

@@ -14,9 +14,10 @@ from pathlib import Path
 import threading
 
 from playwright.sync_api import sync_playwright
+from test_frames import assert_pose
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.4'
+VERSION = '1.4.5'
 PREVIOUS_VERSION = '1.3.3'
 BEAR = {'teacherId': 'bear', 'teacherName': 'Maestro Gomi'}
 BEAR_INIT = "localStorage.setItem('dojang3.teacher', JSON.stringify('bear'))"
@@ -68,7 +69,7 @@ def card_name(page):
 
 def assert_card(page, index, board_heights=None):
     assert card_name(page) == catalog[index]['name'], (index, card_name(page))
-    assert page.locator('.debug-board svg > image').count() == 1
+    assert_pose(page, '.debug-board', ids[index])
     assert str(index + 1) + ' de 74' in page.locator('.debug-heading').inner_text()
     assert page.locator('.question-face').count() == 0
     if board_heights is not None:
@@ -77,7 +78,7 @@ def assert_card(page, index, board_heights=None):
 
 def snapshot(page, name):
     if page.locator('.debug-board').count():
-        page.wait_for_selector('.debug-board svg[data-ready="true"]')
+        assert_pose(page, '.debug-board')
     page.screenshot(path=str(args.out / name), animations='disabled', full_page=True)
 
 
@@ -244,8 +245,7 @@ try:
                 action(page,'toggle-arrows').click()
                 assert arrow.evaluate("e=>getComputedStyle(e).display")!='none'
                 action(page,'zoom-illustration').click()
-                page.wait_for_selector('.illustration-zoom svg[data-ready="true"]')
-                assert page.locator('.illustration-zoom svg > image').count()==1
+                assert_pose(page, '.illustration-zoom', ids[index])
                 action(page,'close-modal').click()
                 assert_card(page,index)
                 passed('Arrows and illustration enlargement remain usable within the ordered review')
