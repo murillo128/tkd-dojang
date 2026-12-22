@@ -4,6 +4,8 @@ Aplicación Android para practicar **74 técnicas de taekwondo hasta tercer dan*
 
 Descarga el APK de la [última versión de Dojang](https://github.com/murillo128/tkd-dojang/releases/latest). Si ya tienes la aplicación, elige **Actualizar** para conservar tus datos.
 
+La [ficha de Google Play en español](google-play/README.md) incluye las descripciones, el icono, la imagen destacada y las capturas para móviles, plegables y tabletas. La [guía de Android](android/README.md#android-app-bundle-para-google-play) explica cómo generar el AAB firmado.
+
 | Grupo | 1.er dan | Hasta 2.º dan | Hasta 3.er dan |
 | --- | ---: | ---: | ---: |
 | Posiciones | 11 | 12 | 13 |

@@ -1,7 +1,7 @@
 # Contenedor Android
 
-Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.6` (código 18).
-Compatible desde Android 7.0 (API 24), con SDK de destino 35. No pide ningún permiso,
+Aplicación local **Dojang**, paquete `es.sergio.dojang3dan`, versión `1.4.6` (código 19 para Google Play).
+Compatible desde Android 7.0 (API 24), con SDK de destino 36. No pide ningún permiso,
 no necesita Internet y no contiene bibliotecas de seguimiento. El WebView del sistema
 presenta los archivos incluidos en `../web/` bajo un origen HTTPS local, interceptado
 por la propia actividad. Las imágenes y el progreso guardado permanecen en el dispositivo.
@@ -32,13 +32,13 @@ Desde la raíz del proyecto, en Linux x86-64 con Python 3.10+ y Java 17+, ejecut
 python3 android/build.py
 ```
 
-La primera compilación descarga Android Build Tools 35.0.0, la plataforma Android 35
+La primera compilación descarga Android Build Tools 35.0.0, la plataforma Android 36
 y el compilador Java Eclipse ECJ 3.40.0 desde sus repositorios originales y comprueba
 los SHA-256 fijados en el script. Las siguientes reutilizan esas herramientas.
 Se puede elegir su directorio mediante `TKD_ANDROID_TOOLCHAIN`.
 No se necesita Gradle, Android Studio ni un servicio de compilación externo.
 El APK firmado aparece en `dist/Dojang-3-Dan.apk` y se comprueba con `apksigner`
-y `zipalign`. El archivo se publica como `Dojang-1.4.6.apk`.
+y `zipalign`. El APK publicado en la etiqueta v1.4.6 corresponde a la compilación 18.
 `dist/apk-verification.json` recoge la firma, el manifiesto y su hash.
 
 Antes de compilar, el script comprueba que las 74 técnicas tengan imagen para
@@ -52,6 +52,23 @@ El repositorio excluye las credenciales de firma. Antes de compilar una
 actualización compatible, restaura `android/signing/` del proyecto privado. Si la
 carpeta falta, la compilación genera una firma distinta. Conserva la clave y la
 contraseña en privado.
+
+## Android App Bundle para Google Play
+
+Usa el JDK 17 y las credenciales de firma del proyecto. Después de compilar el APK con
+`python3 android/build.py`, ejecuta desde la raíz del proyecto
+
+```bash
+python3 android/build_bundle.py
+```
+
+El script comprueba la firma del APK, convierte los recursos con AAPT2 y genera
+`dist/Dojang-1.4.6.aab` con bundletool 1.18.2. La primera ejecución descarga
+la herramienta de Google y verifica su SHA-256. El script firma el AAB con
+`jarsigner`, valida el resultado con bundletool y compara el manifiesto, el código
+DEX y todos los recursos de la interfaz con los originales. Las credenciales y los
+archivos generados quedan fuera de Git. La [ficha de la tienda](../google-play/README.md)
+se prepara por separado.
 
 ## Verificar la actualización
 
@@ -68,8 +85,9 @@ python3 android/verify_packaged_cards.py
 
 La primera comprobación genera `qa/release-1.4.6-verification.json`. Verifica
 los recursos del icono y exige que se mantengan el identificador de aplicación,
-el certificado y el código Java de la versión 1.4.5. También compara el archivo
-`classes.dex` byte a byte con el del APK anterior.
+el certificado y el código fuente Java de la versión 1.4.5. El SDK 36 cambia el
+orden de las constantes de `JsonToken` en la tabla de salto que genera el compilador.
+El verificador comprueba cada `classes.dex` contra la huella de su SDK.
 
 Compara los bytes de las 148 ilustraciones con los del APK anterior y comprueba
 que se conserven el temario, las instrucciones de ejecución y las flechas.

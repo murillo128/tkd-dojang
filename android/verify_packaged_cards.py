@@ -198,7 +198,7 @@ def main():
     assert release['apkSha256'] == apk_sha256 and release['version'] == VERSION
     assert release['versionCode'] == VERSION_CODE and release['teacherAwareReview']
     assert release['applicationLabel'] == APP_NAME and release['launcherIcons']
-    assert release['nativeContainerUnchanged']
+    assert release['nativeSourceUnchanged'] and release['targetSdkVersion'] == 36
     assert release['previousVersion'] == PREVIOUS_VERSION and not release['illustrationRendererUpdated']
     assert set(release['authorizedWebAssetChanges']) == EXPECTED_UI_CHANGES
     assert release['teacherNames'] == TEACHER_NAMES

@@ -46,7 +46,7 @@ def main():
         if not shutil.which(tool):
             raise SystemExit("Install Java 17+ (java and keytool required).")
     tools = ensure_tools()
-    sdk = tools / "android-35" / "android.jar"
+    sdk = tools / "android-36" / "android.jar"
     binaries = tools / "android-15"
     if BUILD.exists():
         shutil.rmtree(BUILD)
@@ -57,7 +57,7 @@ def main():
     run([binaries / "aapt2", "compile", "--dir", HERE / "res", "-o", BUILD / "resources.zip"])
     run([binaries / "aapt2", "link", "-o", BUILD / "base.apk", "-I", sdk,
          "--manifest", HERE / "AndroidManifest.xml", "--java", BUILD / "generated",
-         "--min-sdk-version", "24", "--target-sdk-version", "35",
+         "--min-sdk-version", "24", "--target-sdk-version", "36",
          "-A", WEB, BUILD / "resources.zip"])
 
     print("Compiling Android activity", flush=True)
@@ -122,7 +122,7 @@ def main():
     report = {
         "file": apk.name, "bytes": apk.stat().st_size,
         "sha256": hashlib.sha256(apk.read_bytes()).hexdigest(),
-        "minAndroidApi": 24, "targetAndroidApi": 35, "permissions": [],
+        "minAndroidApi": 24, "targetAndroidApi": 36, "permissions": [],
         "assets": asset_count, "techniqueIllustrations": len(bundled_images),
         "teacherImageCounts": {"bear": len(artwork), "cat": len(cat_artwork)},
         "signatureVerification": verification.strip(),

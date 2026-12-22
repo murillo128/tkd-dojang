@@ -21,7 +21,7 @@ from illustration_assets import CAT_MANIFEST, load_cat_artwork
 
 PROJECT = Path(__file__).resolve().parent.parent
 VERSION = '1.4.6'
-VERSION_CODE = 18
+VERSION_CODE = 19
 APP_NAME = 'Dojang'
 PREVIOUS_VERSION = '1.4.5'
 PREVIOUS_SHA256 = 'a68d9dca9f548b93c32262662040180f263e2f0d63bd5a62ce9a697bb331a8e7'
@@ -29,6 +29,10 @@ RELEASE_REPORT = PROJECT / f'qa/release-{VERSION}-verification.json'
 CERTIFICATE_SHA256 = '91ba3665a900abb92775725a6b671d89f52e423fd00534e9287883100e26ad8a'
 PACKAGE = 'es.sergio.dojang3dan'
 PREVIOUS_NATIVE_SOURCE_SHA256 = '705a74270bfd0aeb23e3f5be0565ddbc0c131349758fa1e7ec26c3ac665cb546'
+# API 36 stubs list JsonToken constants in a different order. ECJ and D8
+# therefore emit a different switch table and branch layout for the same Java.
+SDK35_DEX_SHA256 = '315d3624791d26aeb8ba9e805c8a49828ccae8e74668dbc88e3f1613f569122a'
+SDK36_DEX_SHA256 = 'ba6a29844bb70742f611353635d7c8a045e7e8a7c7c7148de32511aeb5aa6614'
 CLIPBOARD_LABEL = f'"Revisión {APP_NAME}"'
 EXPECTED_UI_CHANGES = {'app.js', 'styles.css', 'diagrams.js', 'illustration-data.js'}
 TEACHER_NAMES = {'bear': 'Maestro Gomi', 'cat': 'Maestra Nabi'}
@@ -137,7 +141,7 @@ def main():
     badging = capture([tools / 'aapt', 'dump', 'badging', args.apk])
     assert f"name='{PACKAGE}' versionCode='{VERSION_CODE}' versionName='{VERSION}'" in badging
     assert f"application-label:'{APP_NAME}'" in badging, 'Application label differs'
-    assert "sdkVersion:'24'" in badging and "targetSdkVersion:'35'" in badging
+    assert "sdkVersion:'24'" in badging and "targetSdkVersion:'36'" in badging
     permissions = capture([tools / 'aapt', 'dump', 'permissions', args.apk])
     assert 'uses-permission' not in permissions, 'Unexpected Android permission'
     subprocess.run([str(tools / 'zipalign'), '-c', '-p', '4', str(args.apk)], check=True)
@@ -161,7 +165,8 @@ def main():
         assert len(current.namelist()) == len(set(current.namelist())), 'Duplicate APK entries'
         launcher_icons = check_launcher_icons(tools, args.apk, previous, current)
         native_dex = current.read('classes.dex')
-        assert native_dex == previous.read('classes.dex'), 'Native DEX changed'
+        assert sha256(previous.read('classes.dex')) == SDK35_DEX_SHA256, 'Unexpected baseline DEX'
+        assert sha256(native_dex) == SDK36_DEX_SHA256, 'Unexpected API 36 DEX'
         old_js = previous.read('assets/app.js').decode('utf-8')
         current_js = current.read('assets/app.js').decode('utf-8')
         assert "const KEY = 'dojang3.';" in old_js and "const KEY = 'dojang3.';" in current_js
@@ -256,7 +261,9 @@ def main():
         'previousVersion': PREVIOUS_VERSION, 'previousApkSha256': PREVIOUS_SHA256,
         'certificateSha256': certificate, 'sameCertificate': True,
         'applicationLabel': APP_NAME, 'launcherIcons': launcher_icons,
-        'nativeContainerUnchanged': True, 'nativeSourceSha256': sha256(native_source),
+        'nativeSourceUnchanged': True, 'nativeSourceSha256': sha256(native_source),
+        'nativeDexUnchanged': sha256(native_dex) == SDK35_DEX_SHA256,
+        'minSdkVersion': 24, 'targetSdkVersion': 36,
         'nativeDexSha256': sha256(native_dex),
         'storageKeyUnchanged': True, 'localStorageOriginUnchanged': True,
         'illustrationRendererUpdated': 'illustrations.js' in changed_assets,

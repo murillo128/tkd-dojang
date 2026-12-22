@@ -1,0 +1,26 @@
+Dojang-icono-512.png
+Cinturón negro con tres franjas doradas sobre un fondo azul grisáceo con parte del símbolo coreano en una esquina.
+
+Dojang-feature-1024x500.png
+Dojang Taekwondo. Gomi y Nabi, con dobok blanco y cinturón negro, posan ante un sol naranja y montañas azules.
+
+01-gomi.png
+Gomi muestra la patada Piochok Chagui. Las flechas señalan el recorrido de la pierna y el giro del pie de apoyo.
+
+02-maestros.png
+Puedes elegir al maestro Gomi, un oso, o a la maestra Nabi, una gata. Los dos enseñan las 74 técnicas.
+
+03-inicio.png
+Selección del tercer dan y los cuatro grupos de práctica. Puedes empezar una sesión o repasar las fichas pendientes.
+
+04-pregunta.png
+El nombre de la técnica y una cuenta atrás te dan tiempo para recordar la postura antes de ver la respuesta.
+
+05-nabi.png
+Nabi muestra la defensa Sonnal Momtong Maki. Puedes ampliar la postura, ocultar las flechas o marcarla para repasar.
+
+06-catalogo.png
+El buscador del catálogo muestra las técnicas que contienen el término buscado, junto a su grupo y grado.
+
+07-resumen.png
+Resumen de la sesión con el número de técnicas practicadas y un botón para repetir solo las pendientes.
